@@ -14,7 +14,7 @@ import {
   within,
 } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import message from 'antd/es/message';
+import { message } from 'antd';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { I18nContext } from '../../../I18n';
@@ -187,6 +187,8 @@ const wideConfig = {
 describe('ChartRender 分支覆盖', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    // Ant Design's static message creates a separate React root and dismissal timer.
+    vi.spyOn(message, 'success').mockImplementation(vi.fn());
     runtimeCalls.boxplot.length = 0;
     runtimeCalls.histogram.length = 0;
     runtimeCalls.funnel.length = 0;
@@ -377,7 +379,6 @@ describe('ChartRender 分支覆盖', () => {
   });
 
   it('复制 Markdown 空表格时不弹出成功提示', async () => {
-    const successSpy = vi.spyOn(message, 'success').mockImplementation(vi.fn());
     renderChart({
       chartType: 'table',
       chartData: [],
@@ -393,8 +394,7 @@ describe('ChartRender 分支覆盖', () => {
 
     const copyIcon = document.querySelector('.anticon-copy');
     if (copyIcon) fireEvent.click(copyIcon);
-    expect(successSpy).not.toHaveBeenCalled();
-    successSpy.mockRestore();
+    expect(message.success).not.toHaveBeenCalled();
   });
 
   it('复制 Markdown 有数据时弹出成功提示', async () => {
@@ -417,9 +417,7 @@ describe('ChartRender 分支覆盖', () => {
     const copyIcon = document.querySelector('.anticon-copy');
     if (copyIcon) fireEvent.click(copyIcon);
     expect(copy).toHaveBeenCalled();
-    await waitFor(() => {
-      expect(screen.getByText('复制成功')).toBeInTheDocument();
-    });
+    expect(message.success).toHaveBeenCalledWith('复制成功');
   });
 
   it('table 类型渲染表格 DOM', async () => {
@@ -1574,7 +1572,6 @@ describe('ChartRender 分支覆盖', () => {
       typeof vi.fn
     >;
     copy.mockReturnValueOnce(false);
-    const successSpy = vi.spyOn(message, 'success').mockImplementation(vi.fn());
     renderChart({
       chartType: 'table',
       chartData: [{ name: 'A', value: 1, key: '1' }],
@@ -1588,8 +1585,7 @@ describe('ChartRender 分支覆盖', () => {
     });
     const copyIcon = document.querySelector('.anticon-copy');
     if (copyIcon) fireEvent.click(copyIcon);
-    expect(successSpy).not.toHaveBeenCalled();
-    successSpy.mockRestore();
+    expect(message.success).not.toHaveBeenCalled();
   });
 
   it('area 图表 runtime 映射 sortBy 字段', async () => {
@@ -2214,7 +2210,6 @@ describe('ChartRender 分支覆盖', () => {
     it('复制失败与缺省 copySuccess locale', async () => {
       const copy = (await import('copy-to-clipboard')).default as any;
       vi.mocked(copy).mockReturnValueOnce(false);
-      const successSpy = vi.spyOn(message, 'success');
       render(
         <I18nContext.Provider value={{ locale: {} } as any}>
           <ChartRender
@@ -2232,14 +2227,12 @@ describe('ChartRender 分支覆盖', () => {
       const copyIconFail = document.querySelector('.anticon-copy');
       expect(copyIconFail).toBeTruthy();
       fireEvent.click(copyIconFail!);
-      expect(successSpy).not.toHaveBeenCalled();
-      successSpy.mockRestore();
+      expect(message.success).not.toHaveBeenCalled();
     });
 
-    it.skip('复制成功且 locale 无 copySuccess 用中文回退', async () => {
+    it('复制成功且 locale 无 copySuccess 用中文回退', async () => {
       const copy = (await import('copy-to-clipboard')).default as any;
       vi.mocked(copy).mockReturnValueOnce(true);
-      const successSpy = vi.spyOn(message, 'success');
       render(
         <I18nContext.Provider value={{ locale: {} } as any}>
           <ChartRender
@@ -2258,9 +2251,8 @@ describe('ChartRender 分支覆盖', () => {
       expect(copyIcon).toBeTruthy();
       fireEvent.click(copyIcon!);
       await waitFor(() => {
-        expect(successSpy).toHaveBeenCalledWith('复制成功');
+        expect(message.success).toHaveBeenCalledWith('复制成功');
       });
-      successSpy.mockRestore();
     });
 
     it('docCards/quadrant 无 rest、无 columns 回退', async () => {
