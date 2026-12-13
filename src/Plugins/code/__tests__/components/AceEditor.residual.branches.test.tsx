@@ -4,6 +4,7 @@
 import '@testing-library/jest-dom';
 import { act, render } from '@testing-library/react';
 import React from 'react';
+import { createEditor } from 'slate';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const eventHandlers: Record<string, ((...args: any[]) => any)[]> = {};
@@ -41,12 +42,7 @@ const mockEditor = {
 
 const mockEditorStore = {
   store: {
-    editor: {
-      focus: vi.fn(),
-      children: [
-        { type: 'code', value: 'const a=1', children: [{ text: '' }] },
-      ],
-    },
+    editor: Object.assign(createEditor(), { focus: vi.fn() }),
   },
   readonly: false,
   editorProps: { codeProps: { theme: 'github' } },
@@ -118,6 +114,7 @@ describe('AceEditor residual branches', () => {
     process.env.NODE_ENV = 'development';
     Object.keys(eventHandlers).forEach((k) => delete eventHandlers[k]);
     vi.clearAllMocks();
+    mockEditorStore.store.editor.children = [defaultProps.element];
     mockEditor.getSession.mockReturnValue(mockEditor.session);
   });
 
@@ -138,6 +135,9 @@ describe('AceEditor residual branches', () => {
     });
     eventHandlers.change?.forEach((h) => h());
     unmount();
+    expect(mockEditorStore.store.editor.children[0]).toMatchObject({
+      value: 'code',
+    });
     expect(mockEditor.destroy).toHaveBeenCalled();
   });
 

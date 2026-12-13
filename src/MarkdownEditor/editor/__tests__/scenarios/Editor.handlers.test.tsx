@@ -59,7 +59,7 @@ vi.mock('../../style', () => ({
 
 vi.mock('../../store', () => ({
   useEditorStore: () => ({
-    store: { inputComposition: false },
+    store: { inputComposition: false, getMDContent: () => 'hello' },
     markdownEditorRef: mockEditorRef,
     markdownContainerRef: { current: document.createElement('div') },
     readonly: false,
@@ -127,7 +127,11 @@ describe('SlateMarkdownEditor handler coverage', () => {
     renderEditor({ onFocus });
     editableProps.onFocus({ type: 'focus' });
     editableProps.onBlur();
-    expect(onFocus).toHaveBeenCalled();
+    expect(onFocus).toHaveBeenCalledWith(
+      'hello',
+      mockEditorRef.current.children,
+      { type: 'focus' },
+    );
     expect(setDomRect).toHaveBeenCalledWith(null);
   });
 

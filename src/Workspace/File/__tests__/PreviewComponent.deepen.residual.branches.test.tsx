@@ -60,15 +60,13 @@ describe('PreviewComponent deepen residual branches', () => {
 
   it('canDownload=false：下载按钮不触发 onDownload', () => {
     vi.mocked(usePreviewContent).mockReturnValue({
-      ready: true,
-      canPreview: true,
-      content: 'hi',
-      error: null,
-      category: 'text',
-      status: 'ready',
-      rawContent: 'hi',
-      mdContent: 'hi',
-    } as any);
+      processResult: {
+        canPreview: true,
+        typeInference: { category: 'text' },
+        dataSource: {},
+      } as any,
+      contentState: { status: 'ready', mdContent: 'hi', rawContent: 'hi' },
+    });
     const onDownload = vi.fn();
     wrap(
       <PreviewComponent
@@ -83,15 +81,13 @@ describe('PreviewComponent deepen residual branches', () => {
 
   it('html error：rawContent 置空；locale 缺省 loading/失败文案', () => {
     vi.mocked(usePreviewContent).mockReturnValue({
-      ready: false,
-      canPreview: true,
-      content: '',
-      error: new Error('boom'),
-      category: 'html',
-      status: 'error',
-      rawContent: '<b>x</b>',
-      mdContent: '',
-    } as any);
+      processResult: {
+        canPreview: true,
+        typeInference: { category: 'text' },
+        dataSource: {},
+      } as any,
+      contentState: { status: 'error', error: 'boom' },
+    });
     wrap(
       <PreviewComponent
         file={{ name: 'a.html', key: 'h', loading: true } as any}
@@ -103,15 +99,13 @@ describe('PreviewComponent deepen residual branches', () => {
 
   it('onLocate/onShare：locale 缺省 title', () => {
     vi.mocked(usePreviewContent).mockReturnValue({
-      ready: true,
-      canPreview: true,
-      content: '# t',
-      error: null,
-      category: 'markdown',
-      status: 'ready',
-      rawContent: '# t',
-      mdContent: '# t',
-    } as any);
+      processResult: {
+        canPreview: true,
+        typeInference: { category: 'text' },
+        dataSource: {},
+      } as any,
+      contentState: { status: 'ready', mdContent: '# t', rawContent: '# t' },
+    });
     const onLocate = vi.fn();
     const onShare = vi.fn();
     wrap(

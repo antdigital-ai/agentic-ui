@@ -56,6 +56,7 @@ vi.mock('slate-react', () => ({
     return React.createElement('div', { 'data-testid': 'mock-editable' });
   },
   ReactEditor: {
+    hasDOMNode: vi.fn(() => true),
     toDOMRange: vi.fn(() => ({
       getBoundingClientRect: () => ({ top: 1 }),
       cloneContents: () => document.createDocumentFragment(),
@@ -525,10 +526,12 @@ describe('Editor deepen3 residual branches', () => {
     container.appendChild(text);
     range.selectNodeContents(text);
     const sel = {
+      anchorNode: text,
+      focusNode: text,
       rangeCount: 1,
       getRangeAt: () => range,
     } as unknown as Selection;
-    vi.spyOn(window, 'getSelection').mockReturnValue(sel);
+    vi.spyOn(document, 'getSelection').mockReturnValue(sel);
 
     renderEditor({ onCompositionActiveChange });
     await act(async () => {
@@ -615,8 +618,8 @@ describe('Editor deepen3 residual branches', () => {
     expect(EditorUtils.focus).toBeDefined();
   });
 
-  it('非折叠选区删除后粘贴；leafRender / eleItemRender / lazy', async () => {
-    setupStore({ readonly: false });
+  it('粘贴时将非折叠选区交给插入处理器；leafRender / eleItemRender / lazy', async () => {
+    const { editor } = setupStore({ readonly: false });
     vi.mocked(Range.isCollapsed).mockReturnValue(false);
     renderEditor({});
     await act(async () => {
@@ -629,7 +632,15 @@ describe('Editor deepen3 residual branches', () => {
         }),
       });
     });
-    expect(Transforms.delete).toHaveBeenCalled();
+    expect(Transforms.delete).not.toHaveBeenCalled();
+    expect(pasteHandlers.handlePlainTextPaste).toHaveBeenCalledWith(
+      editor,
+      'sel',
+      editor.selection,
+      expect.anything(),
+      expect.any(Array),
+      expect.any(Object),
+    );
 
     cleanup();
     setupStore({ readonly: false });

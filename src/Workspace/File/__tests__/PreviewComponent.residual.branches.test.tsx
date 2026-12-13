@@ -48,12 +48,13 @@ const Wrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 describe('PreviewComponent residual branches', () => {
   it('customContent 优先', () => {
     vi.mocked(usePreviewContent).mockReturnValue({
-      ready: true,
-      canPreview: true,
-      content: '',
-      error: null,
-      category: 'text',
-    } as any);
+      processResult: {
+        canPreview: true,
+        typeInference: { category: 'text' },
+        dataSource: {},
+      } as any,
+      contentState: { status: 'ready', mdContent: '', rawContent: '' },
+    });
     render(
       <Wrapper>
         <PreviewComponent
@@ -67,12 +68,13 @@ describe('PreviewComponent residual branches', () => {
 
   it('loading 文件', () => {
     vi.mocked(usePreviewContent).mockReturnValue({
-      ready: false,
-      canPreview: true,
-      content: '',
-      error: null,
-      category: 'text',
-    } as any);
+      processResult: {
+        canPreview: true,
+        typeInference: { category: 'text' },
+        dataSource: {},
+      } as any,
+      contentState: { status: 'ready', mdContent: '', rawContent: '' },
+    });
     render(
       <Wrapper>
         <PreviewComponent
@@ -85,12 +87,13 @@ describe('PreviewComponent residual branches', () => {
 
   it('onBack / onDownload / headerFileOverride', () => {
     vi.mocked(usePreviewContent).mockReturnValue({
-      ready: true,
-      canPreview: true,
-      content: '# hi',
-      error: null,
-      category: 'markdown',
-    } as any);
+      processResult: {
+        canPreview: true,
+        typeInference: { category: 'text' },
+        dataSource: {},
+      } as any,
+      contentState: { status: 'ready', mdContent: '# hi', rawContent: '# hi' },
+    });
     const onBack = vi.fn();
     const onDownload = vi.fn();
     render(
@@ -111,29 +114,30 @@ describe('PreviewComponent residual branches', () => {
 
   it('canPreview false 仍渲染预览壳', () => {
     vi.mocked(usePreviewContent).mockReturnValue({
-      ready: true,
-      canPreview: false,
-      content: '',
-      error: null,
-      category: 'binary',
-    } as any);
+      processResult: {
+        canPreview: false,
+        typeInference: { category: 'text' },
+        dataSource: {},
+      } as any,
+      contentState: { status: 'ready', mdContent: '', rawContent: '' },
+    });
     render(
       <Wrapper>
         <PreviewComponent file={{ name: 'x.bin', key: 'x' } as any} />
       </Wrapper>,
     );
-    expect(document.body.textContent).toMatch(/x\.bin|处理|预览|不支持/);
+    expect(screen.getByTestId('unsupported')).toBeInTheDocument();
   });
 
   it('loading / error / html Segmented；share/download 门控', () => {
     vi.mocked(usePreviewContent).mockReturnValue({
-      ready: false,
-      canPreview: true,
-      content: '',
-      error: null,
-      category: 'text',
-      loading: true,
-    } as any);
+      processResult: {
+        canPreview: true,
+        typeInference: { category: 'text' },
+        dataSource: {},
+      } as any,
+      contentState: { status: 'loading', mdContent: '' },
+    });
     const { rerender } = render(
       <Wrapper>
         <PreviewComponent
@@ -144,12 +148,13 @@ describe('PreviewComponent residual branches', () => {
     expect(document.body).toBeTruthy();
 
     vi.mocked(usePreviewContent).mockReturnValue({
-      ready: true,
-      canPreview: true,
-      content: '<p>h</p>',
-      error: 'boom',
-      category: 'html',
-    } as any);
+      processResult: {
+        canPreview: true,
+        typeInference: { category: 'text' },
+        dataSource: {},
+      } as any,
+      contentState: { status: 'error', error: 'boom' },
+    });
     rerender(
       <Wrapper>
         <PreviewComponent

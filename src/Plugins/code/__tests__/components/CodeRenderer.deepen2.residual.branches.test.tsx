@@ -93,7 +93,7 @@ vi.mock('../../components/index', () => ({
         <button
           type="button"
           data-testid="view-mode-toggle"
-          onClick={onViewModeToggle}
+          onClick={() => onViewModeToggle()}
         >
           toggle
         </button>

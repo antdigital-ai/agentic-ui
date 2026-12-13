@@ -5,12 +5,14 @@ import { renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { useMEditor } from '../editor';
 
+const el = { type: 'paragraph', children: [{ text: '' }] };
 const mockSetNodes = vi.fn();
 const mockFindPath = vi.fn(() => [0, 1]);
 
 vi.mock('slate-react', () => ({
-  useSlate: vi.fn(() => ({})),
+  useSlateStatic: () => ({ node: () => [el] }),
   ReactEditor: {
+    findKey: vi.fn(),
     findPath: (...args: unknown[]) => mockFindPath(...args),
   },
 }));
@@ -27,7 +29,6 @@ vi.mock('slate', () => ({
 
 describe('useMEditor branches', () => {
   it('update 未传 current 时对 el 调用 findPath', () => {
-    const el = { type: 'paragraph', children: [{ text: '' }] };
     mockSetNodes.mockClear();
     mockFindPath.mockClear();
     const { result } = renderHook(() => useMEditor(el as any));
