@@ -17,6 +17,7 @@ import userEvent from '@testing-library/user-event';
 import { message } from 'antd';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withAntdTimers } from '../../../../_test_helpers/utils/withAntdTimers';
 import { I18nContext } from '../../../I18n';
 import { ChartRender } from '../ChartRender';
 
@@ -183,6 +184,8 @@ const wideConfig = {
   x: 'name',
   y: 'value',
 };
+
+withAntdTimers();
 
 describe('ChartRender 分支覆盖', () => {
   beforeEach(() => {
@@ -967,7 +970,6 @@ describe('ChartRender 分支覆盖', () => {
   });
 
   it('数据哈希变化时防抖更新 renderKey', async () => {
-    vi.useFakeTimers({ shouldAdvanceTime: true });
     const { rerender } = renderChart({
       chartType: 'line',
       chartData: [{ name: 'A', value: 1 }],
@@ -997,7 +999,6 @@ describe('ChartRender 分支覆盖', () => {
     await waitFor(() => {
       expect(runtimeCalls.line.length).toBeGreaterThan(before);
     });
-    vi.useRealTimers();
   });
 
   it('groupBy 变化时立即更新 runtime', async () => {
@@ -1205,7 +1206,6 @@ describe('ChartRender 分支覆盖', () => {
   });
 
   it('卸载时取消 debounce 回调', async () => {
-    vi.useFakeTimers({ shouldAdvanceTime: true });
     const { unmount } = renderChart({
       chartType: 'line',
       chartData: [{ name: 'A', value: 1 }],
@@ -1217,7 +1217,6 @@ describe('ChartRender 分支覆盖', () => {
     await act(async () => {
       vi.advanceTimersByTime(1000);
     });
-    vi.useRealTimers();
   });
 
   it('filterBy 变化时更新 scatter 映射', async () => {

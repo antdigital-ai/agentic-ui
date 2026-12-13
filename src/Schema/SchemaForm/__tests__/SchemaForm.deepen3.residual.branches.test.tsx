@@ -2,11 +2,12 @@
  * SchemaForm deepen3：无 properties 默认、array 无 title 的 min/max、裸 object、嵌套 array。
  */
 import '@testing-library/jest-dom';
-import { cleanup, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SchemaForm } from '..';
+import { withAntdTimers } from '../../../../_test_helpers/utils/withAntdTimers';
 import { I18nContext } from '../../../I18n';
 import type { LowCodeSchema } from '../../types';
 
@@ -35,9 +36,10 @@ const baseSchema = (properties: any): LowCodeSchema =>
     component: { properties },
   }) as any;
 
+withAntdTimers();
+
 describe('SchemaForm deepen3 residual branches', () => {
   afterEach(() => {
-    cleanup();
     vi.restoreAllMocks();
   });
 

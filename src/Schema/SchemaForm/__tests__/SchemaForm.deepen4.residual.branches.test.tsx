@@ -3,10 +3,11 @@
  * 嵌套 array/object 的 baseName 路径、object 无 title 的 placeholder。
  */
 import '@testing-library/jest-dom';
-import { cleanup, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import React from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SchemaForm } from '..';
+import { withAntdTimers } from '../../../../_test_helpers/utils/withAntdTimers';
 import { I18nContext } from '../../../I18n';
 import type { LowCodeSchema } from '../../types';
 
@@ -35,14 +36,10 @@ const baseSchema = (properties: any): LowCodeSchema =>
     component: { properties },
   }) as any;
 
-describe('SchemaForm deepen4 residual branches', () => {
-  beforeEach(() => {
-    vi.useFakeTimers({ shouldAdvanceTime: true });
-  });
+withAntdTimers();
 
+describe('SchemaForm deepen4 residual branches', () => {
   afterEach(() => {
-    cleanup();
-    vi.clearAllTimers();
     vi.restoreAllMocks();
   });
 

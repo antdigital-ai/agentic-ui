@@ -2,11 +2,12 @@
  * SchemaForm 残留：空 properties、readonly、无 title 回退 description、嵌套 object。
  */
 import '@testing-library/jest-dom';
-import { cleanup, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SchemaForm } from '..';
+import { withAntdTimers } from '../../../../_test_helpers/utils/withAntdTimers';
 import { I18nContext } from '../../../I18n';
 import type { LowCodeSchema } from '../../types';
 
@@ -46,16 +47,10 @@ const baseSchema = (properties: any): LowCodeSchema =>
     component: { properties },
   }) as any;
 
-describe('SchemaForm residual branches', () => {
-  beforeEach(() => {
-    // Form.Item schedules delayed validation updates even for pristine fields.
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-  });
+withAntdTimers();
 
+describe('SchemaForm residual branches', () => {
   afterEach(() => {
-    cleanup();
-    vi.clearAllTimers();
-    vi.useRealTimers();
     vi.restoreAllMocks();
   });
 
@@ -98,7 +93,7 @@ describe('SchemaForm residual branches', () => {
 
   it('enum / boolean / onValuesChange', async () => {
     const onValuesChange = vi.fn();
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const user = userEvent.setup();
     render(
       <Wrapper>
         <SchemaForm

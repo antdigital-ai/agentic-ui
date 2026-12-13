@@ -2,10 +2,11 @@
  * SchemaForm 分支覆盖：generateRules、各类型表单项、只读/数组/对象边界。
  */
 import '@testing-library/jest-dom';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { withAntdTimers } from '../../../../_test_helpers/utils/withAntdTimers';
 import { I18nContext, compileTemplate } from '../../../I18n';
 import type { LowCodeSchema } from '../../types';
 
@@ -144,11 +145,9 @@ const branchSchema: LowCodeSchema = {
   },
 };
 
-describe('SchemaForm 分支覆盖', () => {
-  afterEach(() => {
-    cleanup();
-  });
+withAntdTimers();
 
+describe('SchemaForm 分支覆盖', () => {
   it('schema.component 缺失时使用 EMPTY_COMPONENT', () => {
     render(
       <Wrapper>
@@ -1527,10 +1526,6 @@ describe('SchemaForm 分支覆盖', () => {
 });
 
 describe('SchemaForm istanbul residual', () => {
-  afterEach(() => {
-    cleanup();
-  });
-
   it('locale 空对象时校验文案走内置 fallback', async () => {
     const user = userEvent.setup();
     const schema: LowCodeSchema = {
@@ -1638,10 +1633,6 @@ describe('SchemaForm istanbul residual', () => {
 });
 
 describe('SchemaForm istanbul buffer：rules 假值 title/description / minItems / readonly', () => {
-  afterEach(() => {
-    cleanup();
-  });
-
   it.skip('required 无 title 用 description；pattern 无 patternMessage', async () => {
     const user = userEvent.setup();
     const schema: LowCodeSchema = {
