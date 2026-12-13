@@ -11,6 +11,9 @@ group:
 
 ## Unreleased
 
+- MarkdownRenderer
+  - ⚡️ 超过 256 块的只读 Markdown 默认按视口挂载，限制超长段落的逐词动画节点数。需要全文 DOM 时可设置 `virtual={false}`。
+
 - MarkdownEditor
   - ⚡️ 稳定插件列表并预先索引节点渲染器，添加纯渲染插件不再重建 Slate 实例和选区。
   - 🐞 后注册的节点渲染器可覆盖默认插件；正确同步只读模式、Slate 子节点和 DOM 属性，保留嵌套代码围栏的解析与导出。

@@ -11,6 +11,9 @@ group:
 
 ## Unreleased
 
+- MarkdownRenderer
+  - ⚡️ Window read-only Markdown above 256 blocks and cap word animation nodes in long paragraphs. Set `virtual={false}` to keep the full DOM.
+
 - MarkdownEditor
   - ⚡️ Stabilize plugin lists and index node renderers once per configuration; adding display-only plugins preserves the Slate instance and selection.
   - 🐞 Allow later node renderers to override defaults, synchronize readonly mode, Slate children and DOM attributes, and preserve nested code fences during parsing and export.

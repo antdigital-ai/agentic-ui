@@ -203,6 +203,7 @@ const InternalMarkdownRenderer = forwardRef<
     linkConfig,
     fncProps,
     streaming: activeStreaming,
+    virtual: props.virtual,
     isFinished: streaming && isFinished,
     fadeTokens: fadeActive,
     // 仅随宿主 fade 配置变化（不随流式结束翻转），驱动 processor 重建重解析缓存块

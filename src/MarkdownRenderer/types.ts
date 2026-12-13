@@ -60,6 +60,8 @@ export interface ContentThrottleOptions {
 export interface MarkdownRendererProps {
   content: string;
   streaming?: boolean;
+  /** 只读 Markdown 超过 256 块时默认按视口渲染，设为 false 可保留全文 DOM。 */
+  virtual?: boolean;
   /** 流式是否已结束；为 true 时限流器立即 flush 剩余内容 */
   isFinished?: boolean;
   /**

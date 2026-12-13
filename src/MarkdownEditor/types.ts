@@ -359,6 +359,8 @@ export type MarkdownEditorProps = {
 
   /** 流式输出模式，同时传入时优先于 typewriter */
   streaming?: boolean;
+  /** 只读 Markdown 超过 256 块时默认按视口渲染，设为 false 可保留全文 DOM。 */
+  virtual?: boolean;
   /** 流式是否完成（仅 renderMode: 'markdown'），未传入时回退到 !streaming */
   isFinished?: boolean;
   /**

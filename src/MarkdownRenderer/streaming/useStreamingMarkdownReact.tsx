@@ -22,6 +22,10 @@ import {
   MarkdownComponentContext,
   useStableMarkdownComponents,
 } from './useStableMarkdownComponents';
+import {
+  VIRTUAL_THRESHOLD,
+  VirtualMarkdownBlocks,
+} from './VirtualMarkdownBlocks';
 
 interface RevisionState {
   prevRevision: string | undefined;
@@ -37,8 +41,7 @@ const INITIAL_REVISION_STATE: RevisionState = {
  * 流式优先的 Markdown → React：每块独立 MarkdownBlockPiece，末块 tail、其余 sealed。
  * 块 key 仅用修订代 + 下标，使「末块晋升为 sealed」时外层组件类型不变，避免子树卸载重挂。
  *
- * 非流式大文档启用分帧渐进渲染：首批只渲染前 N 个块，后续空闲帧逐步追加，
- * 标签页不可见时降级为全量渲染。
+ * 超长文档默认按视口挂载。其余非流式文档分帧追加，标签页不可见时展示全部。
  */
 export const useStreamingMarkdownReact = (
   content: string,
@@ -161,10 +164,12 @@ export const useStreamingMarkdownReact = (
     committedBlocks.current = splitState;
   }, [splitState]);
   const blocks = splitState.blocks;
+  const virtual =
+    options?.virtual !== false && blocks.length > VIRTUAL_THRESHOLD;
 
   // 第二步：分帧渐进——非流式大文档首批只渲染部分块，后续空闲帧追加
   const visibleCount = useProgressiveBlocks(
-    blocks.length,
+    virtual ? 0 : blocks.length,
     !!(options?.streaming || options?.isFinished),
     generation,
   );
@@ -196,7 +201,17 @@ export const useStreamingMarkdownReact = (
   useEffect(() => {
     committedElements.current = elementState;
   }, [elementState]);
-  const renderedBlocks = elementState.node;
+  const renderedBlocks = virtual ? (
+    <VirtualMarkdownBlocks
+      key={generation}
+      blocks={blocks}
+      processor={processor}
+      components={components}
+      streaming={!!options?.streaming}
+    />
+  ) : (
+    elementState.node
+  );
   if (renderedBlocks === null) return null;
   return (
     <MarkdownComponentContext.Provider value={runtime}>
