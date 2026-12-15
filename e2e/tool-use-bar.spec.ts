@@ -9,6 +9,30 @@ test.describe('ToolUseBar 组件', () => {
     expect(toolCount).toBeGreaterThan(0);
   });
 
+  test('键盘可聚焦、展开和收起工具行', async ({ page, toolUseBarPage }) => {
+    await toolUseBarPage.goto();
+    const first = toolUseBarPage.getFirstToolItem();
+    const row = first.getByRole('button', { name: /web_search/ });
+    await row.focus();
+    await page.keyboard.press('Tab');
+    await expect(
+      toolUseBarPage
+        .getToolItem(1)
+        .getByRole('button', { name: /code_analysis/ }),
+    ).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(row).toBeFocused();
+    await expect(row).toHaveAttribute('aria-expanded', 'false');
+    await page.keyboard.press('Enter');
+    await expect(row).toHaveAttribute('aria-expanded', 'true');
+    const body = first.getByText('解析用户搜索意图和关键词');
+    await expect(body).toBeVisible();
+    await page.keyboard.press('Space');
+    await expect(row).toHaveAttribute('aria-expanded', 'false');
+    await expect(body).toBeHidden();
+    await expect(row).toBeFocused();
+  });
+
   test('应该正确显示工具状态', async ({ toolUseBarPage }) => {
     await toolUseBarPage.goto();
     const toolItems = toolUseBarPage.getToolItems();

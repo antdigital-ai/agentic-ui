@@ -107,6 +107,10 @@ const genStyle: GenStyleFn<'ToolUseBar'> = (token) => {
       },
 
       '&-tool-bar': {
+        '&:focus-visible': {
+          outline: `${token.lineWidthFocus}px solid ${token.colorPrimary}`,
+          outlineOffset: token.lineWidth,
+        },
         borderRadius: '12px',
         minHeight: '20px',
         width: '100%',

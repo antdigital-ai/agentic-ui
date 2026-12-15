@@ -11,6 +11,9 @@ group:
 
 ## Unreleased
 
+- ToolUseBar
+  - 🐞 Support Tab navigation and Enter or Space to toggle tool details. Apply `ToolCall.testId` to each item and omit the native tooltip for custom React elements. [#732](https://github.com/antdigital-ai/agentic-ui/issues/732)
+
 - MarkdownRenderer
   - ⚡️ Window read-only Markdown above 256 blocks and cap word animation nodes in long paragraphs. Set `virtual={false}` to keep the full DOM.
 

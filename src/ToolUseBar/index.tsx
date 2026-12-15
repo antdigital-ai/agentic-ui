@@ -96,7 +96,6 @@ const ToolUseBarComponent: React.FC<ToolUseBarProps> = ({
     props.defaultExpandedKeys || [],
     {
       value: props.expandedKeys,
-      onChange: onExpandedKeysChange,
     },
   );
 
@@ -139,7 +138,7 @@ const ToolUseBarComponent: React.FC<ToolUseBarProps> = ({
         tool={tool}
         onClick={props.onToolClick}
         isActive={activeKeys.includes(tool.id)}
-        onActiveChange={handleActiveChange}
+        onActiveChange={onActiveKeysChange ? handleActiveChange : undefined}
         isExpanded={
           onExpandedKeysChange ? expandedKeys.includes(tool.id) : undefined
         }
@@ -157,6 +156,7 @@ const ToolUseBarComponent: React.FC<ToolUseBarProps> = ({
     tools,
     props.onToolClick,
     activeKeys,
+    onActiveKeysChange,
     handleActiveChange,
     onExpandedKeysChange,
     expandedKeys,
