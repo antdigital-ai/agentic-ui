@@ -71,6 +71,12 @@ describe('Bubble readonly renderer selection', () => {
     expect(editorRender).not.toHaveBeenCalled();
   });
 
+  it('passes the full DOM option to the lightweight renderer', () => {
+    render(preview({ virtual: false }));
+    expect(rendererRender.mock.lastCall?.[0].virtual).toBe(false);
+    expect(editorRender).not.toHaveBeenCalled();
+  });
+
   it('flushes a stopped response even when its finished flag is still false', () => {
     const renderPreview = (isAborted: boolean) => (
       <MarkdownPreview

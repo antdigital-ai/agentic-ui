@@ -1036,6 +1036,8 @@ export interface UseMarkdownToReactOptions {
   };
   fncProps?: MarkdownEditorProps['fncProps'];
   streaming?: boolean;
+  /** 只读 Markdown 超过 256 块时默认按视口渲染，设为 false 可保留全文 DOM。 */
+  virtual?: boolean;
   /** A completed stream shows all buffered blocks without static batching. */
   isFinished?: boolean;
   /** 是否对文本拆分 token 做逐词淡入（已含 streaming 判定，由上层解析后传入） */

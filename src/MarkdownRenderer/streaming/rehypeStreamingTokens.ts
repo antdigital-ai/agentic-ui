@@ -56,43 +56,57 @@ const isText = (node: HastNode): node is HastText =>
 const isElement = (node: HastNode): node is HastElement =>
   (node as HastElement).type === 'element';
 
-/**
- * 把文本拆成「连续非空白」与「连续空白」交替的片段。
- * `\s+|\S+` 保证每个片段要么全空白、要么全可见，仅可见片段包裹成 span。
- */
-const wrapTextValue = (value: string): HastNode[] => {
-  const pieces = value.match(/\s+|\S+/g);
-  if (!pieces) return [{ type: 'text', value }];
-  return pieces.map((piece) =>
-    /\S/.test(piece)
-      ? ({
-          type: 'element',
-          tagName: 'span',
-          data: { streamingToken: true },
-          properties: { className: [STREAM_TOKEN_CLASS] },
-          children: [{ type: 'text', value: piece }],
-        } as HastElement)
-      : { type: 'text', value: piece },
-  );
-};
+// A single paragraph or list can be arbitrarily large even in a windowed
+// document. Keep token positions stable on append and leave the suffix intact.
+const MAX_TOKENS_PER_BLOCK = 256;
+
+function appendText(next: HastNode[], value: string, remaining: number) {
+  let cursor = 0;
+  const words = /\S+/g;
+  let match: RegExpExecArray | null;
+  while (remaining > 0 && (match = words.exec(value))) {
+    if (cursor < match.index) {
+      next.push({ type: 'text', value: value.slice(cursor, match.index) });
+    }
+    next.push({
+      type: 'element',
+      tagName: 'span',
+      data: { streamingToken: true },
+      properties: { className: [STREAM_TOKEN_CLASS] },
+      children: [{ type: 'text', value: match[0] }],
+    });
+    cursor = words.lastIndex;
+    remaining--;
+  }
+  if (cursor < value.length || !value) {
+    next.push({ type: 'text', value: value.slice(cursor) });
+  }
+  return remaining;
+}
 
 const isSkipped = (node: HastNode): boolean =>
   isElement(node) && (SKIP_TAGS.has(node.tagName) || isMathElement(node));
 
-const transformChildren = (parent: { children?: HastNode[] }): void => {
+const transformChildren = (
+  parent: { children?: HastNode[] },
+  remaining: number,
+): number => {
   const children = parent.children;
-  if (!children?.length) return;
+  if (!children?.length) return remaining;
 
   const next: HastNode[] = [];
   for (const child of children) {
-    if (isText(child)) {
-      next.push(...wrapTextValue(child.value));
+    if (!remaining) {
+      next.push(child);
+    } else if (isText(child)) {
+      remaining = appendText(next, child.value, remaining);
     } else {
-      if (!isSkipped(child)) transformChildren(child);
+      if (!isSkipped(child)) remaining = transformChildren(child, remaining);
       next.push(child);
     }
   }
   parent.children = next;
+  return remaining;
 };
 
 /**
@@ -105,6 +119,6 @@ export const createStreamingTokenPlugin = (
 ): Plugin => {
   return () => (tree: unknown) => {
     if (!state.enabled) return;
-    transformChildren(tree as { children?: HastNode[] });
+    transformChildren(tree as { children?: HastNode[] }, MAX_TOKENS_PER_BLOCK);
   };
 };

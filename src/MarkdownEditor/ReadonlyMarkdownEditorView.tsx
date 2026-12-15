@@ -218,6 +218,7 @@ const ReadonlyMarkdownEditorView: React.FC<MarkdownEditorProps> = (props) => {
               ref={markdownRendererRef}
               content={initValue}
               streaming={isStreaming}
+              virtual={commentEnabled ? false : props.virtual}
               isFinished={props.isFinished ?? !isStreaming}
               throttleOptions={props.throttleOptions}
               plugins={props.plugins}

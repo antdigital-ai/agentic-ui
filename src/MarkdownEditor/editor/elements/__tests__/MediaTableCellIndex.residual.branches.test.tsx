@@ -14,6 +14,7 @@ vi.mock('../../store', () => ({
 }));
 
 vi.mock('../../../hooks/editor', () => ({
+  useElementSelected: () => false,
   useSelStatus: () => [false, [0]],
 }));
 
@@ -60,20 +61,18 @@ describe('Media / TableCellIndex residual branches', () => {
   });
 
   it('TableCellIndex 渲染', async () => {
-    const mod = await import('../Table/TableCellIndex');
-    const TableCellIndex = (mod as any).default || (mod as any).TableCellIndex;
-    if (!TableCellIndex) {
-      expect(true).toBe(true);
-      return;
-    }
+    const { TableCellIndex } = await import('../Table/TableCellIndex');
+    const { TableContextTestProvider } = await import('../Table/TableContext');
     render(
-      <TableCellIndex
-        element={{ type: 'table-cell', children: [{ text: '' }] }}
-        attributes={{ 'data-slate-node': 'element' }}
-        index={2}
-      >
-        <span data-testid="cell">c</span>
-      </TableCellIndex>,
+      <TableContextTestProvider value={{ deleteIconPosition: { rowIndex: 2 } }}>
+        <table>
+          <tbody>
+            <tr>
+              <TableCellIndex rowIndex={2} targetRow={{ children: [] }} />
+            </tr>
+          </tbody>
+        </table>
+      </TableContextTestProvider>,
     );
     expect(screen.getByTitle('删除整行')).toBeInTheDocument();
   });

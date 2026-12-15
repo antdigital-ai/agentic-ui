@@ -79,6 +79,18 @@ describe('createStreamingTokenPlugin (hast transform)', () => {
     expect(collectSpanTokens(hast)).toEqual(['hello', 'world']);
   });
 
+  it('limits animation across a giant block without losing whitespace or formatted text', () => {
+    const source = 'word  '.repeat(100000);
+    const tree = runProcessor('**start** ' + source + '*end*', {
+      enabled: true,
+    });
+    expect(collectSpanTokens(tree)).toHaveLength(256);
+    const text = (node: any): string =>
+      node.type === 'text' ? node.value : node.children.map(text).join('');
+    expect(text(tree)).toBe('start ' + source + 'end');
+    expect(tree.children[0].children.at(-1).tagName).toBe('em');
+  });
+
   it('keeps fenced code untouched', () => {
     const hast = runProcessor('```js\nconst a = 1;\n```', { enabled: true });
     expect(collectSpanTokens(hast)).toEqual([]);

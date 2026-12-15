@@ -4,10 +4,11 @@
  * SchemaForm.test / deepen2 hang-quarantined。
  */
 import '@testing-library/jest-dom';
-import { cleanup, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import React from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { SchemaForm } from '..';
+import { withAntdTimers } from '../../../../_test_helpers/utils/withAntdTimers';
 import { I18nContext } from '../../../I18n';
 import type { LowCodeSchema } from '../../types';
 
@@ -36,17 +37,9 @@ const baseSchema = (properties: any): LowCodeSchema =>
     component: { properties },
   }) as any;
 
+withAntdTimers();
+
 describe('SchemaForm deepen5 safe residual branches', () => {
-  beforeEach(() => {
-    vi.useFakeTimers({ shouldAdvanceTime: true });
-  });
-
-  afterEach(() => {
-    cleanup();
-    vi.clearAllTimers();
-    vi.useFakeTimers({ shouldAdvanceTime: true });
-  });
-
   it('array of object items + 顶层 object 子字段', () => {
     render(
       <I18nContext.Provider

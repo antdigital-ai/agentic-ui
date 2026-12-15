@@ -17,7 +17,8 @@ vi.mock('../../../Hooks/useRefFunction', () => ({
   useRefFunction: (fn: (...args: any[]) => any) => fn,
 }));
 
-vi.mock('slate', () => ({
+vi.mock('slate', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('slate')>()),
   Editor: {
     fragment: vi.fn(() => [{ type: 'paragraph', children: [{ text: 'x' }] }]),
     hasPath: vi.fn(() => true),
@@ -123,7 +124,6 @@ vi.mock('../utils/editorUtils', () => ({
     deleteAll: vi.fn(),
     focus: vi.fn(),
   },
-  getSelectionFromDomSelection: vi.fn(() => null),
   hasEditableTarget: vi.fn(() => false),
   isEventHandled: vi.fn(() => false),
   findByPathAndText: vi.fn(() => []),
@@ -158,15 +158,16 @@ vi.mock('../utils/htmlToMarkdown', async (importOriginal) => {
   };
 });
 
+vi.mock('../utils/getEditorDOMSelection', () => ({
+  getEditorDOMSelection: vi.fn(() => null),
+}));
+
 import { Editor } from 'slate';
+import { ReactEditor } from 'slate-react';
 import { isWeChat } from '../../../Utils/env';
 import { SlateMarkdownEditor } from '../Editor';
-import {
-  EditorUtils,
-  findByPathAndText,
-  getSelectionFromDomSelection,
-  isPath,
-} from '../utils/editorUtils';
+import { EditorUtils, findByPathAndText, isPath } from '../utils/editorUtils';
+import { getEditorDOMSelection } from '../utils/getEditorDOMSelection';
 
 function setupStore(overrides: Record<string, any> = {}) {
   const editor = {
@@ -296,11 +297,7 @@ describe('Editor deepen9 safe residual branches', () => {
 
   it('onMouseDown slateEditor + copy domSelection 分支', () => {
     setupStore();
-    vi.mocked(getSelectionFromDomSelection).mockReturnValue({
-      anchor: { path: [0, 0], offset: 0 },
-      focus: { path: [0, 0], offset: 1 },
-    } as any);
-    vi.spyOn(window, 'getSelection').mockReturnValue({} as Selection);
+    vi.mocked(getEditorDOMSelection).mockReturnValueOnce({} as Selection);
 
     render(
       <SlateMarkdownEditor
@@ -330,7 +327,11 @@ describe('Editor deepen9 safe residual branches', () => {
       clipboardData: makeClipboard({}),
       target: document.createElement('div'),
     });
-    expect(getSelectionFromDomSelection).toHaveBeenCalled();
+    expect(ReactEditor.setFragmentData).toHaveBeenCalledWith(
+      mockStoreConfig.markdownEditorRef.current,
+      expect.anything(),
+      'copy',
+    );
   });
 
   it('paste：slate-md synthetic miss key + html/rtf', async () => {

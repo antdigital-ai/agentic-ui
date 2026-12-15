@@ -123,10 +123,15 @@ test('流式正文更新不会打断用户向上阅读', async ({ page }) => {
   await expect
     .poll(() => content.evaluate((element) => element.scrollTop))
     .toBe(0);
-  const initialLength = (await content.textContent())?.length ?? 0;
-  await expect
-    .poll(async () => (await content.textContent())?.length ?? 0)
-    .toBeGreaterThan(initialLength + 200);
+  // The amount left to stream depends on how soon the panel overflows.
+  // Require a real update after scrolling and keep checking through the end.
+  const lastSentence = '参考资料链接可打开对应的官方页面。';
+  const initialText = await content.innerText();
+  expect(initialText).not.toContain(lastSentence);
+  await expect(content).toContainText(lastSentence);
+  await expect(
+    page.getByRole('button', { name: '重新演示', exact: true }),
+  ).toBeVisible();
   expect(await content.evaluate((element) => element.scrollTop)).toBe(0);
 });
 

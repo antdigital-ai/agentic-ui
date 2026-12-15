@@ -17,7 +17,8 @@ vi.mock('../../../Hooks/useRefFunction', () => ({
   useRefFunction: (fn: (...args: any[]) => any) => fn,
 }));
 
-vi.mock('slate', () => ({
+vi.mock('slate', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('slate')>()),
   Editor: {
     fragment: vi.fn(() => [{ type: 'paragraph', children: [{ text: 'x' }] }]),
     hasPath: vi.fn(() => true),
@@ -56,7 +57,7 @@ vi.mock('slate-react', () => ({
       cloneContents: () => document.createDocumentFragment(),
     })),
     toDOMNode: vi.fn(() => document.createElement('div')),
-    toSlateRange: vi.fn(() => null),
+    toSlateRange: vi.fn((editor) => editor.selection),
     setFragmentData: vi.fn(),
     insertData: vi.fn(),
     focus: vi.fn(),
@@ -122,7 +123,6 @@ vi.mock('../utils/editorUtils', () => ({
     deleteAll: vi.fn(),
     focus: vi.fn(),
   },
-  getSelectionFromDomSelection: vi.fn(() => null),
   hasEditableTarget: vi.fn(() => false),
   isEventHandled: vi.fn(() => false),
   findByPathAndText: vi.fn(() => []),
@@ -157,15 +157,16 @@ vi.mock('../utils/htmlToMarkdown', async (importOriginal) => {
   };
 });
 
+vi.mock('../utils/getEditorDOMSelection', () => ({
+  getEditorDOMSelection: vi.fn(() => null),
+}));
+
 import { Editor } from 'slate';
+import { ReactEditor } from 'slate-react';
 import { isWeChat } from '../../../Utils/env';
 import { SlateMarkdownEditor } from '../Editor';
-import {
-  EditorUtils,
-  findByPathAndText,
-  getSelectionFromDomSelection,
-  isPath,
-} from '../utils/editorUtils';
+import { EditorUtils, findByPathAndText, isPath } from '../utils/editorUtils';
+import { getEditorDOMSelection } from '../utils/getEditorDOMSelection';
 
 function setupStore(overrides: Record<string, any> = {}) {
   const editor = {
@@ -286,14 +287,18 @@ describe('Editor deepen12 safe residual branches', () => {
         initSchemaValue={[{ type: 'paragraph', children: [{ text: '' }] }]}
       />,
     );
-    vi.spyOn(window, 'getSelection').mockReturnValue({} as Selection);
+    vi.mocked(getEditorDOMSelection).mockReturnValueOnce({} as Selection);
     editableProps.onCut?.({
       preventDefault: vi.fn(),
       stopPropagation: vi.fn(),
       clipboardData: makeClipboard({}),
       target: document.createElement('div'),
     });
-    expect(getSelectionFromDomSelection).toHaveBeenCalled();
+    expect(ReactEditor.setFragmentData).toHaveBeenCalledWith(
+      mockStoreConfig.markdownEditorRef.current,
+      expect.anything(),
+      'cut',
+    );
 
     editableProps.onPaste?.({
       preventDefault: vi.fn(),

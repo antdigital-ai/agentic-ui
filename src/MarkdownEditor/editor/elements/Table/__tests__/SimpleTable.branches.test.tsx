@@ -1,5 +1,5 @@
 /**
- * SimpleTable：markdownEditorRef.current null 时 tablePath 为 []。
+ * SimpleTable：tablePath 为空数组。
  */
 import '@testing-library/jest-dom';
 import { render } from '@testing-library/react';
@@ -8,10 +8,8 @@ import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { SimpleTable } from '../SimpleTable';
 
-vi.mock('../../../store', () => ({
-  useEditorStore: vi.fn(() => ({
-    markdownEditorRef: { current: null },
-  })),
+vi.mock('../utils/useSlateElementPath', () => ({
+  useSlateElementPath: () => [],
 }));
 
 vi.mock('../Table', () => ({
@@ -21,7 +19,7 @@ vi.mock('../Table', () => ({
 }));
 
 describe('SimpleTable branches', () => {
-  it('editor ref 为空时仍渲染表格容器', () => {
+  it('tablePath 为空时仍渲染表格容器', () => {
     const { container } = render(
       <ConfigProvider>
         <SimpleTable

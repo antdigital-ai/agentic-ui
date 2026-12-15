@@ -10,6 +10,7 @@ import {
 import { ConfigProvider, message } from 'antd';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withAntdTimers } from '../../../../_test_helpers/utils/withAntdTimers';
 import { I18nContext } from '../../../I18n';
 
 vi.mock('antd', async (importOriginal) => {
@@ -226,6 +227,8 @@ vi.mock('../QuadrantChart', () => ({
     </div>
   )),
 }));
+
+withAntdTimers();
 
 describe('ChartRender', () => {
   const defaultProps = {

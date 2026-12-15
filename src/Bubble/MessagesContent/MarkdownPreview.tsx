@@ -58,6 +58,7 @@ const RENDERER_CONFIG_KEYS = new Set<keyof MarkdownEditorProps>([
   'typewriter',
   'isFinished',
   'throttleOptions',
+  'virtual',
   'markdownToHtmlOptions',
   'fncProps',
   'linkConfig',
@@ -171,6 +172,7 @@ export const MarkdownPreview = (props: MarkdownPreviewProps) => {
           streaming={isStreaming}
           isFinished={isFinished}
           throttleOptions={rc?.throttleOptions}
+          virtual={rc?.virtual}
           plugins={rc?.plugins}
           remarkPlugins={rc?.markdownToHtmlOptions}
           fncProps={effectiveFncProps}

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TocHeading } from '../../../editor/tools/Leading';
@@ -190,7 +190,15 @@ describe('Leading (TocHeading)', () => {
       Element.prototype.scrollIntoView = vi.fn();
     });
 
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
     it('应该处理锚点点击事件', () => {
+      vi.useFakeTimers();
+      const scrollBy = vi
+        .spyOn(window, 'scrollBy')
+        .mockImplementation(() => {});
       // 创建模拟的DOM元素
       const mockElement = document.createElement('div');
       mockElement.id = '第一章';
@@ -204,7 +212,10 @@ describe('Leading (TocHeading)', () => {
 
       fireEvent.click(firstLink);
 
-      // 验证元素仍然存在
+      // Finish the header offset and Ant Design's 450 ms scroll animation
+      // while the target and the happy-dom document are still mounted.
+      act(() => vi.advanceTimersByTime(500));
+      expect(scrollBy).toHaveBeenCalledWith(0, -100);
       expect(mockElement).toBeInTheDocument();
 
       // 清理

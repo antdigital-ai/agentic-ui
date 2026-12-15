@@ -322,11 +322,13 @@ describe('EditorStore core deepen branches', () => {
     expect(typeof store.getHtmlContent()).toBe('string');
   });
 
-  it('setRuntimeConfig plugins undefined 保留已有 plugins', () => {
+  it('setRuntimeConfig 省略 plugins 保留已有配置，显式 undefined 清空', () => {
     const plugins = [{ name: 'keep-me' }] as any;
     store.setRuntimeConfig({ plugins });
-    store.setRuntimeConfig({ plugins: undefined });
+    store.setRuntimeConfig({});
     expect(store.plugins).toBe(plugins);
+    store.setRuntimeConfig({ plugins: undefined });
+    expect(store.plugins).toBeUndefined();
   });
 
   it('短内容 useRAF true 仍走 _setShortContent', () => {

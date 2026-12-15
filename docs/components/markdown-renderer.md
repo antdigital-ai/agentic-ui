@@ -167,6 +167,13 @@ export default () => (
 | style           | 自定义样式                                                                                            | `React.CSSProperties`                                                               | -                        | -       |
 | tableConfig     | 原生只读表格预览配置，支持按需挂载全屏弹窗或抽屉                                                      | `MarkdownRendererTableConfig`                                                       | -                        | 2.32.48 |
 | throttleOptions | 流式限流与展示配置（含逐词淡入 `fade`）；`streaming={true}` 且未设 `enabled: false` 时默认开启限流    | `ContentThrottleOptions`                                                            | -                        | -       |
+| virtual         | 超过 256 个 Markdown 块时仅挂载视口附近的内容                                                         | `boolean`                                                                           | `true`                   | -       |
+
+### 长文档渲染
+
+`MarkdownRenderer`、只读 `MarkdownEditor` 的 `renderMode="markdown"` 和 Bubble 的 `markdownRenderConfig` 都支持 `virtual`。超过 256 块时，渲染器按视口分组挂载，滚动时用实测高度修正占位。流式结束后仍按视口渲染。表格、连续列表和代码围栏等完整块内部不会分页。单块最多为前 256 个词生成淡入节点，后续文本正常显示。
+
+`ref.current.getDisplayedContent()` 返回已展示的完整 Markdown 源码。离开窗口的组件会卸载，返回时重新挂载。需要浏览器全文查找、跨页全选、打印或保留组件内部状态时，请设置 `virtual={false}`。只读编辑器开启评论时自动保留完整 DOM，供批注定位。
 
 ### MarkdownRendererTableConfig
 

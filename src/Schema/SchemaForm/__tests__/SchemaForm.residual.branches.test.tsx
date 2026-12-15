@@ -7,6 +7,7 @@ import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SchemaForm } from '..';
+import { withAntdTimers } from '../../../../_test_helpers/utils/withAntdTimers';
 import { I18nContext } from '../../../I18n';
 import type { LowCodeSchema } from '../../types';
 
@@ -45,6 +46,8 @@ const baseSchema = (properties: any): LowCodeSchema =>
     },
     component: { properties },
   }) as any;
+
+withAntdTimers();
 
 describe('SchemaForm residual branches', () => {
   afterEach(() => {

@@ -257,7 +257,7 @@ describe('Editor core deepen branches', () => {
     expect(ranges.some((r: any) => r.comment === true)).toBe(true);
   });
 
-  it('readonly SSR window undefined 时跳过 DOM 选区同步', async () => {
+  it('readonly 无 window 时清空选区并通知宿主', async () => {
     const onSelectionChange = vi.fn();
     setupStore({ readonly: true, setDomRect: vi.fn() });
     renderEditor({
@@ -273,7 +273,8 @@ describe('Editor core deepen branches', () => {
       await act(async () => {
         editableProps.onSelect({});
       });
-      expect(onSelectionChange).not.toHaveBeenCalled();
+      expect(onSelectionChange).toHaveBeenCalledWith(null, '', []);
+      expect(mockStoreConfig.markdownEditorRef.current.selection).toBeNull();
     } finally {
       globalThis.window = savedWindow;
     }

@@ -113,7 +113,7 @@ describe('Image residual branches', () => {
     const { rerender } = render(
       <ReadonlyImage src="https://a.png" alt="alt-text" />,
     );
-    expect(screen.getByTestId('antd-img')).toBeInTheDocument();
+    expect(screen.getByAltText('alt-text')).toBeInTheDocument();
 
     storeState.editorProps = {
       image: {
@@ -125,7 +125,7 @@ describe('Image residual branches', () => {
 
     storeState.editorProps = {};
     rerender(<ReadonlyImage src="https://fail.png" alt="broken" />);
-    fireEvent.error(screen.getByTestId('antd-img'));
+    fireEvent.error(screen.getByAltText('broken'));
     expect(screen.getByTestId('media-error-link')).toHaveTextContent('broken');
   });
 
