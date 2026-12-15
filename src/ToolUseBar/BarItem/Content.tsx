@@ -121,12 +121,14 @@ const ToolHeaderRightComponent: React.FC<ToolHeaderRightProps> = ({
   }, [tool.toolName, toolNameClassName]);
 
   const toolTargetElement = useMemo(() => {
-    return tool.toolTarget ? (
-      <div
-        className={toolTargetClassName}
-        title={tool.toolTarget?.toString() ?? undefined}
-      >
-        {tool.toolTarget}
+    const target = tool.toolTarget;
+    const title =
+      typeof target === 'string' || typeof target === 'number'
+        ? String(target)
+        : undefined;
+    return target || target === 0 ? (
+      <div className={toolTargetClassName} title={title}>
+        {target}
       </div>
     ) : null;
   }, [tool.toolTarget, toolTargetClassName]);
@@ -211,7 +213,11 @@ const ToolExpandComponent: React.FC<ToolExpandProps> = ({
     if (!showContent) return null;
 
     return (
-      <div className={toolExpandClassName} onClick={handleClick}>
+      <div
+        className={toolExpandClassName}
+        onClick={handleClick}
+        aria-hidden="true"
+      >
         <ChevronUp style={chevronStyle} />
       </div>
     );
@@ -362,6 +368,7 @@ const ToolContentComponent: React.FC<ToolContentProps> = ({
         className={contentExpandClassName}
         onClick={handleContentExpandToggle}
         data-testid="tool-content-expand"
+        aria-expanded={contentExpanded}
         role="button"
         tabIndex={0}
         onKeyDown={(e) => {
@@ -392,6 +399,11 @@ const ToolContentComponent: React.FC<ToolContentProps> = ({
     </>
   );
 
+  // A summary has no outer item wrapper.
+  const testId =
+    (tool.type === 'summary' ? tool.testId : undefined) ??
+    'tool-user-item-tool-container';
+
   // 禁用动画时使用简单的显示/隐藏
   if (disableAnimation) {
     return showContent && expanded ? (
@@ -400,7 +412,7 @@ const ToolContentComponent: React.FC<ToolContentProps> = ({
           toolContainerClassName,
           `${prefixCls}-tool-container-expanded`,
         )}
-        data-testid="tool-user-item-tool-container"
+        data-testid={testId}
         style={{ overflow: 'hidden' }}
       >
         {innerContent}
@@ -415,7 +427,7 @@ const ToolContentComponent: React.FC<ToolContentProps> = ({
           className={classNames(toolContainerClassName, {
             [`${prefixCls}-tool-container-expanded`]: expanded,
           })}
-          data-testid="tool-user-item-tool-container"
+          data-testid={testId}
           aria-hidden={!expanded}
         >
           <div>{innerContent}</div>

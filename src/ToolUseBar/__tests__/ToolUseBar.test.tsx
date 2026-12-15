@@ -315,7 +315,7 @@ describe('ToolUseBar', () => {
     });
   });
 
-  it('should not show expand button in light mode when content exists', () => {
+  it('keeps a single accessible disclosure in light mode', () => {
     const toolsWithContent = [
       {
         id: 'tool1',
@@ -329,12 +329,11 @@ describe('ToolUseBar', () => {
 
     render(<ToolUseBar tools={toolsWithContent} light={true} />);
 
-    // 在 light 模式下，展开按钮应该被隐藏
-    const expandButtons = screen.queryAllByRole('button');
-    const chevronButtons = expandButtons.filter(
-      (button) => button.querySelector('svg'), // 检查是否包含 SVG 图标
-    );
-    expect(chevronButtons).toHaveLength(0);
+    const row = screen.getByRole('button', { name: /Tool 1/ });
+    expect(row).toHaveAttribute('aria-expanded', 'false');
+    expect(
+      row.querySelector('.ant-agentic-tool-use-bar-tool-expand'),
+    ).toHaveAttribute('aria-hidden', 'true');
   });
 
   it('should add no-animation class when disableAnimation is true', () => {

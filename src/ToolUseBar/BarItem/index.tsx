@@ -84,30 +84,44 @@ const ToolUseBarItemComponent: React.FC<ToolUseBarItemProps> = ({
     return classNames(`${prefixCls}-tool-header`, hashId);
   }, [prefixCls, hashId]);
 
-  const handleClick = useRefFunction((e: React.MouseEvent<HTMLDivElement>) => {
+  const interactive = showContent || !!onClick || !!onActiveChange;
+
+  const activate = useRefFunction(() => {
     onClick?.(tool.id);
-    if (onActiveChange && !showContent) {
-      onActiveChange(tool.id, !isActive);
+    if (showContent) {
+      setExpanded(!expanded);
+    } else {
+      onActiveChange?.(tool.id, !isActive);
     }
-
-    // 如果没有内容需要展示，则早返回
-    if (!showContent) return;
-
-    // 避免在交互性子元素上误触发折叠
-    if (e.target instanceof Element) {
-      const tag = e.target.tagName.toLowerCase();
-      if (['a', 'button', 'input', 'textarea', 'select', 'label'].includes(tag))
-        return;
-    }
-
-    // 使用函数式更新避免闭包陈旧值问题
-    setExpanded((prev) => !prev);
   });
+
+  const handleClick = useRefFunction((e: React.MouseEvent<HTMLDivElement>) => {
+    // A click may originate on an icon or span inside a custom control.
+    const control = (e.target as Element).closest(
+      'a, button, input, textarea, select, label, [role="button"], [role="link"], [contenteditable="true"]',
+    );
+    if (control && control !== e.currentTarget) return;
+    activate();
+  });
+
+  const handleKeyDown = useRefFunction(
+    (e: React.KeyboardEvent<HTMLDivElement>) => {
+      if (
+        e.target !== e.currentTarget ||
+        e.defaultPrevented ||
+        e.nativeEvent.isComposing ||
+        (e.key !== 'Enter' && e.key !== ' ')
+      )
+        return;
+      e.preventDefault();
+      if (!e.repeat) activate();
+    },
+  );
 
   const handleExpandClick = useRefFunction(
     (e: React.MouseEvent<HTMLDivElement>) => {
       e.stopPropagation(); // 阻止事件冒泡到父元素
-      setExpanded((prev) => !prev);
+      setExpanded(!expanded);
     },
   );
 
@@ -128,7 +142,7 @@ const ToolUseBarItemComponent: React.FC<ToolUseBarItemProps> = ({
   return (
     <div
       key={tool.id}
-      data-testid="ToolUserItem"
+      data-testid={tool.testId ?? 'ToolUserItem'}
       className={classNames(toolClassName, {
         [`${prefixCls}-tool-collapsed`]: !showContent,
       })}
@@ -138,7 +152,12 @@ const ToolUseBarItemComponent: React.FC<ToolUseBarItemProps> = ({
           [`${prefixCls}-tool-bar-collapsed`]: !showContent,
         })}
         data-testid="tool-user-item-tool-bar"
-        onClick={handleClick}
+        role={interactive ? 'button' : undefined}
+        tabIndex={interactive ? 0 : undefined}
+        aria-expanded={showContent ? expanded : undefined}
+        aria-pressed={!showContent && onActiveChange ? !!isActive : undefined}
+        onClick={interactive ? handleClick : undefined}
+        onKeyDown={interactive ? handleKeyDown : undefined}
       >
         <div
           className={toolHeaderClassName}

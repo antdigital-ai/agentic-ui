@@ -87,11 +87,17 @@ export default () => {
 | icon         | 自定义图标                         | `React.ReactNode`                             | -      | -    |
 | id           | 工具唯一标识                       | `string`                                      | -      | -    |
 | status       | 工具状态                           | `'idle' \| 'loading' \| 'success' \| 'error'` | -      | -    |
-| testId       | 测试 ID                            | `string`                                      | -      | -    |
+| testId       | 工具项根节点的 `data-testid`         | `string`                                      | -      | -    |
 | time         | 时间信息                           | `React.ReactNode`                             | -      | -    |
 | toolName     | 工具名称                           | `React.ReactNode`                             | -      | -    |
-| toolTarget   | 工具目标                           | `React.ReactNode`                             | -      | -    |
+| toolTarget   | 工具目标，字符串和数字显示原生提示 | `React.ReactNode`                             | -      | -    |
 | type         | 工具类型，'summary' 为特殊的总结项 | `'summary' \| 'normal' \| string`             | -      | -    |
+
+## 键盘操作
+
+使用 Tab 或 Shift+Tab 在可操作的工具行之间移动焦点。按 Enter 或空格可展开或收起详情，读屏软件可通过 `aria-expanded` 获取当前状态。展开箭头与行头共用一个焦点。
+
+没有详情的工具行只有配置了 `onToolClick` 或 `onActiveKeysChange` 才会进入 Tab 顺序。工具名称或目标中的链接和按钮保留各自的键盘操作。
 
 ## 状态样式
 

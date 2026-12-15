@@ -11,6 +11,9 @@ group:
 
 ## Unreleased
 
+- ToolUseBar
+  - 🐞 支持用 Tab 聚焦工具行，用 Enter 或空格展开和收起详情。修复 `ToolCall.testId` 未生效以及自定义目标显示 `[object Object]` 提示的问题。 [#732](https://github.com/antdigital-ai/agentic-ui/issues/732)
+
 - MarkdownRenderer
   - ⚡️ 超过 256 块的只读 Markdown 默认按视口挂载，限制超长段落的逐词动画节点数。需要全文 DOM 时可设置 `virtual={false}`。
 
