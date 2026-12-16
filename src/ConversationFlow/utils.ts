@@ -15,7 +15,8 @@ export function useClock(active: boolean) {
     const timer = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
   }, [active]);
-  return now;
+  // An expired deadline can arrive while the interval is stopped.
+  return active ? now : Date.now();
 }
 
 export function formatDuration(ms: number) {

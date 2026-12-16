@@ -49,6 +49,73 @@ const command = call('统计', 'command', {
 });
 afterEach(() => vi.useRealTimers());
 describe('conversation flow', () => {
+  it('plays the reply through the supplied speech adapter only when enabled', () => {
+    const start = vi.fn();
+    const useSpeech = vi.fn(() => ({
+      isPlaying: false,
+      rate: 1,
+      setRate: vi.fn(),
+      start,
+      stop: vi.fn(),
+      pause: vi.fn(),
+      resume: vi.fn(),
+    }));
+    const originData = message();
+    const { rerender } = render(
+      <Bubble originData={originData} useSpeech={useSpeech} />,
+    );
+    expect(useSpeech).not.toHaveBeenCalled();
+    rerender(
+      <Bubble originData={originData} shouldShowVoice useSpeech={useSpeech} />,
+    );
+    fireEvent.click(screen.getByLabelText('语音播报'));
+    expect(useSpeech).toHaveBeenCalledWith({ text: '回答', defaultRate: 1 });
+    expect(start).toHaveBeenCalledTimes(1);
+  });
+
+  it('preserves extraRightRender arguments, wrapping and explicit suppression', () => {
+    const originData = message();
+    const onReply = vi.fn();
+    const extraRightRender = vi.fn((_props, defaults) => (
+      <div data-testid="custom-right">{defaults.copy}</div>
+    ));
+    const extraRender = vi.fn((_props, actions) => (
+      <section>{actions}</section>
+    ));
+    const { rerender } = render(
+      <Bubble
+        originData={originData}
+        onReply={onReply}
+        onLike={vi.fn()}
+        onDislike={vi.fn()}
+        bubbleRenderConfig={{ extraRightRender, extraRender }}
+      />,
+    );
+    expect(extraRightRender).toHaveBeenCalledWith(
+      expect.objectContaining({
+        bubble: expect.objectContaining({ originData }),
+        onReply,
+      }),
+      expect.objectContaining({
+        like: expect.anything(),
+        disLike: expect.anything(),
+        copy: expect.anything(),
+        reply: null,
+      }),
+    );
+    expect(screen.getByTestId('custom-right').closest('section')).toBeTruthy();
+    expect(screen.queryByLabelText('赞')).toBeNull();
+    rerender(
+      <Bubble
+        originData={originData}
+        bubbleRenderConfig={{ extraRightRender: false }}
+      />,
+    );
+    expect(screen.queryByTestId('custom-right')).toBeNull();
+    expect(screen.queryByLabelText('复制')).toBeNull();
+    expect(screen.queryByLabelText('赞')).toBeNull();
+  });
+
   it('uses matching decorative icons and preserves custom tool and avatar content', () => {
     const custom = { ...read, icon: <span data-testid="host-icon">R</span> };
     const { container, rerender } = render(
@@ -776,7 +843,20 @@ describe('conversation flow', () => {
       {
         ...read,
         flow: { kind: 'tool' as const },
-        toolName: <button type="button">自定义</button>,
+        toolName: (
+          <>
+            <button type="button">自定义</button>
+            <label>
+              <span>标签</span>
+            </label>
+            <span role="button">
+              <span>操作</span>
+            </span>
+            <span role="link">
+              <span>链接</span>
+            </span>
+          </>
+        ),
       },
     ];
     render(
@@ -790,8 +870,11 @@ describe('conversation flow', () => {
         })}
       />,
     );
-    fireEvent.click(screen.getByText('自定义'));
+    for (const label of ['自定义', '标签', '操作', '链接']) {
+      fireEvent.click(screen.getByText(label));
+    }
     expect(click).not.toHaveBeenCalled();
+    expect(active).not.toHaveBeenCalled();
     fireEvent.click(screen.getByTestId('tool-user-item-tool-bar'));
     expect(click).toHaveBeenCalledWith('README.md');
     expect(active).toHaveBeenCalledWith(['README.md']);

@@ -128,9 +128,9 @@ export function FlowNotice({
     const timer = setTimeout(() => setHidden(true), duration);
     return () => clearTimeout(timer);
   }, [description, variant, duration]);
-  const now = useClock(!!until && until > Date.now());
-  if (hidden || (until && now >= until)) return null;
-  const seconds = until ? Math.ceil((until - now) / 1000) : 0;
+  const now = useClock(until != null && until > Date.now());
+  if (hidden || (until != null && now >= until)) return null;
+  const seconds = until == null ? 0 : Math.ceil((until - now) / 1000);
   const buttons = history ? null : <ActionList actions={actions} />;
   if (variant === 'section')
     return (

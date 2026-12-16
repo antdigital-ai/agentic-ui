@@ -1,6 +1,8 @@
 import { Button, Dropdown, Input, Modal, Select } from 'antd';
 import React, { useContext, useEffect, useState } from 'react';
+import { VoiceButton } from '../Bubble/MessagesContent/VoiceButton';
 import type { BubbleProps, MessageBubbleData } from '../Bubble/type';
+import { useLocale } from '../I18n';
 import { ToolUseBar } from '../ToolUseBar';
 import { ActionList, CopyAction, FlowNotice, useAction } from './Actions';
 import { Changes, Sources } from './Details';
@@ -18,6 +20,7 @@ interface FlowMessageProps {
   message: MessageBubbleData;
   bubble: BubbleProps;
   flow: ConversationFlowConfig;
+  toolbar?: React.ReactNode;
   children?: React.ReactNode;
 }
 
@@ -211,12 +214,17 @@ function MessageActions({
   onEdit,
 }: FlowMessageProps & { onEdit?: () => void }) {
   const en = useEnglish();
+  const locale = useLocale();
   const [feedback, setFeedback] = useState(message.feedback);
   useEffect(() => setFeedback(message.feedback), [message.feedback]);
   const { run, pending, error } = useAction();
   const text =
     message.originContent ??
     (typeof message.content === 'string' ? message.content : '');
+  const speechText =
+    typeof message.content === 'string' || typeof message.content === 'number'
+      ? String(message.content)
+      : '';
   const user = message.role === 'user';
   const time = user ? message.createAt : message.endTime;
   const canCopy =
@@ -270,6 +278,13 @@ function MessageActions({
     <div data-flow="toolbar">
       {user && stamp}
       {text && canCopy && <CopyAction text={text} />}
+      {bubble.shouldShowVoice &&
+        speechText &&
+        !message.extra?.answerStatus &&
+        speechText !==
+          (locale?.['chat.message.aborted'] || '回答已停止生成') && (
+          <VoiceButton text={speechText} useSpeech={bubble.useSpeech} />
+        )}
       {onEdit && (
         <Button
           type="text"
@@ -296,6 +311,7 @@ export function FlowMessage({
   message,
   bubble,
   flow,
+  toolbar,
   children,
 }: FlowMessageProps) {
   const en = useEnglish();
@@ -333,16 +349,19 @@ export function FlowMessage({
     flow.onEdit &&
     (editableId === undefined ? !history : editableId === message.id);
   const extraRender = bubble.bubbleRenderConfig?.extraRender;
-  const defaultActions = (
-    <MessageActions
-      bubble={bubble}
-      flow={flow}
-      message={message}
-      onEdit={
-        editable ? () => setDraft(String(message.content ?? '')) : undefined
-      }
-    />
-  );
+  const defaultActions =
+    toolbar === undefined ? (
+      <MessageActions
+        bubble={bubble}
+        flow={flow}
+        message={message}
+        onEdit={
+          editable ? () => setDraft(String(message.content ?? '')) : undefined
+        }
+      />
+    ) : (
+      toolbar
+    );
   const hasProcess = flow.tools?.some((tool) => visibleTool(tool, history));
   const notice =
     flow.notice ??

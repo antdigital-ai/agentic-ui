@@ -114,11 +114,10 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
   const { hashId } = useStyle(baseCls, props.disableHoverAnimation);
   const locale = useLocale();
   const { sendNotice } = props;
-  const now = useClock(!!sendNotice?.until && sendNotice.until > Date.now());
+  const until = sendNotice?.until;
+  const now = useClock(until != null && until > Date.now());
   const blocked =
-    sendNotice &&
-    sendNotice.block !== false &&
-    (!sendNotice.until || sendNotice.until > now);
+    sendNotice && sendNotice.block !== false && (until == null || until > now);
   const sendButtonProps = blocked
     ? { ...props.sendButtonProps, disabled: true }
     : props.sendButtonProps;
@@ -345,7 +344,7 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
     isLoading,
   });
 
-  const editorReadonly = isLoading || !!props.typing;
+  const responding = isLoading || !!props.typing;
 
   // 输入框工具行附加组件（对齐 dtcoder-ide Composer 工具栏）：
   // - 分支触发器（branch）：图标 + 分支名 + 下拉切换
@@ -429,7 +428,7 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
       hashId={hashId}
       hasTools={!!props.toolsRender}
       onResize={onSendActionsResize}
-      sendButtonProps={sendButtonProps}
+      sendButtonProps={responding ? props.sendButtonProps : sendButtonProps}
       triggerSendKey={props.triggerSendKey}
     />
   );
@@ -579,7 +578,7 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
                 floatBar={{
                   enable: false,
                 }}
-                readonly={editorReadonly}
+                readonly={responding}
                 contentStyle={{
                   alignItems: 'flex-start',
                   padding: 'var(--padding-3x)',

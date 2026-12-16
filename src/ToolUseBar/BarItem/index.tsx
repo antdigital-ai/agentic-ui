@@ -2,6 +2,7 @@ import classNames from 'clsx';
 import { useMergedState } from 'rc-util';
 import React, { memo, useMemo } from 'react';
 import { useRefFunction } from '../../Hooks/useRefFunction';
+import { isNestedControl } from '../isNestedControl';
 import {
   ToolContent,
   ToolExpand,
@@ -97,11 +98,7 @@ const ToolUseBarItemComponent: React.FC<ToolUseBarItemProps> = ({
   });
 
   const handleClick = useRefFunction((e: React.MouseEvent<HTMLDivElement>) => {
-    // A click may originate on an icon or span inside a custom control.
-    const control = (e.target as Element).closest(
-      'a, button, input, textarea, select, label, [role="button"], [role="link"], [contenteditable="true"]',
-    );
-    if (control && control !== e.currentTarget) return;
+    if (isNestedControl(e)) return;
     activate();
   });
 

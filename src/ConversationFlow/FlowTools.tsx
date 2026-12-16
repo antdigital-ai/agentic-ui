@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { ToolCall, ToolUseBarProps } from '../ToolUseBar';
+import { isNestedControl } from '../ToolUseBar/isNestedControl';
 import { ActionList, FlowDecisionCard, isApproval } from './Actions';
 import { Counts, ToolDetails, ToolProgress } from './Details';
 import { FlowIcon, type FlowIconName } from './FlowIcon';
@@ -264,13 +265,7 @@ export function FlowTools(props: ToolUseBarProps) {
               : undefined
           }
           onClick={(event) => {
-            if (
-              !interactive ||
-              (event.target as Element).closest(
-                'button,a,input,select,textarea,[contenteditable=true]',
-              )
-            )
-              return;
+            if (!interactive || isNestedControl(event)) return;
             activate();
           }}
           onKeyDown={(event) => {

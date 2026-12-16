@@ -12,6 +12,7 @@ group:
 ## Unreleased
 
 - Bubble / ToolUseBar
+  - 🐞 Preserve `shouldShowVoice`, `useSpeech` and `extraRightRender` in conversation flows. Clicking a label, custom button or link inside a tool row no longer activates the row.
   - 🐞 Fixed duplicate radio circles and compressed letter markers in clarification cards. Each marker stays at 24 × 24 px and arrow keys still select answers.
   - 💄 Inline file names now share the surrounding Markdown text baseline. File icons stay centered on the first line when long names wrap.
   - 💄 Clarification cards align the custom answer with the lettered choices and place the recommendation on the right. Switching between choices preserves the custom draft.
@@ -27,6 +28,7 @@ group:
   - 🐞 Fix the user toolbar overlapping attachments on hover and prevent declined tools from appearing as executed.
   - 📖 Search 112 examples by name or specification ID, compare states and expand tool details in the [conversation flow matrix](../components/bubble.md#conversation-flow).
 - MarkdownInputField / MarkdownRenderer
+  - 🐞 Keep Stop available when `sendNotice` blocks new messages. Expired notices no longer prevent sending.
   - 🆕 Keep drafts while sending is restricted with `sendNotice`. Use `preserveDocument` to parse multi-paragraph disclosures and footnotes together.
 
 - ToolUseBar

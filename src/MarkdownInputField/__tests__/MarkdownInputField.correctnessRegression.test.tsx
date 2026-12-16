@@ -298,6 +298,77 @@ describe('MarkdownInputField correctness regressions', () => {
     },
   );
 
+  it('treats a zero timestamp as an expired send notice', () => {
+    render(
+      <MarkdownInputField sendNotice={{ description: '已过期', until: 0 }} />,
+    );
+    expect(screen.queryByText('已过期')).toBeNull();
+    expect(screen.getByTestId('send-button')).not.toHaveAttribute(
+      'aria-disabled',
+    );
+  });
+
+  it.each([false, true])(
+    'unblocks expired notices before the next tick (initially active: %s)',
+    (active) => {
+      const now = Date.now();
+      const clock = vi.spyOn(Date, 'now').mockReturnValue(now);
+      const until = now + 500;
+      const { rerender } = render(
+        <MarkdownInputField
+          sendNotice={{
+            description: '暂缓发送',
+            until: active ? until : undefined,
+          }}
+        />,
+      );
+      expect(screen.getByTestId('send-button')).toHaveAttribute(
+        'aria-disabled',
+        'true',
+      );
+      clock.mockReturnValue(until + 1);
+      rerender(
+        <MarkdownInputField sendNotice={{ description: '暂缓发送', until }} />,
+      );
+      expect(screen.queryByText('暂缓发送')).toBeNull();
+      expect(screen.getByTestId('send-button')).not.toHaveAttribute(
+        'aria-disabled',
+      );
+    },
+  );
+
+  it.each(['typing', 'loading'])(
+    'allows Stop during %s while the notice blocks new sends',
+    async (mode) => {
+      const request = deferred();
+      const onSend = vi.fn(() => request.promise);
+      const onStop = vi.fn();
+      const props = {
+        onStop,
+        onSend,
+        allowEmptySubmit: true,
+        typing: mode === 'typing',
+      };
+      const { rerender } = render(<MarkdownInputField {...props} />);
+      if (mode === 'loading')
+        fireEvent.click(screen.getByTestId('send-button'));
+      const sendNotice = { description: '暂停发送' };
+      rerender(<MarkdownInputField {...props} sendNotice={sendNotice} />);
+      fireEvent.click(screen.getByTestId('send-button'));
+      expect(onStop).toHaveBeenCalledTimes(1);
+      await act(async () => request.resolve());
+      rerender(
+        <MarkdownInputField
+          {...props}
+          typing={false}
+          sendNotice={sendNotice}
+        />,
+      );
+      fireEvent.click(screen.getByTestId('send-button'));
+      expect(onSend).toHaveBeenCalledTimes(mode === 'loading' ? 1 : 0);
+    },
+  );
+
   it('preserves the draft through a send restriction and permits Enter after recovery', async () => {
     const inputRef = React.createRef<MarkdownEditorInstance>();
     const onSend = vi.fn().mockResolvedValue(undefined);
