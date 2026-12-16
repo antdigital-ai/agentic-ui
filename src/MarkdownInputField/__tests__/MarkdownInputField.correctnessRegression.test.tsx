@@ -52,6 +52,58 @@ async function waitForDebouncedChanges() {
 }
 
 describe('MarkdownInputField correctness regressions', () => {
+  it('routes empty Enter to continuation once, and typed text to send', async () => {
+    const request = deferred();
+    const onContinue = vi.fn(() => request.promise);
+    const onSend = vi.fn().mockResolvedValue(undefined);
+    const props = { onContinue, onSend };
+    const { rerender } = render(<MarkdownInputField {...props} />);
+    const field = screen.getByTestId('markdown-input-field');
+    fireEvent.keyDown(field, { key: 'Enter' });
+    fireEvent.keyDown(field, { key: 'Enter' });
+    expect(onContinue).toHaveBeenCalledTimes(1);
+    expect(onSend).not.toHaveBeenCalled();
+    await act(async () => request.resolve());
+    rerender(<MarkdownInputField {...props} value="follow up" />);
+    fireEvent.click(screen.getByTestId('send-button'));
+    await waitFor(() =>
+      expect(onSend).toHaveBeenCalledExactlyOnceWith('follow up'),
+    );
+  });
+  it('queues in order across reconnects and retries a failed head before sending the rest', async () => {
+    const request = deferred();
+    const onSend = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockReturnValueOnce(request.promise)
+      .mockResolvedValue(undefined);
+    const props = {
+      onSend,
+      followups: { items: [{ text: 'first' }, { text: 'second' }] },
+    };
+    const notice = { description: 'reconnecting', queue: true };
+    const { rerender } = render(
+      <MarkdownInputField {...props} sendNotice={notice} />,
+    );
+    for (const name of ['first', 'second']) {
+      fireEvent.click(screen.getByRole('button', { name }));
+      await waitFor(() => expect(screen.getAllByText(name)).toHaveLength(2));
+    }
+    expect(onSend).not.toHaveBeenCalled();
+    rerender(<MarkdownInputField {...props} />);
+    const retry = await screen.findByRole('button', { name: /重\s*试/ });
+    expect(onSend).toHaveBeenCalledExactlyOnceWith('first');
+    fireEvent.click(retry);
+    await waitFor(() => expect(onSend).toHaveBeenCalledTimes(2));
+    rerender(<MarkdownInputField {...props} sendNotice={notice} />);
+    await act(async () => request.resolve());
+    expect(onSend.mock.calls).toEqual([['first'], ['first']]);
+    rerender(<MarkdownInputField {...props} />);
+    await waitFor(() =>
+      expect(onSend.mock.calls).toEqual([['first'], ['first'], ['second']]),
+    );
+    await waitFor(() => expect(screen.queryByText(/排队中/)).toBeNull());
+  });
   it('applies focused controlled resets and draft changes through the real editor', async () => {
     const inputRef = React.createRef<MarkdownEditorInstance>();
     const { rerender } = render(

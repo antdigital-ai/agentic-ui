@@ -114,6 +114,10 @@ export interface FlowStep {
   sources?: FlowSource[];
   media?: FlowMedia[];
   progress?: number;
+  /** Retry a failed plan or generation. Video retries require fresh confirmation. */
+  onRetry?: () => void | Promise<void>;
+  /** Video parameters and estimated cost shown before retrying. */
+  retryDescription?: React.ReactNode;
   tasks?: { title: string; status: 'pending' | 'running' | 'done' | 'error' }[];
   decision?: FlowDecision;
   actions?: FlowAction[];

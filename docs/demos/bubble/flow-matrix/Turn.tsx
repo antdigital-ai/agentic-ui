@@ -5,7 +5,7 @@ import {
   type ToolCall,
   type ToolDensity,
 } from '@ant-design/agentic-ui';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { FlowIcon } from '../../../../src/ConversationFlow/FlowIcon';
 import type { ExampleProps } from './catalog';
 import { attachments, change, images, sources, tool, video } from './samples';
@@ -287,7 +287,18 @@ interface TurnProps extends ExampleProps {
   density: ToolDensity;
 }
 export function Turn(props: TurnProps) {
-  const { id, variant, state, details, density } = props;
+  const { id, variant, details, density } = props;
+  const [retryProgress, setRetryProgress] = useState<number>();
+  const retrying = retryProgress != null && retryProgress < 100;
+  useEffect(() => {
+    if (!retrying) return;
+    const timer = setInterval(
+      () => setRetryProgress((previous) => Math.min(100, (previous ?? 0) + 10)),
+      240,
+    );
+    return () => clearInterval(timer);
+  }, [retrying]);
+  const state = retryProgress == null ? props.state : retrying ? 0 : 2;
   const [now] = useState(Date.now);
   const [text, setText] = useState(
     variant === 3
@@ -321,7 +332,11 @@ export function Turn(props: TurnProps) {
   const running = state === 0 && !identity,
     failed = state === 3,
     history = state === 4;
-  const rows = steps(props);
+  const rows = steps({ ...props, state });
+  const canRetry = id === 'plan-card' || id === 'generate-video';
+  if (id === 'loop-receipt' && !running) {
+    rows.unshift(tool('read', 'README.md', {}, '已核对循环任务中的项目指南。'));
+  }
   if (id.startsWith('session-')) return <ToolUseBar tools={rows} />;
   const tools = rows.map((row, i): ToolCall => {
     const last = i === rows.length - 1,
@@ -329,8 +344,26 @@ export function Turn(props: TurnProps) {
       loading = running && last;
     return {
       ...row,
+      flow:
+        canRetry && row.flow
+          ? {
+              ...row.flow,
+              onRetry: () => setRetryProgress(0),
+              retryDescription:
+                id === 'generate-video'
+                  ? '5 秒 · 16:9 · 480 × 270 · 预计消耗 10 积分'
+                  : undefined,
+              progress:
+                id === 'generate-video' && retrying
+                  ? retryProgress
+                  : row.flow.progress,
+            }
+          : row.flow,
       status: error ? 'error' : loading ? 'loading' : 'success',
-      errorMessage: error ? '本步骤未完成，请检查输入和访问权限。' : undefined,
+      errorMessage:
+        error && id !== 'loop-receipt'
+          ? '本步骤未完成，请检查输入和访问权限。'
+          : undefined,
     };
   });
   const flow: ConversationFlowConfig = {
@@ -349,9 +382,10 @@ export function Turn(props: TurnProps) {
           : 'icon',
     tokens: 1368,
     tips: ['正在核对项目配置', '正在整理说明'],
-    notice: failed
-      ? { description: '本轮未完成。', variant: 'inline', severity: 'error' }
-      : undefined,
+    notice:
+      failed && !canRetry && id !== 'loop-receipt'
+        ? { description: '本轮未完成。', variant: 'inline', severity: 'error' }
+        : undefined,
   };
   return (
     <Bubble
@@ -365,7 +399,7 @@ export function Turn(props: TurnProps) {
               : undefined,
       }}
       originData={{
-        id: id + '-' + state,
+        id,
         role: 'assistant',
         content: identity
           ? '已准备好核对项目指南。'

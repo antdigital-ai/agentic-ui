@@ -362,12 +362,18 @@ export function FlowMessage({
     ) : (
       toolbar
     );
-  const hasProcess = flow.tools?.some((tool) => visibleTool(tool, history));
+  const loopReceipts = flow.tools?.filter(
+    (tool) => tool.flow?.kind === 'loop' && visibleTool(tool, history),
+  );
+  const processTools = loopReceipts?.length
+    ? flow.tools?.filter((tool) => tool.flow?.kind !== 'loop')
+    : flow.tools;
+  const hasProcess = processTools?.some((tool) => visibleTool(tool, history));
   const notice =
     flow.notice ??
-    (message.isAborted
+    (message.isAborted && (!message.content || (bubble.onReply && !history))
       ? {
-          description: en ? 'Stopped' : '已停止',
+          description: message.content ? null : en ? 'Stopped' : '已停止',
           variant: 'inline' as const,
           severity: 'info' as const,
           actions: bubble.onReply
@@ -417,6 +423,7 @@ export function FlowMessage({
             <div data-flow="process-body">
               <ToolUseBar
                 {...flow}
+                tools={processTools}
                 onDecisionChange={(id, result) => {
                   setResolved((previous) => new Set(previous).add(id));
                   flow.onDecisionChange?.(id, result);
@@ -428,6 +435,14 @@ export function FlowMessage({
           </FlowFold>
         </div>
       )}
+      {loopReceipts?.map((tool) => (
+        <div key={tool.id} data-flow="loop-receipt">
+          {tool.icon ?? <FlowIcon name="loop" />}
+          <span>
+            {tool.toolName} {tool.toolTarget}
+          </span>
+        </div>
+      ))}
       {editable && draft !== undefined ? (
         <div data-flow="stack">
           <Input.TextArea
@@ -478,6 +493,7 @@ export function FlowMessage({
       )}
       {notice && <FlowNotice {...notice} history={history} />}
       {!active &&
+        !message.isAborted &&
         extraRender !== false &&
         (!editable || draft === undefined) &&
         (extraRender ? extraRender(bubble, defaultActions) : defaultActions)}

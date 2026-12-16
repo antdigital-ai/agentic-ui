@@ -1,10 +1,10 @@
-import { Image, Progress } from 'antd';
-import React from 'react';
+import { Button, Image, Modal, Progress } from 'antd';
+import React, { useState } from 'react';
 import type { ToolCall } from '../ToolUseBar';
 import { shouldRenderUrlAsPlainText } from '../Utils/htmlUrlSafety';
-import { CopyAction } from './Actions';
+import { CopyAction, FlowDecisionCard, useAction } from './Actions';
 import { FlowIcon } from './FlowIcon';
-import type { FlowChange, FlowSource } from './types';
+import type { FlowChange, FlowMedia, FlowSource } from './types';
 import { useEnglish } from './utils';
 
 export function Sources({
@@ -122,7 +122,102 @@ export function Changes({ changes }: { changes: FlowChange[] }) {
   );
 }
 
-export function ToolDetails({ tool }: { tool: ToolCall }) {
+function VideoPreview({ item }: { item: FlowMedia }) {
+  const [open, setOpen] = useState(false);
+  const en = useEnglish();
+  return (
+    <>
+      <button
+        type="button"
+        data-flow="video"
+        aria-label={(en ? 'Play ' : '播放 ') + item.name}
+        onClick={() => setOpen(true)}
+      >
+        {item.poster && !shouldRenderUrlAsPlainText(item.poster) ? (
+          <img alt="" src={item.poster} />
+        ) : (
+          <video
+            preload="metadata"
+            muted
+            playsInline
+            aria-hidden="true"
+            src={item.url}
+          />
+        )}
+        <FlowIcon name="play" size={22} />
+      </button>
+      <Modal
+        open={open}
+        centered
+        footer={null}
+        title={item.name}
+        onCancel={() => setOpen(false)}
+        width={880}
+      >
+        {open && (
+          <video
+            autoPlay
+            playsInline
+            controls
+            style={{ display: 'block', width: '100%', maxHeight: '72vh' }}
+            src={item.url}
+            aria-label={item.name}
+          />
+        )}
+      </Modal>
+    </>
+  );
+}
+
+export function RetryAction({ tool }: { tool: ToolCall }) {
+  const en = useEnglish();
+  const { run, pending, error } = useAction();
+  const [confirm, setConfirm] = useState(false);
+  const { kind, onRetry, retryDescription, decision } = tool.flow ?? {};
+  if (!onRetry) return null;
+  if (confirm)
+    return (
+      <FlowDecisionCard
+        decision={{
+          type: 'video',
+          title: decision?.title ?? (
+            <>
+              {en ? 'Generate video again?' : '重新生成视频？'}{' '}
+              {tool.toolTarget}
+            </>
+          ),
+          description: retryDescription ?? decision?.description,
+          onDecision: async (action) => {
+            if (action === 'allow') await onRetry();
+            setConfirm(false);
+          },
+        }}
+      />
+    );
+  return (
+    <>
+      {error}
+      <Button
+        size="small"
+        loading={!!pending}
+        onClick={() => {
+          if (kind === 'generate-video') setConfirm(true);
+          else void run('retry', onRetry);
+        }}
+      >
+        {en ? 'Retry' : '重试'}
+      </Button>
+    </>
+  );
+}
+
+export function ToolDetails({
+  tool,
+  history,
+}: {
+  tool: ToolCall;
+  history?: boolean;
+}) {
   const en = useEnglish();
   const { command, output, change, sources, media, tasks, kind } =
     tool.flow ?? {};
@@ -162,15 +257,7 @@ export function ToolDetails({ tool }: { tool: ToolCall }) {
                   height={108}
                 />
               ) : (
-                <div data-flow="video" key={item.url}>
-                  <video
-                    controls
-                    preload="metadata"
-                    poster={item.poster}
-                    src={item.url}
-                    aria-label={item.name}
-                  />
-                </div>
+                <VideoPreview key={item.url} item={item} />
               ),
             )}
           </Image.PreviewGroup>
@@ -186,12 +273,40 @@ export function ToolDetails({ tool }: { tool: ToolCall }) {
       ))}
       {tool.content}
       {tool.errorMessage && <div role="alert">{tool.errorMessage}</div>}
+      {!history &&
+        kind !== 'plan' &&
+        tool.status === 'error' &&
+        tool.flow?.onRetry && (
+          <div data-flow="retry">
+            <RetryAction tool={tool} />
+          </div>
+        )}
     </>
   );
 }
 
 export function ToolProgress({ tool }: { tool: ToolCall }) {
   const progress = tool.flow?.progress;
+  const en = useEnglish();
+  if (
+    tool.status === 'loading' &&
+    (tool.flow?.kind === 'generate-video' ||
+      tool.flow?.kind === 'generate-image')
+  ) {
+    return (
+      <div
+        data-flow="generating"
+        role="progressbar"
+        aria-label={en ? 'Generating' : '生成中'}
+        aria-valuenow={progress}
+      >
+        {Array.from({ length: 9 }, (_, i) => (
+          <span key={i} style={{ animationDelay: (i - 9) * 120 + 'ms' }} />
+        ))}
+        {progress != null && <small>{progress}%</small>}
+      </div>
+    );
+  }
   return progress === undefined ? null : (
     <Progress
       size="small"

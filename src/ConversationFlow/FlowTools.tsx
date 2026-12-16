@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import type { ToolCall, ToolUseBarProps } from '../ToolUseBar';
 import { isNestedControl } from '../ToolUseBar/isNestedControl';
 import { ActionList, FlowDecisionCard, isApproval } from './Actions';
-import { Counts, ToolDetails, ToolProgress } from './Details';
+import { Counts, RetryAction, ToolDetails, ToolProgress } from './Details';
 import { FlowIcon, type FlowIconName } from './FlowIcon';
 import { FlowFold, useHeightMotion } from './motion';
 import { useFlowStyle } from './style';
@@ -160,6 +160,7 @@ export function FlowTools(props: ToolUseBarProps) {
         if (!flow) continue;
         if (
           (status === 'success' && previewKinds.has(flow.kind)) ||
+          (flow.kind === 'plan' && status !== 'success') ||
           (density === 'detailed' &&
             (flow.kind === 'command' || flow.kind === 'edit'))
         )
@@ -220,6 +221,7 @@ export function FlowTools(props: ToolUseBarProps) {
       grouped ||
       first.content ||
       first.errorMessage ||
+      (failed && step?.onRetry && !history) ||
       step?.command ||
       step?.output !== undefined ||
       change?.diff ||
@@ -244,6 +246,39 @@ export function FlowTools(props: ToolUseBarProps) {
     const title = grouped
       ? groupTitle(rows, density, en)
       : titleFor(displayTool, en);
+    if (step?.kind === 'plan' && tasks) {
+      const completed = tasks.filter((task) => task.status === 'done').length;
+      return (
+        <div
+          key={id}
+          data-flow="plan"
+          data-testid={first.testId ?? 'ToolUserItem'}
+        >
+          <div data-flow="row">
+            <button
+              type="button"
+              data-testid="tool-user-item-tool-bar"
+              aria-expanded={open}
+              onClick={activate}
+            >
+              <FlowIcon name="plan" />
+              <span data-flow="title">{title}</span>
+              <span>
+                {completed}/{tasks.length}
+              </span>
+              <FlowIcon name="right" />
+            </button>
+            {failed && !history && step.onRetry && <RetryAction tool={first} />}
+          </div>
+          <FlowFold open={open}>
+            <div data-flow="tasks">
+              <ToolDetails tool={first} history={history} />
+            </div>
+          </FlowFold>
+          {!history && <ActionList actions={step.actions} />}
+        </div>
+      );
+    }
     return (
       <div
         key={id}
@@ -363,7 +398,7 @@ export function FlowTools(props: ToolUseBarProps) {
                 {grouped ? (
                   rows.map((row) => renderRows([row]))
                 ) : (
-                  <ToolDetails tool={displayTool} />
+                  <ToolDetails tool={displayTool} history={history} />
                 )}
               </div>
             )}
@@ -371,7 +406,7 @@ export function FlowTools(props: ToolUseBarProps) {
         )}
         {!grouped && (
           <>
-            <ToolProgress tool={first} />
+            {!waiting && !rejected && !history && <ToolProgress tool={first} />}
             {card && !result && <div data-flow="detail">{card}</div>}
             <ActionList actions={history ? undefined : step?.actions} />
           </>

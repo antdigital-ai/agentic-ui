@@ -76,6 +76,13 @@ export default () => {
 
 所有类型均可设置 `decision` 以请求用户操作，或提供 `actions`。按钮的 `onClick` 可返回 Promise，执行期间禁止重复点击。自定义详情可继续传入 React 节点作为 `content`。
 
+计划任务通过 `kind: 'plan'` 和 `tasks` 显示为独立卡片。视频生成中显示点阵进度，完成后点击封面进入播放浮层。失败后传入下列字段可重试，回看时隐藏重试入口。
+
+| Property | Description | Type | Default | Version |
+| --- | --- | --- | --- | --- |
+| `flow.onRetry` | 计划失败时在卡内触发，视频失败时在详情中重新确认后触发。宿主更新原工具的 `status`、`progress`、`tasks` 或 `media` | `() => void \| Promise<void>` | - | Unreleased |
+| `flow.retryDescription` | 视频重新确认时展示的时长、画幅、分辨率和预计消耗，省略时沿用 `decision.description` | `React.ReactNode` | - | Unreleased |
+
 ### ToolUseBarProps
 
 | 属性                 | 说明                                                         | 类型                                                      | 默认值  | 版本 |

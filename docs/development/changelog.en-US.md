@@ -12,6 +12,8 @@ group:
 ## Unreleased
 
 - Bubble / ToolUseBar
+  - 🆕 Keep loop receipts visible when the process is collapsed. Retry failed plans with `flow.onRetry`. Video generation shows animated dots, opens playback in a modal and uses `flow.retryDescription` to confirm parameters and cost before retrying.
+  - 🐞 Align Markdown task, ordered and unordered lists with a 21 px indent per level.
   - 🐞 Preserve `shouldShowVoice`, `useSpeech` and `extraRightRender` in conversation flows. Clicking a label, custom button or link inside a tool row no longer activates the row.
   - 🐞 Fixed duplicate radio circles and compressed letter markers in clarification cards. Each marker stays at 24 × 24 px and arrow keys still select answers.
   - 💄 Inline file names now share the surrounding Markdown text baseline. File icons stay centered on the first line when long names wrap.
@@ -28,6 +30,7 @@ group:
   - 🐞 Fix the user toolbar overlapping attachments on hover and prevent declined tools from appearing as executed.
   - 📖 Search 112 examples by name or specification ID, compare states and expand tool details in the [conversation flow matrix](../components/bubble.md#conversation-flow).
 - MarkdownInputField / MarkdownRenderer
+  - 🆕 Queue messages during reconnection with `sendNotice.queue` and deliver them in order after recovery. Use `sendNotice.maxLength` to preserve overlong drafts and unblock sending after edits. Show a `toast` on submit for unknown cooldowns and pass `onContinue` to resume a stopped reply from an empty composer.
   - 🐞 Keep Stop available when `sendNotice` blocks new messages. Expired notices no longer prevent sending.
   - 🆕 Keep drafts while sending is restricted with `sendNotice`. Use `preserveDocument` to parse multi-paragraph disclosures and footnotes together.
 

@@ -49,6 +49,42 @@ const command = call('统计', 'command', {
 });
 afterEach(() => vi.useRealTimers());
 describe('conversation flow', () => {
+  it('only retries failed videos after approval and hides retry in history', async () => {
+    const onRetry = vi.fn();
+    const tools = [
+      {
+        ...call('movie', 'generate-video', {
+          onRetry,
+          retryDescription: '10 积分',
+        }),
+        status: 'error' as const,
+        errorMessage: '生成失败',
+      },
+    ];
+    const { rerender } = render(
+      <ToolUseBar tools={tools} expandedKeys={['movie']} />,
+    );
+    const retry = () => screen.getByRole('button', { name: /重\s*试/ });
+    fireEvent.click(retry());
+    expect(screen.getByText('10 积分')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: /拒绝/ }));
+    await waitFor(() => expect(retry()).toBeVisible());
+    expect(onRetry).not.toHaveBeenCalled();
+    fireEvent.click(retry());
+    fireEvent.click(screen.getByRole('button', { name: /确认生成/ }));
+    await waitFor(() => expect(onRetry).toHaveBeenCalledTimes(1));
+    rerender(<ToolUseBar history tools={tools} expandedKeys={['movie']} />);
+    expect(screen.queryByRole('button', { name: /重\s*试/ })).toBeNull();
+  });
+
+  it('keeps an end receipt even if a turn has no process to disclose', () => {
+    const tools = [call('循环已停止', 'loop')];
+    const { container } = render(
+      <Bubble originData={message({ tools, history: true })} />,
+    );
+    expect(screen.getByText('循环已停止')).toBeVisible();
+    expect(container.querySelector('[data-flow=process]')).toBeNull();
+  });
   it('plays the reply through the supplied speech adapter only when enabled', () => {
     const start = vi.fn();
     const useSpeech = vi.fn(() => ({
@@ -329,10 +365,15 @@ describe('conversation flow', () => {
     );
     expect(screen.getByText('不可用').closest('a')).toBeNull();
     expect(screen.getByText('部分来源不可用')).toBeVisible();
-    const video = screen.getByLabelText('视频');
+    const play = screen.getByRole('button', { name: '播放 视频' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.click(play);
+    const video = within(screen.getByRole('dialog')).getByLabelText('视频');
+    expect(video).toHaveAttribute('autoplay');
     expect(video).toHaveAttribute('controls');
     expect(video).toHaveAttribute('src', '/preview.mp4');
     expect(video.parentElement?.querySelector('a[download]')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Close|关\s*闭/i }));
     expect(screen.getByAltText('封面')).toBeTruthy();
     fireEvent.click(screen.getByText('计划'));
     expect(screen.getByText('汇总')).toBeVisible();

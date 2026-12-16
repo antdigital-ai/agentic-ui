@@ -9,11 +9,11 @@ import { Flex } from 'antd';
 import React, { useState } from 'react';
 import type { ExampleProps } from './catalog';
 import { modelCases } from './modelCases';
+import { QueuedMessages, StoppedReply } from './Recovery';
 import { tool } from './samples';
 
 const descriptions: Record<string, string> = {
   'turn-blocked-card': '境外模型额度不足，请切换模型后再试。',
-  'network-queue': '网络正在重连，消息已加入发送队列。',
   failed: '网络连接中断，本轮未完成。',
   'failed-history': '网络连接中断，本轮未完成。',
   'model-history': '模型服务未响应，本轮未完成。',
@@ -46,12 +46,12 @@ export function Errors({ id, variant }: ExampleProps) {
     ['send-blocked', 'send-blocked-team'].includes(id);
   const team = id.endsWith('-team') || (id === 'quota-home' && variant === 1);
   const history = id.endsWith('-history');
-  const stopped = id === 'stopped-partial';
+  if (id === 'network-queue') return <QueuedMessages />;
+  if (id === 'stopped-partial') return <StoppedReply />;
   const input =
     quota ||
     [
       'send-blocked-login',
-      'network-queue',
       'cooldown',
       'send-notices',
       'input-limit',
@@ -108,12 +108,11 @@ export function Errors({ id, variant }: ExampleProps) {
           ? 'field'
           : 'card',
     duration: 6000,
-    severity:
-      history || id === 'network-queue'
-        ? 'info'
-        : quota || id === 'cooldown'
-          ? 'warning'
-          : 'error',
+    severity: history
+      ? 'info'
+      : quota || id === 'cooldown'
+        ? 'warning'
+        : 'error',
     description: model?.description ?? descriptions[id],
     actions: (model
       ? model.actions.map((k) => actionNames[k])
@@ -131,6 +130,10 @@ export function Errors({ id, variant }: ExampleProps) {
   if (id === 'cooldown') {
     notice.title = '请求过于频繁，暂时无法发送';
     notice.until = until;
+  }
+  if (id === 'send-notices') {
+    notice.variant = 'toast';
+    notice.duration = 3000;
   }
   if (id === 'turn-incomplete') {
     notice.description = [
@@ -162,11 +165,9 @@ export function Errors({ id, variant }: ExampleProps) {
       action,
     );
   }
-  const partial = stopped
-    ? '第一件事是开通账号，确认邮箱和办公工具都可以使用。第二件事是'
-    : id.startsWith('quota-turn')
-      ? '本周进展已整理出两项。\n\n- 用户认证模块已完成联调。\n- 项目结构已初始化。'
-      : '';
+  const partial = id.startsWith('quota-turn')
+    ? '本周进展已整理出两项。\n\n- 用户认证模块已完成联调。\n- 项目结构已初始化。'
+    : '';
   return (
     <Flex vertical gap={12}>
       {(partial || (!input && !toast)) && (
@@ -174,25 +175,16 @@ export function Errors({ id, variant }: ExampleProps) {
           originData={{
             id,
             role: 'assistant',
-            content:
-              partial +
-              (stopped && cleared
-                ? '参加项目介绍会。第三件事是完成开发环境配置。'
-                : ''),
+            content: partial,
             isFinished: true,
-            isAborted: stopped && !cleared,
             createAt: 0,
             updateAt: 18000,
             extra: {
               flow: {
                 history,
-                notice: stopped || input || cleared ? undefined : notice,
+                notice: input || cleared ? undefined : notice,
               },
             },
-          }}
-          onReply={() => {
-            setCleared(true);
-            setReceipt('已继续回答');
           }}
         />
       )}
@@ -200,7 +192,13 @@ export function Errors({ id, variant }: ExampleProps) {
         <MarkdownInputField
           placeholder="输入消息"
           sendNotice={
-            cleared ? undefined : { ...notice, block: id !== 'quota-home' }
+            cleared
+              ? undefined
+              : {
+                  ...notice,
+                  block: id !== 'quota-home',
+                  maxLength: id === 'input-limit' ? 1000 : undefined,
+                }
           }
           onSend={async (value) => setReceipt('已发送 ' + value)}
         />

@@ -12,6 +12,8 @@ group:
 ## Unreleased
 
 - Bubble / ToolUseBar
+  - 🆕 循环结束回执始终显示。计划卡片可折叠，失败时支持 `flow.onRetry`。视频生成提供点阵进度和浮层播放，重试前通过 `flow.retryDescription` 展示参数与预计消耗。
+  - 🐞 对齐 Markdown 任务、有序和无序列表的文字起点，逐层缩进 21 px。
   - 🐞 启用对话流后，保留 `shouldShowVoice`、`useSpeech` 和 `extraRightRender` 的原有行为。点击工具行内的标签或自定义按钮、链接时不会再触发行操作。
   - 🐞 修复反问选项的单选圆圈与字母标记重复显示、字母框被挤窄的问题。标记固定为 24 × 24 px，可用方向键切换选项。
   - 💄 修正 Markdown 行内文件图标偏低的问题，文件名与正文共用基线，长文件名换行时图标保持首行居中。
@@ -28,6 +30,7 @@ group:
   - 🐞 修复用户消息的悬停操作栏遮挡附件，以及拒绝授权后工具仍显示已执行的问题。
   - 📖 [对话流组件矩阵](../components/bubble.md#conversation-flow) 收录 112 个示例，支持按名称或规范 ID 搜索、对照状态和展开过程。
 - MarkdownInputField / MarkdownRenderer
+  - 🆕 `sendNotice.queue` 支持重连期间排队和恢复后顺序发送。`sendNotice.maxLength` 保留超限全文，删减后恢复发送。未知冷却使用 `toast` 在提交时提示。提供 `onContinue` 时，空输入框可继续已停止的回答。
   - 🐞 `sendNotice` 限制发送时仍可停止当前回复。过期提示不再阻止后续发送。
   - 🆕 支持 `sendNotice` 在发送受限时保留草稿。支持 `preserveDocument` 将跨段落折叠正文和脚注作为完整文档解析。
 

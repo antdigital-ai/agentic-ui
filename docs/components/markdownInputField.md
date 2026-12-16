@@ -329,7 +329,10 @@ export default () => {
 | `maxLength`              | 输入文本的最大字符数限制                           | `number`                                                                               | -                   | -      |
 | `onMaxLengthExceeded`    | 当输入达到最大长度限制时的回调函数                 | `(value: string) => void`                                                              | -                   | -      |
 | `sendButtonProps`        | 发送按钮配置                                       | `SendButtonCustomizationProps`                                                         | -                   | -      |
-| `sendNotice` | 输入框上方的发送提示，默认阻止按钮、快捷键和追问发送并保留草稿，until 为解除限制的毫秒时间戳，block 为 false 时仅提示 | `FlowNoticeProps & { block?: boolean }` | - | Unreleased |
+| `onContinue` | 停止回答后提供继续操作。无正文、附件时主按钮和发送快捷键调用此回调，输入新内容后使用 `onSend` | `() => void \| Promise<void>` | - | Unreleased |
+| `sendNotice` | 输入框上方的发送提示，默认保留草稿并阻止提交。传入 `until` 指定解除限制的毫秒时间戳，`block: false` 仅提示，`variant: 'toast'` 在尝试发送时短暂提示 | `FlowNoticeProps & { block?: boolean; maxLength?: number; queue?: boolean }` | - | Unreleased |
+| `sendNotice.maxLength` | 按 Unicode 码点计算当前 Markdown 字数，超过上限时显示计数和提示，保留全文，删减至上限内解除限制。与直接截断的顶层 `maxLength` 分开使用 | `number` | - | Unreleased |
+| `sendNotice.queue` | 重连时允许新文本排队。当前回合恢复后移除该提示，组件依次等待每次 `onSend` 完成，失败时保留队首并提供重试。队列只保存在当前组件实例中，切换会话时请按会话 ID 设置 `key` | `boolean` | `false` | Unreleased |
 | `disableHoverAnimation`  | 是否禁用 hover 动画                                | `boolean`                                                                              | `false`             | -      |
 | `disableFocusAnimation`  | 是否禁用聚焦边框光束动画                           | `boolean`                                                                              | `false`             | -      |
 | `inputHistory`           | 输入历史导航配置（↑/↓ 翻阅已发送内容）             | `{ enable?: boolean; maxLength?: number }`                                             | -                   | -      |

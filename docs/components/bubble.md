@@ -122,7 +122,9 @@ export default () => <BubbleList bubbleList={[message]} />;
 | recommendation | skip、add |
 | system、connection | cancel、connect |
 
-发送前的额度、授权、附件、长度、冷却等限制使用 `MarkdownInputField.sendNotice`。模型或网络正在恢复时更新 `kind: 'retry'` 的原工具行，恢复后设为 success。重试耗尽时设置 `flow.notice`，通过 `actions` 提供重试、反馈、登录或切换模型等入口。重试回调更新原消息，避免重复追加用户输入。主动停止时传入 `isAborted`，继续操作调用 `onReply`。宿主负责实际授权、联网、任务执行、工作树和知识库操作。
+发送前的限制使用 `MarkdownInputField.sendNotice`。重连时设置 `queue: true`，原回合恢复后移除提示，输入框依次调用 `onSend`。工具进度用 `kind: 'retry'`，恢复后设为 success。重试耗尽时设置 `flow.notice`，通过 `actions` 提供重试、反馈、登录或切换模型等入口。重试回调更新原消息，避免重复追加用户输入。
+
+主动停止时保留已输出的内容，传入 `isAborted`。在输入框提供 `onContinue`，续答时在下方创建回复，完成后把原回答作为 `kind: 'message'` 的工具内容收进新回复的执行过程。使用输入框续答时无需再提供气泡的 `onReply`，原有气泡回调仍可用。循环任务结束时提供一条 `kind: 'loop'` 回执，整轮收起或回看时仍可见。宿主负责实际授权、联网、任务执行、工作树和知识库操作。
 
 ### 基本用法
 
