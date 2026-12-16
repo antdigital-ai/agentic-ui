@@ -2,6 +2,8 @@ import { ConfigProvider } from 'antd';
 import classNames from 'clsx';
 import React, { memo, useContext, useEffect, useState } from 'react';
 import { TextLoading } from '../Components/lotties/TextLoading';
+import { FlowNotice } from '../ConversationFlow/Actions';
+import { useClock } from '../ConversationFlow/utils';
 import { useLocale } from '../I18n';
 import { BaseMarkdownEditor } from '../MarkdownEditor';
 import type { ComposerChipData } from '../MarkdownEditor/editor/elements/ComposerChip/types';
@@ -111,6 +113,15 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
   const baseCls = getPrefixCls('agentic-md-input-field');
   const { hashId } = useStyle(baseCls, props.disableHoverAnimation);
   const locale = useLocale();
+  const { sendNotice } = props;
+  const now = useClock(!!sendNotice?.until && sendNotice.until > Date.now());
+  const blocked =
+    sendNotice &&
+    sendNotice.block !== false &&
+    (!sendNotice.until || sendNotice.until > now);
+  const sendButtonProps = blocked
+    ? { ...props.sendButtonProps, disabled: true }
+    : props.sendButtonProps;
 
   // 状态管理
   const {
@@ -260,7 +271,7 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
       onSend: props.onSend,
       allowEmptySubmit: props.allowEmptySubmit,
     },
-    sendDisabled: resolveSendDisabled(props.sendButtonProps, fileUploadStatus),
+    sendDisabled: resolveSendDisabled(sendButtonProps, fileUploadStatus),
     markdownEditorRef,
     isSendingRef,
     isLoading,
@@ -418,7 +429,7 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
       hashId={hashId}
       hasTools={!!props.toolsRender}
       onResize={onSendActionsResize}
-      sendButtonProps={props.sendButtonProps}
+      sendButtonProps={sendButtonProps}
       triggerSendKey={props.triggerSendKey}
     />
   );
@@ -437,6 +448,7 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
           />
         </div>
       )}
+      {sendNotice && <FlowNotice {...sendNotice} />}
       {beforeTools ? (
         <div
           className={classNames(`${baseCls}-before-tools`, hashId)}
@@ -730,7 +742,7 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
             props.disabled ||
             props.typing ||
             isLoading ||
-            resolveSendDisabled(props.sendButtonProps, fileUploadStatus)
+            resolveSendDisabled(sendButtonProps, fileUploadStatus)
           }
           onSelect={(item) => {
             if (
@@ -738,7 +750,7 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
               props.typing ||
               isLoading ||
               isSendingRef.current ||
-              resolveSendDisabled(props.sendButtonProps, fileUploadStatus)
+              resolveSendDisabled(sendButtonProps, fileUploadStatus)
             ) {
               return;
             }

@@ -32,7 +32,14 @@ const requiresFullSource = (content: string): boolean =>
 export function splitStreamingMarkdownBlocks(
   content: string,
   previous?: StreamingMarkdownBlocks,
+  preserveDocument = false,
 ): StreamingMarkdownBlocks {
+  if (preserveDocument && content) {
+    const source = preprocessNormalizeLeafToContainerDirective(
+      content.replace(new RegExp(JINJA_DOLLAR_PLACEHOLDER, 'g'), '$'),
+    );
+    return { content, blocks: [source], offsets: [], reusable: false };
+  }
   if (content === previous?.content) return previous;
   if (!content) {
     return { content, blocks: EMPTY_BLOCKS, offsets: [], reusable: true };

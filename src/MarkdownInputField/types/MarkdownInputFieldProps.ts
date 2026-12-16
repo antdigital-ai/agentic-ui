@@ -31,6 +31,10 @@ export type { ActionsSlotState, FollowupItem, SlotRenderState };
  */
 
 export type MarkdownInputFieldProps = {
+  /** Keep the draft editable while preventing submission. */
+  sendNotice?: import('../../ConversationFlow/types').FlowNoticeProps & {
+    block?: boolean;
+  };
   /**
    * 当前的 markdown 文本值。
    * @example value="# Hello World"

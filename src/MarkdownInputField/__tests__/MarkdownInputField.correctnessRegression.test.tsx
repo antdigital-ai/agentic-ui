@@ -272,6 +272,7 @@ describe('MarkdownInputField correctness regressions', () => {
     { disabled: true },
     { typing: true },
     { sendButtonProps: { disabled: true } },
+    { sendNotice: { description: '需要重新登录' } },
   ] satisfies MarkdownInputFieldProps[])(
     'blocks both followup actions while unavailable: %o',
     (props) => {
@@ -296,6 +297,30 @@ describe('MarkdownInputField correctness regressions', () => {
       expect(onChange).not.toHaveBeenCalled();
     },
   );
+
+  it('preserves the draft through a send restriction and permits Enter after recovery', async () => {
+    const inputRef = React.createRef<MarkdownEditorInstance>();
+    const onSend = vi.fn().mockResolvedValue(undefined);
+    const props = { inputRef, onSend, initialValue: 'draft' };
+    const { container, rerender } = render(
+      <ControlledField
+        {...props}
+        sendNotice={{ description: '需要重新登录' }}
+      />,
+    );
+    const field = container.querySelector(
+      '[data-testid="markdown-input-field"]',
+    )!;
+    await waitFor(() =>
+      expect(inputRef.current?.store.getMDContent()).toBe('draft'),
+    );
+    fireEvent.keyDown(field, { key: 'Enter' });
+    expect(onSend).not.toHaveBeenCalled();
+    expect(inputRef.current?.store.getMDContent()).toBe('draft');
+    rerender(<ControlledField {...props} />);
+    fireEvent.keyDown(field, { key: 'Enter' });
+    await waitFor(() => expect(onSend).toHaveBeenCalledWith('draft'));
+  });
 
   it('shares the in-flight send lock between followups and Enter, then permits another send', async () => {
     const first = deferred();

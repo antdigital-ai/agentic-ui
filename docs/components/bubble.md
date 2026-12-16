@@ -32,6 +32,98 @@ Bubble 组件是一个功能丰富的聊天消息气泡组件，为现代化对�
 
 ## 快速开始
 
+### 对话流与工具聚合 {#conversation-flow}
+
+<code src="../demos/bubble/flow-matrix.tsx" description="按组件名称或规范 ID 搜索 112 个示例。切换整轮状态、变体和详情，体验交互。示例数据和回调均在本地运行"></code>
+
+<code src="../demos/bubble/conversation-flow.tsx" description="切换展示档位，展开工具详情，体验审批、回答、重试和历史回看"></code>
+
+<code src="../demos/bubble/flow-states.tsx" description="体验用户介入、工具恢复、交付、引用、发送冷却和异常。示例仅更新本地状态"></code>
+
+沿用 `BubbleList.bubbleList` 或 `Bubble.originData`，为需要新交互的消息设置 `extra.flow`。未设置时仍使用原有气泡和操作栏。请保持消息和工具的 `id` 稳定，流式追加时替换数组和发生变化的对象。每次收到进展更新 `updateAt`，结束时传入 `isFinished: true` 与毫秒时间戳 `endTime`。
+
+```tsx | pure
+import { BubbleList, type MessageBubbleData } from '@ant-design/agentic-ui';
+
+const now = Date.now();
+const message: MessageBubbleData = {
+  id: 'reply',
+  role: 'assistant',
+  createAt: now,
+  updateAt: now,
+  isFinished: false,
+  extra: {
+    flow: {
+      density: 'balanced',
+      tools: [
+        {
+          id: 'read',
+          toolName: '',
+          toolTarget: 'README.md',
+          status: 'success',
+          flow: { kind: 'read', purpose: '检查文档', output: '# 安装' },
+        },
+        {
+          id: 'diff',
+          toolName: '核对改动',
+          toolTarget: '',
+          status: 'loading',
+          flow: { kind: 'command', purpose: '检查文档', command: 'git diff --stat' },
+        },
+      ],
+    },
+  },
+};
+
+export default () => <BubbleList bubbleList={[message]} />;
+```
+
+#### ConversationFlowConfig
+
+| Property | Description | Type | Default | Version |
+| --- | --- | --- | --- | --- |
+| actions | 操作栏扩展按钮，可返回 Promise，成功后可用 receipt 显示回执 | `FlowAction[]` | - | Unreleased |
+| background | 标记后台任务主动回复 | `boolean` | `false` | Unreleased |
+| changes | 变更统计与逐文件差异 | `FlowChange[]` | - | Unreleased |
+| defaultOpen | 整轮过程的默认展开状态 | `boolean` | 处理中展开，结束后收起 | Unreleased |
+| density | 展示档位 | `'detailed' \| 'balanced' \| 'compact'` | `'balanced'` | Unreleased |
+| files | 行内代码中的路径映射，支持 available、checking 和 missing | `ConversationFlowConfig['files']` | - | Unreleased |
+| history | 回看时隐藏即时通知、恢复进度和过期操作 | `boolean` | 非末条或 isHistory | Unreleased |
+| knowledge | 可保存的知识库列表及 onSave | `ConversationFlowConfig['knowledge']` | - | Unreleased |
+| notice | 保留已生成内容并在回合末尾显示异常 | `FlowNoticeProps` | - | Unreleased |
+| onEdit | 空闲时编辑最后一条用户消息，由宿主更新消息 | `(message: MessageBubbleData, content: string) => void \| Promise<void>` | - | Unreleased |
+| onOpenChange | 整轮过程展开状态变化 | `(open: boolean) => void` | - | Unreleased |
+| open | 受控展开整轮过程 | `boolean` | - | Unreleased |
+| progress | 头像动效与等待计时、Token 与建议轮播、最新动作及底部读秒 | `'avatar' \| 'tokens' \| 'icon'` | `'icon'` | Unreleased |
+| sources | 回复末尾引用来源 | `FlowSource[]` | - | Unreleased |
+| tips | 轮播建议 | `string[]` | - | Unreleased |
+| tokens | 消耗的 Token 数 | `number` | - | Unreleased |
+| tools | 按发生顺序传入的工具、正文、卡片和回执 | `ToolCall[]` | - | Unreleased |
+| worktree | 当前工作树、目标列表及 onSwitch、onCreate | `ConversationFlowConfig['worktree']` | - | Unreleased |
+
+工具行展开、激活、点击、决策与动画沿用 [ToolUseBar](./tool-use-bar.md) 配置。文件与配图沿用 `fileMap` 和 `fileViewConfig`，助手消息默认先展示 6 个普通文件。正文沿用 Markdown 渲染配置，轻量渲染下另支持 `==高亮==`、`x^2^`、`H~2~O`、文件入口、脚注往返和跨段落的 `details`。
+
+#### 授权和恢复 {#flow-actions}
+
+计划卡获得焦点后，Enter 执行计划，Esc 放弃。问答卡支持 Enter 发送、Shift+Enter 换行、Esc 跳过。推荐标记仅用于展示，不改变提交的选项文本。
+
+| Property | Description | Type | Default | Version |
+| --- | --- | --- | --- | --- |
+| decision.recommendedIndex | 推荐选项的下标，从 0 开始 | `number` | - | Unreleased |
+
+把 `decision` 放在 `ToolCall.flow` 中。命令、视频、网站和应用的审批区独立于工具详情。焦点在审批卡时 Enter 允许本次，Esc 拒绝。由 `onDecision(action, answer)` 处理请求，Promise 拒绝时保留卡片和输入。用 `onDecisionChange(id, result)` 持久化结果，回看时传回 `decision.result`。也可将 `FlowDecisionCard` 放在输入框的 `beforeToolsRender` 中，提交后仅在对话中展示记录。
+
+| decision.type | 回调 action |
+| --- | --- |
+| command、website、app | reject、always、allow |
+| video | reject、allow |
+| plan | discard、execute |
+| question | skip、answer，第二个参数为所选文本或自定义答案 |
+| recommendation | skip、add |
+| system、connection | cancel、connect |
+
+发送前的额度、授权、附件、长度、冷却等限制使用 `MarkdownInputField.sendNotice`。模型或网络正在恢复时更新 `kind: 'retry'` 的原工具行，恢复后设为 success。重试耗尽时设置 `flow.notice`，通过 `actions` 提供重试、反馈、登录或切换模型等入口。重试回调更新原消息，避免重复追加用户输入。主动停止时传入 `isAborted`，继续操作调用 `onReply`。宿主负责实际授权、联网、任务执行、工作树和知识库操作。
+
 ### 基本用法
 
 ```tsx

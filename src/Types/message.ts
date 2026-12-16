@@ -130,6 +130,8 @@ export interface MessageBubbleData<
    * @description 消息的额外信息，可以包含多种自定义数据
    */
   extra?: T & {
+    /** Optional conversation process, decisions and delivery settings. */
+    flow?: import('../ConversationFlow/types').ConversationFlowConfig;
     /**
      * @title 白盒处理过程
      * @description 模型处理过程的可解释性数据

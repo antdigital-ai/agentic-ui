@@ -413,7 +413,7 @@ const buildEditorAlignedComponents = (
     code: (props: any) => {
       const { node: _node, children, className, ...rest } = props;
       const fenceLang = extractLanguageFromClassName(className);
-      return jsx('code' as any, {
+      const defaultDom = jsx('code' as any, {
         ...rest,
         'data-testid': fenceLang
           ? 'markdown-fenced-code'
@@ -421,6 +421,16 @@ const buildEditorAlignedComponents = (
         className: fenceLang ? className : `${contentCls}-inline-code`,
         children,
       });
+      return rest['data-flow-code']
+        ? applyEleRender('code', props, defaultDom)
+        : defaultDom;
+    },
+
+    summary: ({ node, ...rest }: RendererBlockProps) => {
+      const defaultDom = jsx('summary', rest);
+      return rest['data-flow'] === 'summary'
+        ? applyEleRender('summary', { node, ...rest }, defaultDom)
+        : defaultDom;
     },
 
     mark: (props: any) => {
@@ -708,12 +718,16 @@ const buildEditorAlignedComponents = (
           ...rest,
           'data-be': 'footnoteDefinition',
           'data-testid': 'markdown-footnote-section',
-          style: {
-            fontSize: 12,
-            borderTop: '1px solid var(--color-gray-border-light, #e8e8e8)',
-            marginTop: 16,
-            paddingTop: 8,
-          },
+          style:
+            rest['data-flow'] === 'footnotes'
+              ? undefined
+              : {
+                  fontSize: 12,
+                  borderTop:
+                    '1px solid var(--color-gray-border-light, #e8e8e8)',
+                  marginTop: 16,
+                  paddingTop: 8,
+                },
           children,
         });
       }
@@ -1024,6 +1038,7 @@ const splitMarkdownBlocks = (content: string): string[] => {
 };
 
 export interface UseMarkdownToReactOptions {
+  preserveDocument?: boolean;
   remarkPlugins?: MarkdownRemarkPlugin[];
   rehypePlugins?: Plugin[];
   htmlConfig?: MarkdownToHtmlConfig;

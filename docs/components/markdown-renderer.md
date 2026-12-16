@@ -146,6 +146,8 @@ export default () => (
 
 ## API
 
+设置 `preserveDocument={true}` 可将整篇 Markdown 一起解析，适用于跨段落 HTML 容器和脚注引用。默认关闭。开启后不再按块虚拟化，长文档应按需使用。
+
 ### MarkdownRendererProps
 
 | Property        | Description                                                                                           | Type                                                                                | Default                  | Version |

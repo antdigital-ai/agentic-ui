@@ -11,6 +11,24 @@ group:
 
 ## Unreleased
 
+- Bubble / ToolUseBar
+  - 🐞 Fixed duplicate radio circles and compressed letter markers in clarification cards. Each marker stays at 24 × 24 px and arrow keys still select answers.
+  - 💄 Inline file names now share the surrounding Markdown text baseline. File icons stay centered on the first line when long names wrap.
+  - 💄 Clarification cards align the custom answer with the lettered choices and place the recommendation on the right. Switching between choices preserves the custom draft.
+  - 💄 Aligned shortcut hints with button labels in approvals, questions and plan reviews, with consistent spacing and a shared Enter icon.
+  - 💄 Removed the separate download link below conversation video previews. Native player controls remain available.
+  - 💄 Aligned Markdown disclosures with the sources row and added a source count badge. Footnote references and definitions now share numbered badges and support two-way keyboard navigation. Highlights and dividers follow the theme.
+  - 💄 Conversation flows now use matching outline icons for the default assistant avatar, tools, task states and actions. Disclosure arrows share the same orientation and toolbar buttons retain 24 px targets. Custom avatars and icons remain supported.
+  - 💄 Smoothly expand and collapse tool details and transition between approvals, questions and replies. Folds can reverse mid-animation and respect reduced motion and `disableAnimation`.
+  - 🆕 Opt in with `extra.flow` and `ToolCall.flow` to show turn progress, tool details and history in detailed, balanced or compact mode. Existing bubbles and toolbars keep their defaults.
+  - 🆕 Use `FlowDecisionCard` for approvals, plan reviews and questions. Press Enter to run a plan or Escape to discard it. Mark a suggested answer with `decision.recommendedIndex`. Approvals remain accessible when details collapse and declined requests retain their status.
+  - 🆕 Show citations, file changes, images and videos. Connect knowledge bases and worktrees through callbacks. Offer retry and resume actions with `FlowNotice`.
+  - 💄 Align avatars, tool icons, text and attachments while preserving thumbnail proportions. Attachment columns adapt to narrow and RTL layouts.
+  - 🐞 Fix the user toolbar overlapping attachments on hover and prevent declined tools from appearing as executed.
+  - 📖 Search 112 examples by name or specification ID, compare states and expand tool details in the [conversation flow matrix](../components/bubble.md#conversation-flow).
+- MarkdownInputField / MarkdownRenderer
+  - 🆕 Keep drafts while sending is restricted with `sendNotice`. Use `preserveDocument` to parse multi-paragraph disclosures and footnotes together.
+
 - ToolUseBar
   - 🐞 Support Tab navigation and Enter or Space to toggle tool details. Apply `ToolCall.testId` to each item and omit the native tooltip for custom React elements. [#732](https://github.com/antdigital-ai/agentic-ui/issues/732)
 

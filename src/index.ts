@@ -146,6 +146,12 @@ export {
 
 // ─── 思维链 / 工具调用 ──────────────────────────────────────────────────────
 export {
+  FlowDecisionCard,
+  FlowNotice,
+  type FlowDecisionCardProps,
+} from './ConversationFlow/Actions';
+export type * from './ConversationFlow/types';
+export {
   ThoughtChainList,
   type Chunk,
   type DocMeta,
@@ -157,6 +163,7 @@ export {
   ToolUseBarItem,
   type ToolCall,
   type ToolUseBarItemProps,
+  type ToolUseBarProps,
 } from './ToolUseBar';
 export { ToolUseBarThink, type ToolUseBarThinkProps } from './ToolUseBarThink';
 

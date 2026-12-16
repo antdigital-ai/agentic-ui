@@ -3,6 +3,8 @@ import { ConfigProvider, Popover, Tooltip, Typography } from 'antd';
 import classNames from 'clsx';
 import React, { useContext, useMemo } from 'react';
 import { ActionIconBox } from '../../Components/ActionIconBox';
+import { FlowMessage } from '../../ConversationFlow/FlowMessage';
+import { useFlowMarkdown } from '../../ConversationFlow/markdown';
 import { useAdaptiveTooltipProps } from '../../Hooks/useAdaptiveTooltipProps';
 import { useRefFunction } from '../../Hooks/useRefFunction';
 import { I18nContext } from '../../I18n';
@@ -296,6 +298,39 @@ export const BubbleMessageDisplay: React.FC<
       nodeList,
     ],
   );
+
+  const flow = props.originData?.extra?.flow;
+  const flowMarkdown = useFlowMarkdown(markdownRenderConfig, flow);
+  if (flow && props.originData) {
+    return (
+      <FlowMessage
+        message={props.originData}
+        bubble={{ ...props, bubbleRef, readonly }}
+        flow={flow}
+      >
+        {typeof content === 'string' ? (
+          <MarkdownPreview
+            readonly={readonly}
+            markdownRenderConfig={flowMarkdown}
+            beforeContent={beforeContent}
+            afterContent={afterContent}
+            fncProps={markdownPreviewFncProps}
+            typing={typing}
+            placement={props.placement}
+            originData={props.originData}
+            htmlRef={props.bubbleListRef}
+            content={content === LOADING_FLAT ? '' : content}
+          />
+        ) : (
+          <>
+            {beforeContent}
+            {content}
+            {afterContent}
+          </>
+        )}
+      </FlowMessage>
+    );
+  }
 
   // 外壳响应所有事件与布局配置；MarkdownPreview 单独缓存开销较大的正文。
   const messageContent = (() => {

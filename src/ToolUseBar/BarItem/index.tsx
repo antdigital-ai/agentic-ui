@@ -11,6 +11,7 @@ import {
 } from './Content';
 
 export interface ToolCall {
+  flow?: import('../../ConversationFlow/types').FlowStep;
   id: string;
   toolName: React.ReactNode;
   toolTarget: React.ReactNode;

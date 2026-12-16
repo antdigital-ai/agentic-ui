@@ -329,6 +329,7 @@ export default () => {
 | `maxLength`              | 输入文本的最大字符数限制                           | `number`                                                                               | -                   | -      |
 | `onMaxLengthExceeded`    | 当输入达到最大长度限制时的回调函数                 | `(value: string) => void`                                                              | -                   | -      |
 | `sendButtonProps`        | 发送按钮配置                                       | `SendButtonCustomizationProps`                                                         | -                   | -      |
+| `sendNotice` | 输入框上方的发送提示，默认阻止按钮、快捷键和追问发送并保留草稿，until 为解除限制的毫秒时间戳，block 为 false 时仅提示 | `FlowNoticeProps & { block?: boolean }` | - | Unreleased |
 | `disableHoverAnimation`  | 是否禁用 hover 动画                                | `boolean`                                                                              | `false`             | -      |
 | `disableFocusAnimation`  | 是否禁用聚焦边框光束动画                           | `boolean`                                                                              | `false`             | -      |
 | `inputHistory`           | 输入历史导航配置（↑/↓ 翻阅已发送内容）             | `{ enable?: boolean; maxLength?: number }`                                             | -                   | -      |
