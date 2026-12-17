@@ -744,10 +744,17 @@ describe('conversation flow', () => {
   });
   it('counts down and removes temporary notices', () => {
     vi.useFakeTimers();
-    render(<FlowNotice description="暂缓发送" until={Date.now() + 2000} />);
-    expect(within(screen.getByRole('alert')).getByText('00:02')).toBeTruthy();
-    act(() => vi.advanceTimersByTime(2000));
-    expect(screen.queryByRole('alert')).toBeNull();
+    try {
+      const { unmount } = render(
+        <FlowNotice description="暂缓发送" until={Date.now() + 2000} />,
+      );
+      expect(within(screen.getByRole('alert')).getByText('00:02')).toBeTruthy();
+      act(() => vi.advanceTimersByTime(2000));
+      expect(screen.queryByRole('alert')).toBeNull();
+      unmount();
+    } finally {
+      vi.useRealTimers();
+    }
   });
   it('localizes English UI and switches between group and application scopes', async () => {
     const provider = { language: 'en-US' as const, locale: enLabels };
