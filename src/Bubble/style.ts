@@ -14,12 +14,105 @@ const BUBBLE_CONTENT_RADIUS = '12px';
 const USER_BUBBLE_MAX_WIDTH = '668px';
 
 const genStyle = (token: ChatTokenType) => {
+  const bubble = token.componentCls + '-bubble';
+  const files = token.antCls + '-agentic-md-editor-file-view-list';
   return {
+    '@keyframes agenticFlowAvatar': {
+      '50%': { transform: 'translateY(-2px)', opacity: 0.7 },
+    },
     [token.componentCls]: {
       '&-bubble': {
         position: 'relative',
         maxWidth: '100vw',
         cursor: 'pointer',
+        '&[data-conversation-flow]': {
+          minWidth: 0,
+          maxWidth: '100%',
+          [`& ${bubble}-avatar-title`]: {
+            alignItems: 'center',
+            gap: token.marginXS,
+            maxWidth: '100%',
+            paddingInline: 0,
+            fontSize: token.fontSize,
+          },
+          [`& ${bubble}-avatar, & ${bubble}-avatar-emoji, & [data-flow-avatar]`]:
+            {
+              flex: '0 0 20px',
+              width: 20,
+              height: 20,
+              lineHeight: '20px',
+              fontSize: 16,
+              '& img': { objectFit: 'cover' },
+              '&[data-flow-assistant]': {
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: token.colorPrimary,
+                backgroundColor: token.colorPrimaryBg,
+              },
+            },
+          [`& ${bubble}-title, & ${bubble}-title-name`]: {
+            minWidth: 0,
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            fontSize: 'inherit',
+          },
+          [`& ${bubble}-content, & ${bubble}-after`]: {
+            boxSizing: 'border-box',
+          },
+          [`& ${bubble}-content-user`]: {
+            padding: `${token.paddingXS}px ${token.paddingSM}px`,
+            maxWidth: `min(90%,${USER_BUBBLE_MAX_WIDTH})`,
+          },
+          [`& > ${bubble}-after > div`]: { flex: '1 1 auto' },
+          // The user toolbar appears below the text on hover or keyboard focus.
+          [`& > ${bubble}-after-user`]: { marginBlockStart: 28 },
+          [`& ${files}`]: {
+            flexWrap: 'wrap',
+            maxWidth: '100%',
+            padding: 0,
+            gap: token.marginXS,
+            '&-image': {
+              flexShrink: 0,
+              background: token.colorFillQuaternary,
+              borderRadius: token.borderRadius,
+              overflow: 'hidden',
+              '& img': { objectFit: 'contain' },
+            },
+            '&-video-row, &-video-thumb': { maxWidth: '100%' },
+            '&-vertical': {
+              display: 'grid',
+              width: '100%',
+              gridTemplateColumns:
+                'repeat(auto-fill,minmax(min(100%,220px),1fr))',
+            },
+            '&-item, &-more-file-container': {
+              width: '100%',
+              minWidth: 0,
+              boxSizing: 'border-box',
+              margin: 0,
+              padding: token.paddingXS,
+              borderRadius: token.borderRadiusLG,
+              boxShadow: 'inset 0 0 0 1px ' + token.colorBorderSecondary,
+            },
+            '&-item-file-icon': { flexShrink: 0 },
+            '&-item-file-info': { flex: 1, minWidth: 0 },
+            '&-item-file-name, &-item-file-name-text': {
+              width: '100%',
+              maxWidth: '100%',
+            },
+          },
+          [`& ${files}-vertical${files}-right`]: {
+            // Fill from the message edge while retaining the content direction.
+            direction: 'rtl',
+            '& > *': { direction: 'ltr' },
+          },
+          [`&${token.antCls}-flex-rtl ${files}-vertical${files}-right`]: {
+            direction: 'ltr',
+            '& > *': { direction: 'rtl' },
+          },
+        },
 
         '&&-compact': {
           padding: 'var(--padding-0-5x)',
@@ -41,6 +134,11 @@ const genStyle = (token: ChatTokenType) => {
         height: 40,
       },
       '&-bubble-avatar-title': {
+        '& [data-flow-avatar=active]': {
+          display: 'inline-flex',
+          animation: 'agenticFlowAvatar 1.6s ease-in-out infinite',
+          '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+        },
         lineHeight: '20px',
         textAlign: 'justify',
         letterSpacing: 'normal',
@@ -275,7 +373,7 @@ export function useStyle(
   prefixCls?: string,
   _classNames?: BubbleProps['classNames'],
 ) {
-  return useEditorStyleRegister('ListItem', (token) => {
+  return useEditorStyleRegister(`ListItem-${prefixCls}`, (token) => {
     const proChatToken = {
       ...token,
       componentCls: `.${prefixCls}`,

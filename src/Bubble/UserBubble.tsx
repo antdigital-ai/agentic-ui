@@ -39,10 +39,11 @@ const getContentContainerStyle = (): React.CSSProperties => ({
 
 const getFileViewStyle = (
   standalone: boolean | undefined,
+  flow: boolean,
   customStyle?: React.CSSProperties,
 ): React.CSSProperties => ({
   minWidth: standalone ? 'min(296px,100%)' : '0px',
-  paddingLeft: FILE_VIEW_PADDING_LEFT,
+  ...(flow ? { width: '100%' } : { paddingLeft: FILE_VIEW_PADDING_LEFT }),
   ...customStyle,
 });
 
@@ -117,7 +118,9 @@ export const UserBubble: React.FC<
   const prefixClass = getPrefixCls('agentic');
   const { hashId } = useStyle(prefixClass, classNames);
 
-  const time = originData?.createAt ?? props.time;
+  const time = originData?.extra?.flow
+    ? undefined
+    : (originData?.createAt ?? props.time);
   const avatar = useMemo(
     () => ({ ...props.avatar, ...originData?.meta }),
     [props.avatar, originData?.meta],
@@ -160,6 +163,7 @@ export const UserBubble: React.FC<
           bubbleRenderConfig.avatarRender,
           props,
           <BubbleAvatar
+            size={originData?.extra?.flow ? 20 : undefined}
             className={classNames?.bubbleListItemAvatarClassName}
             avatar={avatar?.avatar}
             background={avatar?.backgroundColor}
@@ -250,6 +254,7 @@ export const UserBubble: React.FC<
   const contentContainerStyle = getContentContainerStyle();
   const fileViewStyle = getFileViewStyle(
     standalone,
+    !!originData?.extra?.flow,
     styles?.bubbleListItemAfterStyle ?? styles?.bubbleListItemExtraStyle,
   );
   const contentStyle = getContentStyle(
@@ -273,6 +278,7 @@ export const UserBubble: React.FC<
         vertical
         id={props.id}
         data-id={props.id}
+        data-conversation-flow={originData?.extra?.flow ? 'user' : undefined}
         gap={BUBBLE_GAP}
       >
         <div

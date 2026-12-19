@@ -156,13 +156,20 @@ export const useStreamingMarkdownReact = (
     undefined,
   );
   const splitState = useMemo(
-    () => splitStreamingMarkdownBlocks(content, committedBlocks.current),
-    [content],
+    () =>
+      splitStreamingMarkdownBlocks(
+        content,
+        committedBlocks.current,
+        options?.preserveDocument,
+      ),
+    [content, options?.preserveDocument],
   );
   // An abandoned concurrent render must not replace the committed prefix.
   useEffect(() => {
-    committedBlocks.current = splitState;
-  }, [splitState]);
+    committedBlocks.current = options?.preserveDocument
+      ? undefined
+      : splitState;
+  }, [splitState, options?.preserveDocument]);
   const blocks = splitState.blocks;
   const virtual =
     options?.virtual !== false && blocks.length > VIRTUAL_THRESHOLD;

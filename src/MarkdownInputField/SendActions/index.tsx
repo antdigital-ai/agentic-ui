@@ -1,5 +1,5 @@
 import { EllipsisVertical } from '@sofa-design/icons';
-import { Popover } from 'antd';
+import { Button, Popover } from 'antd';
 import classNames from 'clsx';
 import RcResizeObserver from 'rc-resize-observer';
 import React, { useContext, useMemo } from 'react';
@@ -71,6 +71,7 @@ export interface SendActionsProps {
 
   /** 发送消息回调 */
   onSend?: () => void;
+  showContinue?: boolean;
 
   /** 停止操作回调 */
   onStop?: () => void;
@@ -127,6 +128,7 @@ export const SendActions: React.FC<SendActionsProps> = ({
   onStartRecording,
   onStopRecording,
   onSend,
+  showContinue,
   onStop,
   actionsRender,
   prefixCls = 'ant-agentic-md-input-field',
@@ -181,26 +183,40 @@ export const SendActions: React.FC<SendActionsProps> = ({
           onStop={onStopRecording || (() => Promise.resolve())}
         />
       ) : null,
-      <SendButton
-        key="send-button"
-        typing={!!typing || !!isLoading}
-        isSendable={
-          allowEmptySubmit ||
-          !!value?.trim() ||
-          (fileMap && fileMap.size > 0) ||
-          recording
-        }
-        onClick={() => {
-          if (typing || isLoading) {
-            onStop?.();
-            return;
+      showContinue && !typing && !isLoading ? (
+        <Button
+          key="continue"
+          type="primary"
+          size="small"
+          data-testid="send-button"
+          disabled={disabled || sendDisabled}
+          onClick={onSend}
+          onKeyDown={(e) => e.stopPropagation()}
+        >
+          {locale?.['input.sendButtonAriaLabel.continue'] ?? '继续'}
+        </Button>
+      ) : (
+        <SendButton
+          key="send-button"
+          typing={!!typing || !!isLoading}
+          isSendable={
+            allowEmptySubmit ||
+            !!value?.trim() ||
+            (fileMap && fileMap.size > 0) ||
+            recording
           }
-          onSend?.();
-        }}
-        triggerSendKey={triggerSendKey}
-        {...sendButtonProps}
-        disabled={disabled || sendDisabled}
-      />,
+          onClick={() => {
+            if (typing || isLoading) {
+              onStop?.();
+              return;
+            }
+            onSend?.();
+          }}
+          triggerSendKey={triggerSendKey}
+          {...sendButtonProps}
+          disabled={disabled || sendDisabled}
+        />
+      ),
     ].filter(Boolean);
   }, [
     attachment,
@@ -218,6 +234,8 @@ export const SendActions: React.FC<SendActionsProps> = ({
     onStartRecording,
     onStopRecording,
     onSend,
+    showContinue,
+    locale,
     onStop,
     fileMap,
     sendButtonProps,

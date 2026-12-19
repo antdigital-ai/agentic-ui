@@ -3,6 +3,8 @@ import { ConfigProvider, Popover, Tooltip, Typography } from 'antd';
 import classNames from 'clsx';
 import React, { useContext, useMemo } from 'react';
 import { ActionIconBox } from '../../Components/ActionIconBox';
+import { FlowMessage } from '../../ConversationFlow/FlowMessage';
+import { useFlowMarkdown } from '../../ConversationFlow/markdown';
 import { useAdaptiveTooltipProps } from '../../Hooks/useAdaptiveTooltipProps';
 import { useRefFunction } from '../../Hooks/useRefFunction';
 import { I18nContext } from '../../I18n';
@@ -297,6 +299,104 @@ export const BubbleMessageDisplay: React.FC<
     ],
   );
 
+  const renderDefaultExtra = () =>
+    props.bubbleRenderConfig?.extraRender === false ? null : (
+      <BubbleExtra
+        placement={props.placement}
+        style={
+          props.bubbleListItemExtraStyle ?? styles?.bubbleListItemExtraStyle
+        }
+        className={slotClassNames?.bubbleListItemExtraClassName}
+        readonly={readonly}
+        rightRender={props.bubbleRenderConfig?.extraRightRender}
+        onReply={props.onReply}
+        onCancelLike={props.onCancelLike}
+        onLikeCancel={props.onLikeCancel}
+        shouldShowCopy={props.shouldShowCopy}
+        useSpeech={props.useSpeech}
+        shouldShowVoice={props.shouldShowVoice}
+        onDisLike={
+          props.onDisLike
+            ? async () => {
+                try {
+                  await props.onDisLike?.(props.originData as any);
+                  bubbleRef?.current?.setMessageItem?.(props.id!, {
+                    feedback: 'thumbsDown',
+                  } as any);
+                } catch (error) {}
+              }
+            : undefined
+        }
+        onDislike={
+          props.onDislike
+            ? async () => {
+                try {
+                  await props.onDislike?.(props.originData as any);
+                  bubbleRef?.current?.setMessageItem?.(props.id!, {
+                    feedback: 'thumbsDown',
+                  } as any);
+                } catch (error) {}
+              }
+            : undefined
+        }
+        bubble={props as any}
+        onRenderExtraNull={setIsExtraNull}
+        onLike={
+          props.onLike
+            ? async () => {
+                try {
+                  await props.onLike?.(props.originData as any);
+                  bubbleRef?.current?.setMessageItem?.(props.id!, {
+                    feedback: 'thumbsUp',
+                  } as any);
+                } catch (error) {}
+              }
+            : undefined
+        }
+      />
+    );
+
+  const flow = props.originData?.extra?.flow;
+  const flowMarkdown = useFlowMarkdown(markdownRenderConfig, flow);
+  if (flow && props.originData) {
+    const rightRender = props.bubbleRenderConfig?.extraRightRender;
+    return (
+      <FlowMessage
+        message={props.originData}
+        bubble={{ ...props, bubbleRef, readonly }}
+        flow={flow}
+        toolbar={
+          rightRender === false
+            ? null
+            : rightRender
+              ? renderDefaultExtra()
+              : undefined
+        }
+      >
+        {typeof content === 'string' ? (
+          <MarkdownPreview
+            readonly={readonly}
+            markdownRenderConfig={flowMarkdown}
+            beforeContent={beforeContent}
+            afterContent={afterContent}
+            fncProps={markdownPreviewFncProps}
+            typing={typing}
+            placement={props.placement}
+            originData={props.originData}
+            htmlRef={props.bubbleListRef}
+            content={content === LOADING_FLAT ? '' : content}
+          />
+        ) : (
+          <>
+            {beforeContent}
+            {content}
+            {afterContent}
+          </>
+        )}
+      </FlowMessage>
+    );
+  }
+
   // 外壳响应所有事件与布局配置；MarkdownPreview 单独缓存开销较大的正文。
   const messageContent = (() => {
     if (
@@ -345,63 +445,7 @@ export const BubbleMessageDisplay: React.FC<
       return null;
     }
 
-    const defaultExtra =
-      props.bubbleRenderConfig?.extraRender === false ? null : (
-        <BubbleExtra
-          placement={props.placement}
-          style={
-            props.bubbleListItemExtraStyle ?? styles?.bubbleListItemExtraStyle
-          }
-          className={slotClassNames?.bubbleListItemExtraClassName}
-          readonly={readonly}
-          rightRender={props.bubbleRenderConfig?.extraRightRender}
-          onReply={props.onReply}
-          onCancelLike={props.onCancelLike}
-          onLikeCancel={props.onLikeCancel}
-          shouldShowCopy={props.shouldShowCopy}
-          useSpeech={props.useSpeech}
-          shouldShowVoice={props.shouldShowVoice}
-          onDisLike={
-            props.onDisLike
-              ? async () => {
-                  try {
-                    await props.onDisLike?.(props.originData as any);
-                    bubbleRef?.current?.setMessageItem?.(props.id!, {
-                      feedback: 'thumbsDown',
-                    } as any);
-                  } catch (error) {}
-                }
-              : undefined
-          }
-          onDislike={
-            props.onDislike
-              ? async () => {
-                  try {
-                    await props.onDislike?.(props.originData as any);
-                    bubbleRef?.current?.setMessageItem?.(props.id!, {
-                      feedback: 'thumbsDown',
-                    } as any);
-                  } catch (error) {}
-                }
-              : undefined
-          }
-          bubble={props as any}
-          onRenderExtraNull={setIsExtraNull}
-          onLike={
-            props.onLike
-              ? async () => {
-                  try {
-                    await props.onLike?.(props.originData as any);
-                    bubbleRef?.current?.setMessageItem?.(props.id!, {
-                      feedback: 'thumbsUp',
-                    } as any);
-                  } catch (error) {}
-                }
-              : undefined
-          }
-        />
-      );
-
+    const defaultExtra = renderDefaultExtra();
     const extra =
       props.bubbleRenderConfig?.extraRender !== false &&
       props.bubbleRenderConfig?.extraRender

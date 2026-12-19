@@ -8,6 +8,7 @@ import React, {
   useMemo,
   useRef,
 } from 'react';
+import { EditableMessageContext } from '../../ConversationFlow/FlowMessage';
 import type { RoleType } from '../../Types/common';
 import { Bubble } from '../Bubble';
 import { BubbleConfigContext } from '../BubbleConfigProvide';
@@ -653,6 +654,27 @@ export const BubbleList = React.memo<BubbleListProps>((props) => {
     sharedPropsRef.current = sharedProps;
   }, [stableStyle, mergedStyles, rowState, sharedProps]);
 
+  const editableId = useMemo(() => {
+    const last = bubbleList[bubbleList.length - 1];
+    if (
+      last &&
+      last.role !== 'user' &&
+      last.isFinished === false &&
+      !last.isAborted &&
+      !last.extra?.flow?.notice
+    )
+      return null;
+    for (let i = bubbleList.length - 1; i >= 0; i--) {
+      const row = bubbleList[i];
+      if (row.role === 'user')
+        return row.extra?.flow?.onEdit &&
+          !row.extra.flow.history &&
+          !row.extra.isHistory
+          ? row.id
+          : null;
+    }
+    return null;
+  }, [bubbleList]);
   return (
     <BubbleConfigContext.Provider value={mergedContext}>
       <div
@@ -668,7 +690,9 @@ export const BubbleList = React.memo<BubbleListProps>((props) => {
         onWheel={(e) => onWheel?.(e, e.currentTarget)}
         onTouchMove={(e) => onTouchMove?.(e, e.currentTarget)}
       >
-        {loading ? <SkeletonList /> : rowState.dom}
+        <EditableMessageContext.Provider value={editableId}>
+          {loading ? <SkeletonList /> : rowState.dom}
+        </EditableMessageContext.Provider>
       </div>
     </BubbleConfigContext.Provider>
   );

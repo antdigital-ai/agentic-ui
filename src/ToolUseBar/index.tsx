@@ -2,12 +2,20 @@ import { ConfigProvider } from 'antd';
 import classNames from 'clsx';
 import { useMergedState } from 'rc-util';
 import React, { memo, useContext, useMemo } from 'react';
+import { FlowTools } from '../ConversationFlow/FlowTools';
+import type { FlowDecision, ToolDensity } from '../ConversationFlow/types';
 import { useRefFunction } from '../Hooks/useRefFunction';
 import { ToolCall, ToolUseBarItem } from './BarItem';
 import { useStyle } from './style';
 export * from './BarItem';
 
-interface ToolUseBarProps {
+export interface ToolUseBarProps {
+  density?: ToolDensity;
+  history?: boolean;
+  onDecisionChange?: (
+    id: string,
+    result: NonNullable<FlowDecision['result']>,
+  ) => void;
   tools?: ToolCall[];
   onToolClick?: (id: string) => void;
   className?: string;
@@ -131,6 +139,7 @@ const ToolUseBarComponent: React.FC<ToolUseBarProps> = ({
   // 使用 useMemo 优化工具列表的渲染
   const toolItems = useMemo(() => {
     if (!tools?.length) return null;
+    if (props.density || tools.some((tool) => tool.flow)) return null;
 
     return tools.map((tool) => (
       <ToolUseBarItem
@@ -154,6 +163,7 @@ const ToolUseBarComponent: React.FC<ToolUseBarProps> = ({
     ));
   }, [
     tools,
+    props.density,
     props.onToolClick,
     activeKeys,
     onActiveKeysChange,
@@ -190,7 +200,15 @@ const ToolUseBarComponent: React.FC<ToolUseBarProps> = ({
       data-testid={testId ?? 'ToolUse'}
       style={style}
     >
-      {toolItems}
+      {toolItems ?? (
+        <FlowTools
+          {...props}
+          tools={tools}
+          disableAnimation={disableAnimation}
+          onActiveKeysChange={onActiveKeysChange}
+          onExpandedKeysChange={onExpandedKeysChange}
+        />
+      )}
     </div>
   );
 };

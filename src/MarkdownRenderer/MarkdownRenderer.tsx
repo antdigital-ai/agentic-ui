@@ -194,6 +194,7 @@ const InternalMarkdownRenderer = forwardRef<
   const fadeActive = activeStreaming && throttleOptions?.fade !== false;
 
   const reactContent = useMarkdownToReact(safeContent, {
+    preserveDocument: props.preserveDocument,
     remarkPlugins: mergedRemarkPlugins,
     rehypePlugins: mergedRehypePlugins.length ? mergedRehypePlugins : undefined,
     htmlConfig,

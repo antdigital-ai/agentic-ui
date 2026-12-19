@@ -2,6 +2,8 @@ import { ConfigProvider } from 'antd';
 import classNames from 'clsx';
 import React, { memo, useContext, useEffect, useState } from 'react';
 import { TextLoading } from '../Components/lotties/TextLoading';
+import { FlowNotice } from '../ConversationFlow/Actions';
+import { useClock } from '../ConversationFlow/utils';
 import { useLocale } from '../I18n';
 import { BaseMarkdownEditor } from '../MarkdownEditor';
 import type { ComposerChipData } from '../MarkdownEditor/editor/elements/ComposerChip/types';
@@ -29,6 +31,7 @@ import { useMarkdownInputFieldState } from './hooks/useMarkdownInputFieldState';
 import { usePasteHandler } from './hooks/usePasteHandler';
 import { useSendGate } from './hooks/useSendGate';
 import { useSendHandler } from './hooks/useSendHandler';
+import { useSendQueue } from './hooks/useSendQueue';
 import { QuickActions } from './QuickActions';
 import { SendActions } from './SendActions';
 import { resolveSendDisabled } from './SendButton';
@@ -111,6 +114,16 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
   const baseCls = getPrefixCls('agentic-md-input-field');
   const { hashId } = useStyle(baseCls, props.disableHoverAnimation);
   const locale = useLocale();
+  const { sendNotice } = props;
+  const until = sendNotice?.until;
+  const now = useClock(until != null && until > Date.now());
+  const [attempt, setAttempt] = useState(0);
+  const limit = sendNotice?.maxLength;
+  const onAttempt =
+    sendNotice?.variant === 'toast' && sendNotice.block !== false;
+  useEffect(() => {
+    if (!onAttempt) setAttempt(0);
+  }, [onAttempt]);
 
   // 状态管理
   const {
@@ -129,6 +142,22 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
     onChange: props.onChange,
     attachment,
   });
+  const onContinue = !fileMap?.size ? props.onContinue : undefined;
+  const length = limit == null ? 0 : Array.from(value).length;
+  const noticeActive =
+    sendNotice &&
+    (until == null || until > now) &&
+    (limit == null || length > limit);
+  const queueing = !!(noticeActive && sendNotice.queue);
+  const restricted = !!(
+    noticeActive &&
+    !queueing &&
+    sendNotice.block !== false
+  );
+  const blocked = restricted && !onAttempt;
+  const sendButtonProps = blocked
+    ? { ...props.sendButtonProps, disabled: true }
+    : props.sendButtonProps;
 
   const [isFocused, setIsFocused] = useState(false);
   // 边框光束动画完成标记：一次聚焦只播一轮，避免长聚焦下循环闪烁
@@ -253,14 +282,39 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
 
   // 事件处理（按职责拆分自原 useMarkdownInputFieldHandlers）
   // useKeyboardHandler 依赖 useSendHandler.sendMessage，必须串行调用
+  const queue = useSendQueue(
+    props.onSend,
+    queueing,
+    !!(
+      props.disabled ||
+      props.typing ||
+      isLoading ||
+      restricted ||
+      resolveSendDisabled(props.sendButtonProps, fileUploadStatus)
+    ),
+  );
   const { sendMessage } = useSendHandler({
     props: {
       disabled: props.disabled,
       typing: props.typing,
-      onSend: props.onSend,
+      onSend: queue.submit,
+      onContinue,
       allowEmptySubmit: props.allowEmptySubmit,
     },
-    sendDisabled: resolveSendDisabled(props.sendButtonProps, fileUploadStatus),
+    // The editor can be ahead of its debounced onChange, including on paste + Enter.
+    canSubmit: (text) => {
+      if (
+        !sendNotice ||
+        sendNotice.queue ||
+        sendNotice.block === false ||
+        (until != null && until <= Date.now())
+      )
+        return true;
+      if (limit != null && Array.from(text).length <= limit) return true;
+      if (onAttempt) setAttempt((n) => n + 1);
+      return false;
+    },
+    sendDisabled: resolveSendDisabled(sendButtonProps, fileUploadStatus),
     markdownEditorRef,
     isSendingRef,
     isLoading,
@@ -296,7 +350,11 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
   });
 
   const { handleKeyDown } = useKeyboardHandler({
-    props: { triggerSendKey: props.triggerSendKey, onSend: props.onSend },
+    props: {
+      triggerSendKey: props.triggerSendKey,
+      onSend: props.onSend,
+      onContinue,
+    },
     markdownEditorRef,
     sendMessage,
     inputHistory: historyEnabled ? inputHistory : undefined,
@@ -334,7 +392,7 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
     isLoading,
   });
 
-  const editorReadonly = isLoading || !!props.typing;
+  const responding = isLoading || !!props.typing;
 
   // 输入框工具行附加组件（对齐 dtcoder-ide Composer 工具栏）：
   // - 分支触发器（branch）：图标 + 分支名 + 下拉切换
@@ -409,6 +467,7 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
       onStartRecording={startRecording}
       onStopRecording={stopRecording}
       onSend={() => sendMessage()}
+      showContinue={!!onContinue && !value.trim() && !recording}
       onStop={() => {
         setIsLoading(false);
         props.onStop?.();
@@ -418,7 +477,7 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
       hashId={hashId}
       hasTools={!!props.toolsRender}
       onResize={onSendActionsResize}
-      sendButtonProps={props.sendButtonProps}
+      sendButtonProps={responding ? props.sendButtonProps : sendButtonProps}
       triggerSendKey={props.triggerSendKey}
     />
   );
@@ -436,6 +495,54 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
             isShowBackTo={props.isShowBackTo}
           />
         </div>
+      )}
+      {!!queue.messages.length && (
+        <FlowNotice
+          variant="inline"
+          severity={queue.failed ? 'error' : 'info'}
+          description={
+            <>
+              {queue.failed && locale['chat.message.error']}
+              {queue.messages.map((text, index) => (
+                <div key={index} style={{ overflowWrap: 'anywhere' }}>
+                  <small>
+                    {locale['input.queued']} · {index + 1}
+                  </small>
+                  <div>{text}</div>
+                </div>
+              ))}
+            </>
+          }
+          actions={
+            queue.failed && !queueing && !restricted
+              ? [
+                  {
+                    key: 'retry',
+                    label: locale['chat.message.error.retry'],
+                    onClick: queue.retry,
+                  },
+                ]
+              : undefined
+          }
+        />
+      )}
+      {noticeActive && (!onAttempt || attempt > 0) && (
+        <FlowNotice
+          key={attempt}
+          {...sendNotice}
+          description={
+            limit == null ? (
+              sendNotice.description
+            ) : (
+              <>
+                {sendNotice.description}{' '}
+                <strong>
+                  {length} / {limit}
+                </strong>
+              </>
+            )
+          }
+        />
       )}
       {beforeTools ? (
         <div
@@ -567,7 +674,7 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
                 floatBar={{
                   enable: false,
                 }}
-                readonly={editorReadonly}
+                readonly={responding}
                 contentStyle={{
                   alignItems: 'flex-start',
                   padding: 'var(--padding-3x)',
@@ -730,7 +837,7 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
             props.disabled ||
             props.typing ||
             isLoading ||
-            resolveSendDisabled(props.sendButtonProps, fileUploadStatus)
+            resolveSendDisabled(sendButtonProps, fileUploadStatus)
           }
           onSelect={(item) => {
             if (
@@ -738,7 +845,7 @@ const MarkdownInputFieldComponent: React.FC<MarkdownInputFieldProps> = ({
               props.typing ||
               isLoading ||
               isSendingRef.current ||
-              resolveSendDisabled(props.sendButtonProps, fileUploadStatus)
+              resolveSendDisabled(sendButtonProps, fileUploadStatus)
             ) {
               return;
             }

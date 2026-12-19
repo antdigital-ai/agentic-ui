@@ -52,6 +52,58 @@ async function waitForDebouncedChanges() {
 }
 
 describe('MarkdownInputField correctness regressions', () => {
+  it('routes empty Enter to continuation once, and typed text to send', async () => {
+    const request = deferred();
+    const onContinue = vi.fn(() => request.promise);
+    const onSend = vi.fn().mockResolvedValue(undefined);
+    const props = { onContinue, onSend };
+    const { rerender } = render(<MarkdownInputField {...props} />);
+    const field = screen.getByTestId('markdown-input-field');
+    fireEvent.keyDown(field, { key: 'Enter' });
+    fireEvent.keyDown(field, { key: 'Enter' });
+    expect(onContinue).toHaveBeenCalledTimes(1);
+    expect(onSend).not.toHaveBeenCalled();
+    await act(async () => request.resolve());
+    rerender(<MarkdownInputField {...props} value="follow up" />);
+    fireEvent.click(screen.getByTestId('send-button'));
+    await waitFor(() =>
+      expect(onSend).toHaveBeenCalledExactlyOnceWith('follow up'),
+    );
+  });
+  it('queues in order across reconnects and retries a failed head before sending the rest', async () => {
+    const request = deferred();
+    const onSend = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockReturnValueOnce(request.promise)
+      .mockResolvedValue(undefined);
+    const props = {
+      onSend,
+      followups: { items: [{ text: 'first' }, { text: 'second' }] },
+    };
+    const notice = { description: 'reconnecting', queue: true };
+    const { rerender } = render(
+      <MarkdownInputField {...props} sendNotice={notice} />,
+    );
+    for (const name of ['first', 'second']) {
+      fireEvent.click(screen.getByRole('button', { name }));
+      await waitFor(() => expect(screen.getAllByText(name)).toHaveLength(2));
+    }
+    expect(onSend).not.toHaveBeenCalled();
+    rerender(<MarkdownInputField {...props} />);
+    const retry = await screen.findByRole('button', { name: /重\s*试/ });
+    expect(onSend).toHaveBeenCalledExactlyOnceWith('first');
+    fireEvent.click(retry);
+    await waitFor(() => expect(onSend).toHaveBeenCalledTimes(2));
+    rerender(<MarkdownInputField {...props} sendNotice={notice} />);
+    await act(async () => request.resolve());
+    expect(onSend.mock.calls).toEqual([['first'], ['first']]);
+    rerender(<MarkdownInputField {...props} />);
+    await waitFor(() =>
+      expect(onSend.mock.calls).toEqual([['first'], ['first'], ['second']]),
+    );
+    await waitFor(() => expect(screen.queryByText(/排队中/)).toBeNull());
+  });
   it('applies focused controlled resets and draft changes through the real editor', async () => {
     const inputRef = React.createRef<MarkdownEditorInstance>();
     const { rerender } = render(
@@ -272,6 +324,7 @@ describe('MarkdownInputField correctness regressions', () => {
     { disabled: true },
     { typing: true },
     { sendButtonProps: { disabled: true } },
+    { sendNotice: { description: '需要重新登录' } },
   ] satisfies MarkdownInputFieldProps[])(
     'blocks both followup actions while unavailable: %o',
     (props) => {
@@ -296,6 +349,101 @@ describe('MarkdownInputField correctness regressions', () => {
       expect(onChange).not.toHaveBeenCalled();
     },
   );
+
+  it('treats a zero timestamp as an expired send notice', () => {
+    render(
+      <MarkdownInputField sendNotice={{ description: '已过期', until: 0 }} />,
+    );
+    expect(screen.queryByText('已过期')).toBeNull();
+    expect(screen.getByTestId('send-button')).not.toHaveAttribute(
+      'aria-disabled',
+    );
+  });
+
+  it.each([false, true])(
+    'unblocks expired notices before the next tick (initially active: %s)',
+    (active) => {
+      const now = Date.now();
+      const clock = vi.spyOn(Date, 'now').mockReturnValue(now);
+      const until = now + 500;
+      const { rerender } = render(
+        <MarkdownInputField
+          sendNotice={{
+            description: '暂缓发送',
+            until: active ? until : undefined,
+          }}
+        />,
+      );
+      expect(screen.getByTestId('send-button')).toHaveAttribute(
+        'aria-disabled',
+        'true',
+      );
+      clock.mockReturnValue(until + 1);
+      rerender(
+        <MarkdownInputField sendNotice={{ description: '暂缓发送', until }} />,
+      );
+      expect(screen.queryByText('暂缓发送')).toBeNull();
+      expect(screen.getByTestId('send-button')).not.toHaveAttribute(
+        'aria-disabled',
+      );
+    },
+  );
+
+  it.each(['typing', 'loading'])(
+    'allows Stop during %s while the notice blocks new sends',
+    async (mode) => {
+      const request = deferred();
+      const onSend = vi.fn(() => request.promise);
+      const onStop = vi.fn();
+      const props = {
+        onStop,
+        onSend,
+        allowEmptySubmit: true,
+        typing: mode === 'typing',
+      };
+      const { rerender } = render(<MarkdownInputField {...props} />);
+      if (mode === 'loading')
+        fireEvent.click(screen.getByTestId('send-button'));
+      const sendNotice = { description: '暂停发送' };
+      rerender(<MarkdownInputField {...props} sendNotice={sendNotice} />);
+      fireEvent.click(screen.getByTestId('send-button'));
+      expect(onStop).toHaveBeenCalledTimes(1);
+      await act(async () => request.resolve());
+      rerender(
+        <MarkdownInputField
+          {...props}
+          typing={false}
+          sendNotice={sendNotice}
+        />,
+      );
+      fireEvent.click(screen.getByTestId('send-button'));
+      expect(onSend).toHaveBeenCalledTimes(mode === 'loading' ? 1 : 0);
+    },
+  );
+
+  it('preserves the draft through a send restriction and permits Enter after recovery', async () => {
+    const inputRef = React.createRef<MarkdownEditorInstance>();
+    const onSend = vi.fn().mockResolvedValue(undefined);
+    const props = { inputRef, onSend, initialValue: 'draft' };
+    const { container, rerender } = render(
+      <ControlledField
+        {...props}
+        sendNotice={{ description: '需要重新登录' }}
+      />,
+    );
+    const field = container.querySelector(
+      '[data-testid="markdown-input-field"]',
+    )!;
+    await waitFor(() =>
+      expect(inputRef.current?.store.getMDContent()).toBe('draft'),
+    );
+    fireEvent.keyDown(field, { key: 'Enter' });
+    expect(onSend).not.toHaveBeenCalled();
+    expect(inputRef.current?.store.getMDContent()).toBe('draft');
+    rerender(<ControlledField {...props} />);
+    fireEvent.keyDown(field, { key: 'Enter' });
+    await waitFor(() => expect(onSend).toHaveBeenCalledWith('draft'));
+  });
 
   it('shares the in-flight send lock between followups and Enter, then permits another send', async () => {
     const first = deferred();

@@ -160,6 +160,7 @@ export const MarkdownPreview = (props: MarkdownPreviewProps) => {
     (props.originData?.isLast ?? true) &&
     !isFinished;
   const noPadding = !!extra && props.extraVisible !== false;
+  const flowEnabled = !!props.originData?.extra?.flow;
 
   const markdown = useMemo(() => {
     if (markdownContent === '' && !rc?.initSchemaValue?.length) return null;
@@ -168,6 +169,9 @@ export const MarkdownPreview = (props: MarkdownPreviewProps) => {
       return (
         <ReadonlyMarkdownContent
           preserveEditorDirectives={false}
+          preserveDocument={
+            flowEnabled && /<details\b|\[\^[^\]\n]+\]:/i.test(markdownContent)
+          }
           content={markdownContent}
           streaming={isStreaming}
           isFinished={isFinished}
@@ -238,6 +242,7 @@ export const MarkdownPreview = (props: MarkdownPreviewProps) => {
     props.originData?.isLast,
     props.originData?.isFinished,
     props.originData?.isAborted,
+    flowEnabled,
     props.style,
     htmlRef,
     isStreaming,

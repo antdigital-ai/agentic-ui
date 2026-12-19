@@ -60,6 +60,29 @@ export default () => {
 
 ## API
 
+### 对话流模式 {#flow-mode}
+
+传入 `density` 或为工具设置 `flow` 时启用。均衡档在执行中轮播最近动作，精简档仅显示汇总。两档按 `flow.groupKey` 或 `flow.purpose` 分组，缺省时按同类工具分组。详细档按工具类型和站点或应用分组，自动展开单条命令和文件修改。用 `expandedKeys` 控制展开，组键为 `group:` 加首条工具 ID，子项键为工具 ID。为工具使用唯一 ID，避开组键。示例见 [对话流](./bubble.md#conversation-flow)。
+
+| flow.kind | 可选数据与交互 |
+| --- | --- |
+| read、edit、command、glob、grep | output、change、command、scope，保留输出和差异格式。toolName 留空时根据 toolTarget 与 status 生成标题 |
+| fetch、browser、app、search、mind | scope 区分站点或应用，sources 展示链接或摘要，部分失败时可同时提供 errorMessage |
+| skill、goal、agent、tool | 通过 icon、toolName、toolTarget 和 content 展示对象、调用目的和详情 |
+| member、thinking、message、plan | 成员头像、思考详情、中间正文和 tasks 清单，独立成行 |
+| view-images、generate-image、generate-video、presentation | media 提供图片或视频，progress 表示百分比，actions 提供继续、下载或重试 |
+| receipt、loop、background、compact、model、branch | 目标成功回执、循环结束、后台等待、上下文压缩、模型变更、会话分支。循环结束时仅传一次 |
+| retry、notice | 恢复进度和即时提示，回看时隐藏。其他临时行可指定 transient |
+
+所有类型均可设置 `decision` 以请求用户操作，或提供 `actions`。按钮的 `onClick` 可返回 Promise，执行期间禁止重复点击。自定义详情可继续传入 React 节点作为 `content`。
+
+计划任务通过 `kind: 'plan'` 和 `tasks` 显示为独立卡片。视频生成中显示点阵进度，完成后点击封面进入播放浮层。失败后传入下列字段可重试，回看时隐藏重试入口。
+
+| Property | Description | Type | Default | Version |
+| --- | --- | --- | --- | --- |
+| `flow.onRetry` | 计划失败时在卡内触发，视频失败时在详情中重新确认后触发。宿主更新原工具的 `status`、`progress`、`tasks` 或 `media` | `() => void \| Promise<void>` | - | Unreleased |
+| `flow.retryDescription` | 视频重新确认时展示的时长、画幅、分辨率和预计消耗，省略时沿用 `decision.description` | `React.ReactNode` | - | Unreleased |
+
 ### ToolUseBarProps
 
 | 属性                 | 说明                                                         | 类型                                                      | 默认值  | 版本 |
@@ -68,10 +91,13 @@ export default () => {
 | className            | 自定义类名                                                   | `string`                                                  | -       | -    |
 | defaultActiveKeys    | 默认激活的工具 ID 数组                                       | `string[]`                                                | `[]`    | -    |
 | defaultExpandedKeys  | 默认展开的工具 ID 数组                                       | `string[]`                                                | `[]`    | -    |
+| density | 对话流展示档位 | `ToolDensity` | - | Unreleased |
 | disableAnimation     | 关闭动画，在性能较弱设备上可减少卡顿                         | `boolean`                                                 | `false` | -    |
 | expandedKeys         | 展开的工具 ID 数组                                           | `string[]`                                                | `[]`    | -    |
+| history | 在对话流模式中回看历史 | `boolean` | `false` | Unreleased |
 | light                | 启用亮色/轻量模式                                            | `boolean`                                                 | `false` | -    |
 | onActiveKeysChange   | 激活状态变化回调                                             | `(activeKeys: string[]) => void`                          | -       | -    |
+| onDecisionChange | 用户完成决策后触发 | `ToolUseBarProps['onDecisionChange']` | - | Unreleased |
 | onExpandedKeysChange | 展开状态变化回调，`removedKeys` 为本次操作中被收起的工具项ID | `(expandedKeys: string[], removedKeys: string[]) => void` | -       | -    |
 | onToolClick          | 工具点击回调                                                 | `(id: string) => void`                                    | -       | -    |
 | style                | 自定义样式                                                   | `React.CSSProperties`                                     | -       | -    |
@@ -84,6 +110,7 @@ export default () => {
 | ------------ | ---------------------------------- | --------------------------------------------- | ------ | ---- |
 | content      | 工具详细内容，展开后显示           | `React.ReactNode`                             | -      | -    |
 | errorMessage | 错误信息，仅在 error 状态下有效    | `string`                                      | -      | -    |
+| flow | 工具类型、聚合、决策及结构化结果 | `FlowStep` | - | Unreleased |
 | icon         | 自定义图标                         | `React.ReactNode`                             | -      | -    |
 | id           | 工具唯一标识                       | `string`                                      | -      | -    |
 | status       | 工具状态                           | `'idle' \| 'loading' \| 'success' \| 'error'` | -      | -    |

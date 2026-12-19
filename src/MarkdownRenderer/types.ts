@@ -59,6 +59,8 @@ export interface ContentThrottleOptions {
 
 export interface MarkdownRendererProps {
   content: string;
+  /** Parse as a single document for cross-block references and HTML containers. Disables block virtualization. */
+  preserveDocument?: boolean;
   streaming?: boolean;
   /** 只读 Markdown 超过 256 块时默认按视口渲染，设为 false 可保留全文 DOM。 */
   virtual?: boolean;

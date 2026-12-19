@@ -4,6 +4,7 @@ import { ConfigProvider, Flex } from 'antd';
 import clsx from 'clsx';
 import { nanoid } from 'nanoid';
 import React from 'react';
+import { FlowIcon } from '../ConversationFlow/FlowIcon';
 import { WhiteBoxProcessInterface } from '../ThoughtChainList/types';
 import { BubbleAvatar } from './Avatar';
 import { BubbleBeforeNode } from './BubbleBeforeNode';
@@ -140,7 +141,9 @@ export const AIBubble: React.FC<
   if (bubbleRenderConfig?.render === false) return null;
 
   const preMessageSameRole = isSameRoleAsPrevious(preMessage, originData);
-  const time = originData?.createAt ?? props.time;
+  const time = originData?.extra?.flow
+    ? undefined
+    : (originData?.createAt ?? props.time);
   const placement = AI_PLACEMENT;
   const title = avatar.title ?? avatar.name;
   const hasDefaultTitle = hasRenderableContent(title) || time != null;
@@ -162,18 +165,28 @@ export const AIBubble: React.FC<
     ) : null,
   );
 
+  const showAssistantIcon = !!originData?.extra?.flow && !avatar.avatar;
   const avatarDom = runRender(
     bubbleRenderConfig?.avatarRender,
     props,
-    <BubbleAvatar
-      className={classNames?.bubbleListItemAvatarClassName}
-      avatar={avatar?.avatar}
-      background={avatar?.backgroundColor}
-      title={title}
-      onClick={onAvatarClick}
-      prefixCls={`${prefixClass}-bubble-avatar`}
-      style={styles?.bubbleListItemAvatarStyle}
-    />,
+    showAssistantIcon && !hasDefaultTitle ? null : (
+      <BubbleAvatar
+        size={originData?.extra?.flow ? 20 : undefined}
+        data-flow-assistant={showAssistantIcon || undefined}
+        icon={
+          showAssistantIcon ? (
+            <FlowIcon name="assistant" size={14} />
+          ) : undefined
+        }
+        className={classNames?.bubbleListItemAvatarClassName}
+        avatar={avatar?.avatar}
+        background={avatar?.backgroundColor}
+        title={title}
+        onClick={onAvatarClick}
+        prefixCls={`${prefixClass}-bubble-avatar`}
+        style={styles?.bubbleListItemAvatarStyle}
+      />
+    ),
   );
 
   const id = props.originData?.id;
@@ -238,8 +251,9 @@ export const AIBubble: React.FC<
     <div
       style={{
         minWidth: standalone ? 'min(296px,100%)' : '0px',
-        paddingLeft: 12,
-        maxWidth: '100%',
+        ...(originData?.extra?.flow
+          ? { width: '100%' }
+          : { paddingLeft: 12, maxWidth: '100%' }),
         ...(styles?.bubbleListItemAfterStyle ??
           styles?.bubbleListItemExtraStyle),
       }}
@@ -335,6 +349,9 @@ export const AIBubble: React.FC<
         vertical
         id={props.id}
         data-id={props.id}
+        data-conversation-flow={
+          originData?.extra?.flow ? 'assistant' : undefined
+        }
         gap={12}
       >
         <div
@@ -376,7 +393,17 @@ export const AIBubble: React.FC<
                 },
               )}
             >
-              {avatarDom}
+              {originData?.extra?.flow?.progress === 'avatar' &&
+              originData.isFinished === false &&
+              !originData.isAborted &&
+              !originData.extra.flow.notice &&
+              !originData.extra.flow.history &&
+              originData.isLast !== false &&
+              !originData.extra.flow.disableAnimation ? (
+                <span data-flow-avatar="active">{avatarDom}</span>
+              ) : (
+                avatarDom
+              )}
               {titleDom}
             </div>
           ) : null}
@@ -402,6 +429,7 @@ export const AIBubble: React.FC<
             <div
               style={{
                 minWidth: standalone ? 'min(16px,100%)' : '0px',
+                ...(originData?.extra?.flow ? { width: '100%' } : {}),
                 ...styles?.bubbleListItemContentStyle,
               }}
               className={clsx(

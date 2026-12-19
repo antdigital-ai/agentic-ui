@@ -11,7 +11,10 @@ import type { MarkdownInputFieldProps } from '../types/MarkdownInputFieldProps';
 import type { useInputHistory } from './useInputHistory';
 
 interface UseKeyboardHandlerParams {
-  props: Pick<MarkdownInputFieldProps, 'triggerSendKey' | 'onSend'>;
+  props: Pick<
+    MarkdownInputFieldProps,
+    'triggerSendKey' | 'onSend' | 'onContinue'
+  >;
   markdownEditorRef: React.MutableRefObject<
     MarkdownEditorInstance | null | undefined
   >;
@@ -170,7 +173,7 @@ export const useKeyboardHandler = ({
         if (isEnter && !isMod && !isShift) {
           e.stopPropagation();
           e.preventDefault();
-          if (props.onSend) sendMessage();
+          if (props.onSend || props.onContinue) sendMessage();
           return;
         }
       } else if (effectiveTriggerKey === 'Mod+Enter') {
@@ -178,7 +181,7 @@ export const useKeyboardHandler = ({
         if (isEnter && isMod && !isShift) {
           e.stopPropagation();
           e.preventDefault();
-          if (props.onSend) sendMessage();
+          if (props.onSend || props.onContinue) sendMessage();
           return;
         }
       }

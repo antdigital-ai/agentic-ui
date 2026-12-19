@@ -166,7 +166,11 @@ export const BubbleFileView: React.FC<BubbleFileViewProps> = ({
   return (
     <BubbleFileContent
       fileMap={fileMap}
-      fileViewConfig={bubble.fileViewConfig}
+      fileViewConfig={
+        bubble.originData?.extra?.flow && placement === 'left'
+          ? { maxDisplayCount: 6, ...bubble.fileViewConfig }
+          : bubble.fileViewConfig
+      }
       fileViewEvents={bubble.fileViewEvents}
       renderFileMoreAction={bubble.renderFileMoreAction}
       placement={placement}

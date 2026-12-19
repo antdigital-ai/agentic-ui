@@ -7,8 +7,9 @@ import type { MarkdownInputFieldProps } from '../types/MarkdownInputFieldProps';
 interface UseSendHandlerParams {
   props: Pick<
     MarkdownInputFieldProps,
-    'disabled' | 'typing' | 'onSend' | 'allowEmptySubmit'
+    'disabled' | 'typing' | 'onSend' | 'onContinue' | 'allowEmptySubmit'
   >;
+  canSubmit?: (value: string) => boolean;
   /** 来自 SendButton 的可选额外禁用，独立于 props.disabled */
   sendDisabled?: boolean;
   markdownEditorRef: React.MutableRefObject<
@@ -45,6 +46,7 @@ interface UseSendHandlerParams {
  */
 export const useSendHandler = ({
   props,
+  canSubmit,
   sendDisabled,
   markdownEditorRef,
   isSendingRef,
@@ -70,7 +72,7 @@ export const useSendHandler = ({
     if (isSendingRef.current) return;
     // 发送按钮独立禁用（如未上传完成）
     if (sendDisabled) return;
-    if (!props.onSend) return;
+    if (!props.onSend && !props.onContinue) return;
     // 发送前 gate：未配置 slash chip 等场景拦截（对齐 IDE guiSlashSendGate）
     if (submittedValue === undefined && shouldBlockSend?.()) return;
 
@@ -91,8 +93,16 @@ export const useSendHandler = ({
       const trimmedMdValue = (mdValue ?? '').trim();
       const effectiveValue = trimmedMdValue ? mdValue || '' : '';
 
-      // allowEmptySubmit 开启时即使内容为空也允许触发
-      if (!props.allowEmptySubmit && !trimmedMdValue) return;
+      const resume =
+        !trimmedMdValue && submittedValue === undefined && props.onContinue;
+      if (!resume && !props.allowEmptySubmit && !trimmedMdValue) return;
+      if (canSubmit && !canSubmit(effectiveValue)) return;
+      if (resume) {
+        setIsLoading(true);
+        await resume();
+        return;
+      }
+      if (!props.onSend) return;
       setIsLoading(true);
       await props.onSend(effectiveValue);
       // 发送成功后记录输入历史，供 ↑/↓ 导航回溯（对齐 IDE chat 行为）

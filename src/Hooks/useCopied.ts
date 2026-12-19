@@ -26,7 +26,7 @@ const COPIED_RESET_MS = 1000;
  * };
  * ```
  */
-export const useCopied = () => {
+export const useCopied = (duration = COPIED_RESET_MS) => {
   const [copied, setCopy] = useState(false);
 
   useEffect(() => {
@@ -34,12 +34,12 @@ export const useCopied = () => {
 
     const timer = setTimeout(() => {
       setCopy(false);
-    }, COPIED_RESET_MS);
+    }, duration);
 
     return () => {
       clearTimeout(timer);
     };
-  }, [copied]);
+  }, [copied, duration]);
 
   /**
    * 触发"已复制"状态：置 copied 为 true，{@link COPIED_RESET_MS} 后自动复位。

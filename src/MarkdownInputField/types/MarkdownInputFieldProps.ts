@@ -31,6 +31,14 @@ export type { ActionsSlotState, FollowupItem, SlotRenderState };
  */
 
 export type MarkdownInputFieldProps = {
+  /** Keep the draft editable while preventing submission. */
+  sendNotice?: import('../../ConversationFlow/types').FlowNoticeProps & {
+    block?: boolean;
+    /** Enforce this notice only above the limit, without truncating the draft. */
+    maxLength?: number;
+    /** Queue text until the current turn has recovered, then call onSend in order. */
+    queue?: boolean;
+  };
   /**
    * 当前的 markdown 文本值。
    * @example value="# Hello World"
@@ -89,6 +97,8 @@ export type MarkdownInputFieldProps = {
    * @example onSend={async (text) => await submitMessage(text)}
    */
   onSend?: (value: string) => Promise<void>;
+  /** Resume a stopped response when the composer is empty. */
+  onContinue?: () => void | Promise<void>;
 
   /**
    * 正在输入中时点击发送按钮的回调函数。
