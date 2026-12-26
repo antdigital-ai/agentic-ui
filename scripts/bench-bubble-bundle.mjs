@@ -69,7 +69,7 @@ try {
     await symlink(
       path.join(root, 'node_modules'),
       path.join(packageRoot, 'node_modules'),
-      'dir',
+      process.platform === 'win32' ? 'junction' : 'dir',
     );
   }
   const reports = [];

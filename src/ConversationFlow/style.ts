@@ -44,9 +44,9 @@ const genStyle: GenStyleFn<'ConversationFlow'> = (t) => {
       from: { opacity: 0 },
       to: { opacity: 1 },
     },
-    '@keyframes agenticFlowSweep': {
-      from: { backgroundPosition: '100% 0' },
-      to: { backgroundPosition: '-100% 0' },
+    '@keyframes agenticFlowBreathe': {
+      '0%, 100%': { opacity: 1 },
+      '50%': { opacity: 0.72 },
     },
     [t.componentCls]: {
       color: t.colorText,
@@ -76,7 +76,7 @@ const genStyle: GenStyleFn<'ConversationFlow'> = (t) => {
         '&[hidden]': { display: 'none' },
       },
       '& [data-flow="fold"][aria-hidden=true]': { pointerEvents: 'none' },
-      '& [data-flow="process-group"] ~ *, & [data-flow="detail"] > [data-flow="card"], &[data-flow=stack] > [data-flow=card]':
+      '&:not([data-history=true]) [data-flow="process-group"] ~ *, &:not([data-history=true]) [data-flow="detail"] > [data-flow="card"], &[data-flow=stack]:not([data-history=true]) > [data-flow=card]':
         {
           animation: 'agenticFlowFade 220ms ease-out',
         },
@@ -264,7 +264,7 @@ const genStyle: GenStyleFn<'ConversationFlow'> = (t) => {
         marginInlineStart: 24,
         marginBlockStart: t.marginXS,
       },
-      '&[data-flow=stack] > [data-flow="step"]': {
+      '&[data-flow=stack]:not([data-history=true]) > [data-flow="step"]': {
         animation: 'agenticFlowIn 240ms cubic-bezier(.22,.75,.25,1)',
       },
       '& [data-flow="step"] > small': {
@@ -274,6 +274,7 @@ const genStyle: GenStyleFn<'ConversationFlow'> = (t) => {
       '& [data-flow="latest"]': {
         overflow: 'hidden',
         display: 'grid',
+        animation: 'agenticFlowIn 180ms ease-out',
         marginInlineStart: 24,
         height: 24,
         '& > div': {
@@ -283,6 +284,9 @@ const genStyle: GenStyleFn<'ConversationFlow'> = (t) => {
             visibility: 'hidden',
             transform: 'translateY(-3px)',
             pointerEvents: 'none',
+            '& [data-flow-glyph=loading] > svg': {
+              animationPlayState: 'paused',
+            },
           },
           transition:
             'opacity 220ms ease, transform 240ms ease, visibility 220ms',
@@ -290,19 +294,9 @@ const genStyle: GenStyleFn<'ConversationFlow'> = (t) => {
         },
       },
       '& [data-running=true] > [data-flow="title"]': {
-        backgroundImage:
-          'linear-gradient(100deg,' +
-          t.colorTextSecondary +
-          ' 35%,' +
-          t.colorText +
-          ' 50%,' +
-          t.colorTextSecondary +
-          ' 65%)',
-        backgroundSize: '200% 100%',
-        backgroundClip: 'text',
-        WebkitBackgroundClip: 'text',
-        color: 'transparent',
-        animation: 'agenticFlowSweep 2s linear infinite',
+        // Keep real text color in forced colors and avoid repainting a gradient.
+        color: t.colorText,
+        animation: 'agenticFlowBreathe 2s ease-in-out infinite',
       },
       '& [data-failed=true], & [role=alert], &[data-severity=error]': {
         color: t.colorErrorText,

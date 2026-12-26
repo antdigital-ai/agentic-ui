@@ -64,6 +64,10 @@ export default () => {
 
 传入 `density` 或为工具设置 `flow` 时启用。均衡档在执行中轮播最近动作，精简档仅显示汇总。两档按 `flow.groupKey` 或 `flow.purpose` 分组，缺省时按同类工具分组。详细档按工具类型和站点或应用分组，自动展开单条命令和文件修改。用 `expandedKeys` 控制展开，组键为 `group:` 加首条工具 ID，子项键为工具 ID。为工具使用唯一 ID，避开组键。示例见 [对话流](./bubble.md#conversation-flow)。
 
+可在[对话流组件矩阵](./bubble.md#conversation-flow)中选择「工具聚合」「连续终端命令」「多文件读取」「多文件编辑」「文件检索组」或「子 Agent 聚合」，切换详细、均衡、精简三档。多文件编辑组中每项都提供 `change` 时，组标题会汇总新增和删除的行数。跨类型工具仅提供 `groupKey` 时显示调用次数，可用 `purpose` 指定更具体的标题。
+
+流式更新时，替换 `tools` 数组和有变化的工具对象，保留其余对象的引用。这样即使展开了很长的工具组，更新某一项时也能复用其他行。
+
 | flow.kind | 可选数据与交互 |
 | --- | --- |
 | read、edit、command、glob、grep | output、change、command、scope，保留输出和差异格式。toolName 留空时根据 toolTarget 与 status 生成标题 |

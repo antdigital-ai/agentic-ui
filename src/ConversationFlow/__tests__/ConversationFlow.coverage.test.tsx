@@ -170,6 +170,11 @@ describe('conversation flow coverage', () => {
         },
       );
       const { rerender, unmount } = render(<HeightProbe revision="a" />);
+      expect(HTMLElement.prototype.getBoundingClientRect).not.toHaveBeenCalled();
+      observerCb?.(
+        [{ contentRect: { height } } as ResizeObserverEntry],
+        {} as ResizeObserver,
+      );
       height = 120;
       rerender(<HeightProbe revision="b" />);
       expect(animate).toHaveBeenCalled();
@@ -214,6 +219,7 @@ describe('conversation flow coverage', () => {
         </div>,
       );
       expect(animate).not.toHaveBeenCalled();
+      expect(HTMLElement.prototype.getBoundingClientRect).not.toHaveBeenCalled();
     });
   });
 
