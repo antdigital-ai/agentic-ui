@@ -80,6 +80,61 @@ test('停止后主按钮随输入切换，续答完成后原文可从过程回�
   await expect(box.getByLabel('发送消息')).toBeVisible();
 });
 
+test('过程折叠可从中途反向，切换减少动态效果时立即归位', async ({ page }) => {
+  const box = await openExample(page, 'group-reads');
+  await page.getByRole('button', { name: '进行中' }).click();
+  const toggle = box.locator('[data-flow=process]');
+  const fold = box.locator('[data-flow=process-group] > [data-flow=fold]');
+  const title = box.locator('[data-running=true] > [data-flow=title]').first();
+  await expect(title).toHaveCSS('animation-name', 'agenticFlowBreathe');
+  await expect(fold).toBeVisible();
+  const sample = await toggle.evaluate(async (button: HTMLElement) => {
+    const body = button.nextElementSibling as HTMLElement;
+    const height = () => body.getBoundingClientRect().height;
+    const full = height();
+    button.click();
+    await Promise.resolve();
+    const closing = body.getAnimations()[0];
+    closing.pause();
+    closing.currentTime = 100;
+    const middle = height();
+    button.click();
+    await Promise.resolve();
+    const opening = body.getAnimations()[0];
+    opening.pause();
+    return {
+      full,
+      middle,
+      resumed: height(),
+      duration: Number(opening.effect!.getTiming().duration),
+    };
+  });
+  expect(sample.middle).toBeGreaterThan(0);
+  expect(sample.middle).toBeLessThan(sample.full);
+  expect(sample.resumed).toBeCloseTo(sample.middle, 0);
+  expect(sample.duration).toBeLessThan(250);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(title).toHaveCSS('animation-name', 'none');
+  await expect
+    .poll(() => fold.evaluate((el) => el.getAnimations().length))
+    .toBe(0);
+  await expect(fold).toHaveCSS('height', sample.full + 'px');
+  await toggle.click();
+  await expect(fold).toBeHidden();
+  await toggle.click();
+  await expect(fold).toBeVisible();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(title).toHaveCSS('animation-name', 'agenticFlowBreathe');
+  await page
+    .getByRole('button', { name: /回\s*看/ })
+    .first()
+    .click();
+  await expect(box.locator('[data-flow=step]').first()).toHaveCSS(
+    'animation-name',
+    'none',
+  );
+});
+
 test('循环结束回执在收起、展开和回看时始终可见', async ({ page }) => {
   const box = await openExample(page, 'loop-receipt');
   for (const name of [/已完成/, /回\s*看/]) {
@@ -314,6 +369,87 @@ test('窄屏下正文折叠行与来源对齐，脚注可用键盘往返', async
   expect(
     await turn.evaluate((el) => el.scrollWidth - el.clientWidth),
   ).toBeLessThanOrEqual(1);
+});
+
+test('六类工具组合可切换三档密度，展开后保留子项顺序', async ({ page }) => {
+  await page.setViewportSize({ width: 1140, height: 850 });
+  await page.goto(route);
+  const combinations = {
+    'tool-group': ['read', 'command', 'edit'],
+    'group-commands': ['command', 'command'],
+    'group-reads': ['read', 'read'],
+    'group-edits': ['edit', 'edit'],
+    'group-searches': ['glob', 'grep'],
+    'subagent-calls': ['agent', 'agent'],
+  };
+  for (const [id, kinds] of Object.entries(combinations)) {
+    await page.locator(`[data-example="${id}"]`).click();
+    await page.getByRole('button', { name: '进行中' }).click();
+    const box = page.locator(`[data-matrix-preview="${id}"]`);
+    const top = box.locator(
+      '[data-motion][data-flow=stack] > [data-flow=step]',
+    );
+    const latest = box.locator('[data-flow=latest]');
+    await page.getByText('详细', { exact: true }).click();
+    await expect(top).toHaveCount(id === 'tool-group' ? 3 : 1);
+    await expect(latest).toHaveCount(0);
+    await page.getByText('均衡', { exact: true }).click();
+    await expect(top).toHaveCount(1);
+    await expect(latest).toBeVisible();
+    await expect(latest.locator('[aria-hidden=false]')).toHaveCount(1);
+    await page.getByText('精简', { exact: true }).click();
+    await expect(latest).toHaveCount(0);
+    const header = top.locator(':scope > [data-flow=row]');
+    if (id === 'group-edits') {
+      await expect(header.locator('ins')).toHaveText('+4');
+      await expect(header.locator('del')).toHaveText('-2');
+    }
+    await header.press('Enter');
+    const children = top.locator('[data-flow=detail] > [data-flow=step]');
+    await expect(children).toHaveCount(kinds.length);
+    expect(
+      await children.evaluateAll((rows) =>
+        rows.map((row) => row.getAttribute('data-kind')),
+      ),
+    ).toEqual(kinds);
+    await header.press('Space');
+    await expect(children).toHaveCount(0);
+  }
+});
+
+test('单工具示例显示各自的类型和执行状态', async ({ page }) => {
+  await page.setViewportSize({ width: 1140, height: 850 });
+  await page.goto(route);
+  const examples = {
+    'tool-call': 'command',
+    'tool-glob': 'glob',
+    'file-search': 'grep',
+    'read-file': 'read',
+    'file-edit': 'edit',
+    'read-image': 'view-images',
+    'generate-image': 'generate-image',
+    'generate-video': 'generate-video',
+    'tool-mind-citations': 'mind',
+    'web-search': 'search',
+    'tool-fetch': 'fetch',
+    'tool-navigation': 'browser',
+    'tool-computer': 'app',
+    'goal-details': 'goal',
+    'generic-tool-call': 'tool',
+    'tool-skill': 'skill',
+    'tool-subagent': 'agent',
+  };
+  for (const [id, kind] of Object.entries(examples)) {
+    await page.locator(`[data-example="${id}"]`).click();
+    const row = page.locator(
+      `[data-matrix-preview="${id}"] [data-kind="${kind}"] > [data-flow=row]`,
+    );
+    await expect(row).toHaveAttribute('data-running', 'false');
+    await page.getByRole('button', { name: '进行中' }).click();
+    await expect(row).toHaveAttribute('data-running', 'true');
+    await page.getByRole('button', { name: '失败／异常' }).click();
+    await expect(row).toHaveAttribute('data-failed', 'true');
+  }
 });
 
 test('工具组在连续点击时从当前高度反向，减少动态效果时立即切换', async ({

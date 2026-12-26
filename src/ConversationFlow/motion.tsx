@@ -2,17 +2,38 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 const useLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 const easing = 'cubic-bezier(.32, .05, .2, 1)';
+const reducedMotion = '(prefers-reduced-motion: reduce)';
+const MotionDisabledContext = React.createContext<boolean | undefined>(
+  undefined,
+);
+
+/** Subscribe at the turn/list boundary, never once per tool row. */
+export function useMotionDisabled(disabled = false) {
+  const inherited = React.useContext(MotionDisabledContext);
+  const [reduced, setReduced] = useState(false);
+  useLayout(() => {
+    if (disabled || inherited !== undefined) return;
+    const query = window.matchMedia?.(reducedMotion);
+    if (!query) return;
+    const sync = () => setReduced(query.matches);
+    sync();
+    query.addEventListener?.('change', sync);
+    return () => query.removeEventListener?.('change', sync);
+  }, [disabled, inherited]);
+  return disabled || (inherited ?? reduced);
+}
 
 function canAnimate(node: HTMLElement) {
   return (
     typeof node.animate === 'function' &&
     !node.closest('[data-motion=false]') &&
-    !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    !window.matchMedia?.(reducedMotion).matches
   );
 }
 
 interface FlowFoldProps {
   open: boolean;
+  disabled?: boolean;
   keepMounted?: boolean;
   /** When a turn ends the whole message animates as a single region. */
   active?: boolean;
@@ -22,6 +43,7 @@ interface FlowFoldProps {
 /** Keep the outgoing DOM during a fold. Never scale text or raster images. */
 export function FlowFold({
   open,
+  disabled,
   keepMounted,
   active,
   children,
@@ -37,14 +59,23 @@ export function FlowFold({
     const node = ref.current;
     const turnChanged = previousActive.current !== active;
     previousActive.current = active;
-    if (!node || open === last.current) return;
+    if (!node) return;
+    const previous = motion.current;
+    if (open === last.current && !(previous && (disabled || turnChanged)))
+      return;
     last.current = open;
     if (open) {
       setVisited(true);
       setPresent(true);
       node.removeAttribute('inert');
     } else node.setAttribute('inert', '');
-    const previous = motion.current;
+    if (disabled || turnChanged || !canAnimate(node)) {
+      previous?.cancel();
+      motion.current = undefined;
+      node.hidden = !open;
+      setPresent(open);
+      return;
+    }
     const from = previous || !open ? node.getBoundingClientRect().height : 0;
     const opacity = previous
       ? Number(getComputedStyle(node).opacity)
@@ -56,7 +87,7 @@ export function FlowFold({
     // scrollHeight includes the 4px translate of entering rows, which
     // would cause a small snap when the animation returns to auto height.
     const to = open ? node.getBoundingClientRect().height : 0;
-    if (turnChanged || !canAnimate(node) || Math.abs(to - from) < 1) {
+    if (Math.abs(to - from) < 1) {
       node.hidden = !open;
       setPresent(open);
       return;
@@ -66,7 +97,12 @@ export function FlowFold({
         { height: from + 'px', opacity, overflow: 'hidden' },
         { height: to + 'px', opacity: open ? 1 : 0, overflow: 'hidden' },
       ],
-      { duration: 250, easing, fill: 'both' },
+      {
+        // A reversal should only take the remaining fraction of a full fold.
+        duration: Math.max(80, 250 * (open ? 1 - opacity : opacity)),
+        easing,
+        fill: 'both',
+      },
     );
     motion.current = animation;
     animation.onfinish = () => {
@@ -76,9 +112,10 @@ export function FlowFold({
       animation.cancel();
       setPresent(open);
     };
-  }, [open, active]);
+  }, [open, active, disabled]);
   useLayout(() => () => motion.current?.cancel(), []);
   if (!open && !present && !(keepMounted && visited)) return null;
+  const content = typeof children === 'function' ? children() : children;
   return (
     <div
       ref={ref}
@@ -86,7 +123,13 @@ export function FlowFold({
       hidden={!open && !present}
       aria-hidden={!open || undefined}
     >
-      {typeof children === 'function' ? children() : children}
+      {keepMounted ? (
+        <MotionDisabledContext.Provider value={!open || disabled}>
+          {content}
+        </MotionDisabledContext.Provider>
+      ) : (
+        content
+      )}
     </div>
   );
 }
@@ -101,7 +144,11 @@ export function useHeightMotion<T extends HTMLElement>(
   const motion = useRef<Animation | undefined>(undefined);
   useLayout(() => {
     const node = ref.current;
-    if (!node || !enabled) return;
+    // The observer supplies the first painted size. Reading every newly
+    // mounted turn here would force layout before the browser can batch it.
+    if (height.current === undefined && typeof ResizeObserver !== 'undefined')
+      return;
+    if (!node || !enabled || !canAnimate(node)) return;
     const before = motion.current
       ? node.getBoundingClientRect().height
       : height.current;
@@ -109,8 +156,7 @@ export function useHeightMotion<T extends HTMLElement>(
     motion.current = undefined;
     const after = node.getBoundingClientRect().height;
     height.current = after;
-    if (!before || !after || Math.abs(after - before) < 2 || !canAnimate(node))
-      return;
+    if (!before || !after || Math.abs(after - before) < 2) return;
     const animation = node.animate(
       [
         { height: before + 'px', overflow: 'hidden' },
@@ -125,7 +171,7 @@ export function useHeightMotion<T extends HTMLElement>(
   }, [revision, enabled]);
   useLayout(() => {
     const node = ref.current;
-    if (!node || !enabled) return;
+    if (!node || !enabled || !canAnimate(node)) return;
     const observer =
       typeof ResizeObserver !== 'undefined'
         ? new ResizeObserver(([entry]) => {

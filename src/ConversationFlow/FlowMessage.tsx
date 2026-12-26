@@ -1,15 +1,16 @@
 import { Button, Dropdown, Input, Modal, Select } from 'antd';
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useState } from 'react';
 import { VoiceButton } from '../Bubble/MessagesContent/VoiceButton';
 import type { BubbleProps, MessageBubbleData } from '../Bubble/type';
+import { useRefFunction } from '../Hooks/useRefFunction';
 import { useLocale } from '../I18n';
 import { ToolUseBar } from '../ToolUseBar';
 import { ActionList, CopyAction, FlowNotice, useAction } from './Actions';
 import { Changes, Sources } from './Details';
 import { FlowIcon } from './FlowIcon';
-import { FlowFold, useHeightMotion } from './motion';
+import { FlowFold, useHeightMotion, useMotionDisabled } from './motion';
 import { useFlowStyle } from './style';
-import type { ConversationFlowConfig } from './types';
+import type { ConversationFlowConfig, FlowDecision } from './types';
 import { formatDuration, useClock, useEnglish, visibleTool } from './utils';
 
 export const EditableMessageContext = React.createContext<
@@ -29,33 +30,33 @@ function ProgressLabel({
   active,
   flow,
   bottom = false,
-  resolved,
+  decision,
+  loading,
 }: {
   message: MessageBubbleData;
   active: boolean;
   flow: ConversationFlowConfig;
   bottom?: boolean;
-  resolved: Set<string>;
+  decision?: FlowDecision['type'];
+  loading: boolean;
 }) {
   const en = useEnglish();
-  const now = useClock(active);
-  const elapsed = formatDuration(
-    (active ? now : (message.endTime ?? message.updateAt)) - message.createAt,
-  );
+  const staticTokens = flow.progress === 'tokens' && !flow.tips?.length;
+  const now = useClock(active && !(bottom && (decision || staticTokens)));
+  const elapsed = bottom
+    ? null
+    : formatDuration(
+        (active ? now : (message.endTime ?? message.updateAt)) -
+          message.createAt,
+      );
   if (!active)
     return (
       <>
         {en ? 'Processed' : '已处理'} {elapsed}
       </>
     );
-  const decision = flow.tools?.find(
-    (tool) =>
-      tool.flow?.decision &&
-      !tool.flow.decision.result &&
-      !resolved.has(tool.id),
-  )?.flow?.decision;
   const status = decision
-    ? decision.type === 'question'
+    ? decision === 'question'
       ? en
         ? 'Waiting for answer'
         : '等待回答'
@@ -81,8 +82,7 @@ function ProgressLabel({
       </div>
     );
   if (flow.progress === 'avatar' && idle <= 5000) return null;
-  if (flow.tools?.some((tool) => tool.status === 'loading') && idle <= 5000)
-    return null;
+  if (loading && idle <= 5000) return null;
   return (
     <div data-flow="row" role="status">
       <span data-flow="icon">
@@ -335,11 +335,13 @@ export function FlowMessage({
   if (disclosure.active !== active || disclosure.initial !== initial) {
     setDisclosure({ active, initial, open: initial });
   }
-  const turnRef = useHeightMotion<HTMLDivElement>(
-    String(active),
-    !user && !history && !flow.disableAnimation,
-  );
   const [resolved, setResolved] = useState(new Set<string>());
+  const onDecisionChange = useRefFunction<
+    NonNullable<ConversationFlowConfig['onDecisionChange']>
+  >((id, result) => {
+    setResolved((previous) => new Set(previous).add(id));
+    flow.onDecisionChange?.(id, result);
+  });
   const expanded = flow.open ?? disclosure.open;
   const editableId = useContext(EditableMessageContext);
   const [draft, setDraft] = useState<string>();
@@ -362,13 +364,39 @@ export function FlowMessage({
     ) : (
       toolbar
     );
-  const loopReceipts = flow.tools?.filter(
-    (tool) => tool.flow?.kind === 'loop' && visibleTool(tool, history),
+  // A streamed token changes the message, but rarely the tool list.
+  const { tools } = flow;
+  const { loopReceipts, processTools, hasProcess, loading } = useMemo(() => {
+    const receipts = tools?.filter(
+      (tool) => tool.flow?.kind === 'loop' && visibleTool(tool, history),
+    );
+    const process = receipts?.length
+      ? tools?.filter((tool) => tool.flow?.kind !== 'loop')
+      : tools;
+    return {
+      loopReceipts: receipts,
+      processTools: process,
+      hasProcess: process?.some((tool) => visibleTool(tool, history)),
+      loading: !!tools?.some((tool) => tool.status === 'loading'),
+    };
+  }, [tools, history]);
+  const decision = useMemo(
+    () =>
+      tools?.find(
+        (tool) =>
+          tool.flow?.decision &&
+          !tool.flow.decision.result &&
+          !resolved.has(tool.id),
+      )?.flow?.decision?.type,
+    [tools, resolved],
   );
-  const processTools = loopReceipts?.length
-    ? flow.tools?.filter((tool) => tool.flow?.kind !== 'loop')
-    : flow.tools;
-  const hasProcess = processTools?.some((tool) => visibleTool(tool, history));
+  const disabled = useMotionDisabled(
+    user || (history && !hasProcess) || flow.disableAnimation,
+  );
+  const turnRef = useHeightMotion<HTMLDivElement>(
+    String(active),
+    !history && !disabled,
+  );
   const notice =
     flow.notice ??
     (message.isAborted && (!message.content || (bubble.onReply && !history))
@@ -392,6 +420,7 @@ export function FlowMessage({
       ref={turnRef}
       className={prefixCls}
       data-flow="turn"
+      data-history={history || undefined}
       data-user={user}
       data-motion={!flow.disableAnimation}
     >
@@ -416,18 +445,29 @@ export function FlowMessage({
               message={message}
               active={active}
               flow={flow}
-              resolved={resolved}
+              decision={decision}
+              loading={loading}
             />
           </button>
-          <FlowFold open={expanded} active={active} keepMounted>
+          <FlowFold
+            open={expanded}
+            active={active}
+            disabled={disabled}
+            keepMounted
+          >
             <div data-flow="process-body">
               <ToolUseBar
-                {...flow}
                 tools={processTools}
-                onDecisionChange={(id, result) => {
-                  setResolved((previous) => new Set(previous).add(id));
-                  flow.onDecisionChange?.(id, result);
-                }}
+                activeKeys={flow.activeKeys}
+                defaultActiveKeys={flow.defaultActiveKeys}
+                expandedKeys={flow.expandedKeys}
+                defaultExpandedKeys={flow.defaultExpandedKeys}
+                onActiveKeysChange={flow.onActiveKeysChange}
+                onExpandedKeysChange={flow.onExpandedKeysChange}
+                onToolClick={flow.onToolClick}
+                onDecisionChange={onDecisionChange}
+                disableAnimation={flow.disableAnimation}
+                light={flow.light}
                 history={history}
                 density={flow.density ?? 'balanced'}
               />
@@ -488,7 +528,8 @@ export function FlowMessage({
           active
           flow={flow}
           message={message}
-          resolved={resolved}
+          decision={decision}
+          loading={loading}
         />
       )}
       {notice && <FlowNotice {...notice} history={history} />}

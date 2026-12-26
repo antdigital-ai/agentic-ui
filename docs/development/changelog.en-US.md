@@ -12,6 +12,10 @@ group:
 ## Unreleased
 
 - Bubble / ToolUseBar
+  - ⚡️ Reuse unchanged rows when a tool updates in an expanded group. Edit groups show total additions and deletions when available. Mixed groups without a purpose show the call count instead of the first tool's type.
+  - 📖 Switch between detailed, balanced and compact views for six tool combinations in the conversation flow gallery.
+  - ⚡️ Reuse unchanged tool lists while streaming text and token counts. Progress labels and countdowns share a clock that pauses in background tabs and catches up when the tab becomes visible.
+  - 💄 Running tool titles now pulse gently. History skips entrance animations, and reversing a fold shortens the transition. Enabling reduced motion immediately settles folds and pauses rotating previews.
   - 🆕 Keep loop receipts visible when the process is collapsed. Retry failed plans with `flow.onRetry`. Video generation shows animated dots, opens playback in a modal and uses `flow.retryDescription` to confirm parameters and cost before retrying.
   - 🐞 Align Markdown task, ordered and unordered lists with a 21 px indent per level.
   - 🐞 Preserve `shouldShowVoice`, `useSpeech` and `extraRightRender` in conversation flows. Clicking a label, custom button or link inside a tool row no longer activates the row.

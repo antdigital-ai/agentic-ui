@@ -7,13 +7,39 @@ export function useEnglish() {
   return useContext(I18nContext).language === 'en-US';
 }
 
+// The header, footer and notices can all use the same wall-clock tick.
+const clocks = new Set<(now: number) => void>();
+let timer: ReturnType<typeof setInterval> | undefined;
+
+function tick() {
+  const now = Date.now();
+  clocks.forEach((update) => update(now));
+}
+
+function syncClock() {
+  clearInterval(timer);
+  if (!clocks.size || document.hidden) return;
+  tick();
+  timer = setInterval(tick, 1000);
+}
+
 export function useClock(active: boolean) {
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
     if (!active) return;
-    setNow(Date.now());
-    const timer = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(timer);
+    clocks.add(setNow);
+    if (clocks.size === 1) {
+      document.addEventListener('visibilitychange', syncClock);
+      syncClock();
+    } else setNow(Date.now());
+    return () => {
+      clocks.delete(setNow);
+      if (!clocks.size) {
+        document.removeEventListener('visibilitychange', syncClock);
+        clearInterval(timer);
+        timer = undefined;
+      }
+    };
   }, [active]);
   // An expired deadline can arrive while the interval is stopped.
   return active ? now : Date.now();
@@ -66,6 +92,10 @@ const independent = new Set([
   'generate-video',
 ]);
 
+function familyOf(kind?: FlowStep['kind']) {
+  return kind === 'glob' || kind === 'grep' ? 'find' : kind;
+}
+
 function groupKey(tool: ToolCall, density: ToolDensity) {
   const { kind, purpose, groupKey, scope, decision, actions } = tool.flow ?? {};
   if (
@@ -78,8 +108,11 @@ function groupKey(tool: ToolCall, density: ToolDensity) {
   )
     return;
   if (density !== 'detailed' && (groupKey || purpose))
-    return groupKey ?? purpose;
-  const family = kind === 'glob' || kind === 'grep' ? 'find' : kind;
+    return 'intent:' + (groupKey || purpose);
+  const family = familyOf(kind);
+  // Most rows have no custom boundary or site. Use the family directly
+  // instead of allocating and serializing a tuple for every streamed call.
+  if (groupKey == null && kind !== 'browser' && kind !== 'app') return family;
   return JSON.stringify(
     [
       family,
@@ -172,6 +205,12 @@ export function groupTitle(
   const first = rows[0].flow!;
   if (density !== 'detailed' && first.purpose) return first.purpose;
   const count = rows.length;
+  if (
+    density !== 'detailed' &&
+    first.groupKey &&
+    rows.some((row) => familyOf(row.flow?.kind) !== familyOf(first.kind))
+  )
+    return en ? count + ' tool calls' : '调用工具 ' + count + ' 次';
   const label =
     first.kind === 'glob' || first.kind === 'grep'
       ? ['查找相关文件', 'Find files']

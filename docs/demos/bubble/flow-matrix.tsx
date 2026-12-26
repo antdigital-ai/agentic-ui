@@ -1,4 +1,5 @@
-import { Button, Flex, Input, Select, Switch, theme } from 'antd';
+import type { ToolDensity } from '@ant-design/agentic-ui';
+import { Button, Flex, Input, Segmented, Select, Switch, theme } from 'antd';
 import React, { useEffect, useRef, useState } from 'react';
 import { FlowIcon } from '../../../src/ConversationFlow/FlowIcon';
 import { useHeightMotion } from '../../../src/ConversationFlow/motion';
@@ -12,6 +13,19 @@ const entries = groups.flatMap((group, index) =>
   group.examples.map((example) => ({ ...example, group: index })),
 );
 const views = [Turn, Decisions, Results, Results, Errors];
+const combinations = new Set([
+  'tool-group',
+  'group-commands',
+  'group-reads',
+  'group-edits',
+  'group-searches',
+  'subagent-calls',
+]);
+const densityOptions: { label: string; value: ToolDensity }[] = [
+  { label: '详细', value: 'detailed' },
+  { label: '均衡', value: 'balanced' },
+  { label: '精简', value: 'compact' },
+];
 
 export default function Matrix() {
   const { token } = theme.useToken();
@@ -33,17 +47,19 @@ export default function Matrix() {
   const [variant, setVariant] = useState(0);
   const [query, setQuery] = useState('');
   const [details, setDetails] = useState(false);
+  const [density, setDensity] = useState<ToolDensity>('balanced');
   const [revision, reset] = useState(0);
   const example = entries[index];
   const { group, id, states, variants } = example;
   const previewRef = useHeightMotion<HTMLDivElement>(
-    [id, state, variant, revision, details, compare].join('/'),
+    [id, state, variant, revision, details, compare, density].join('/'),
   );
   const View = views[group];
   const choose = (next: number) => {
     setIndex(next);
     setVariant(0);
     const target = entries[next];
+    setDensity(target.id === 'tool-group' ? 'balanced' : 'detailed');
     setState(
       target.states?.includes('展开过程') &&
         !['model-fallback', 'model-retry'].includes(target.id)
@@ -202,6 +218,14 @@ export default function Matrix() {
               style={{ width: '100%' }}
             />
           )}
+          {combinations.has(id) && (
+            <Segmented<ToolDensity>
+              aria-label="工具展示密度"
+              options={densityOptions}
+              value={density}
+              onChange={setDensity}
+            />
+          )}
           {states && (
             <Flex align="center" wrap gap={4}>
               {states.map((name, i) => (
@@ -278,7 +302,7 @@ export default function Matrix() {
                     state={current}
                     variant={variant}
                     details={details}
-                    density={id === 'tool-group' ? 'balanced' : 'detailed'}
+                    density={density}
                   />
                 </div>
               ),

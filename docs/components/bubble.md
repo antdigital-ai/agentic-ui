@@ -40,7 +40,9 @@ Bubble 组件是一个功能丰富的聊天消息气泡组件，为现代化对�
 
 <code src="../demos/bubble/flow-states.tsx" description="体验用户介入、工具恢复、交付、引用、发送冷却和异常。示例仅更新本地状态"></code>
 
-沿用 `BubbleList.bubbleList` 或 `Bubble.originData`，为需要新交互的消息设置 `extra.flow`。未设置时仍使用原有气泡和操作栏。请保持消息和工具的 `id` 稳定，流式追加时替换数组和发生变化的对象。每次收到进展更新 `updateAt`，结束时传入 `isFinished: true` 与毫秒时间戳 `endTime`。
+沿用 `BubbleList.bubbleList` 或 `Bubble.originData`，为需要新交互的消息设置 `extra.flow`。未设置时仍使用原有气泡和操作栏。请保持消息和工具的 `id` 稳定。每次收到进展更新 `updateAt`，结束时传入 `isFinished: true` 与毫秒时间戳 `endTime`。
+
+流式输出只更新正文或 Token 数时，请复用 `flow.tools` 数组和工具回调，避免重复分组和渲染。新增工具或更新工具状态时，替换数组和发生变化的工具对象。收起过程或将页面切到后台会暂停工具预览轮播。设置 `flow.disableAnimation: true` 或开启系统「减少动态效果」可关闭折叠动画和自动轮播。
 
 ```tsx | pure
 import { BubbleList, type MessageBubbleData } from '@ant-design/agentic-ui';
