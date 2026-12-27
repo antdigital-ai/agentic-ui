@@ -1,5 +1,5 @@
-import { CopyOutlined, DownloadOutlined } from '@ant-design/icons';
-import { ConfigProvider, theme } from 'antd';
+import { CopyOutlined, DownloadOutlined } from '../../Primitives/icons';
+import { ConfigProvider, theme } from '../../Primitives';
 import classNames from 'clsx';
 import copy from 'copy-to-clipboard';
 import React, { useContext, useMemo, useRef } from 'react';

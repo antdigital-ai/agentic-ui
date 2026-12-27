@@ -1,7 +1,7 @@
 import BarChart, {
   BarChartDataItem,
 } from '@ant-design/agentic-ui/Plugins/chart/BarChart';
-import { Switch } from 'antd';
+import { Switch } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const BarChartWithLabelsExample: React.FC = () => {

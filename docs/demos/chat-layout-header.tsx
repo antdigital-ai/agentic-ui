@@ -1,5 +1,5 @@
 import { ChatLayout } from '@ant-design/agentic-ui';
-import { Badge, Button, Space, Tag } from 'antd';
+import { Badge, Button, Space, Tag } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const MessageList = ({ prefix, count }: { prefix: string; count: number }) => (

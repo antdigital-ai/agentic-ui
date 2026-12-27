@@ -1,5 +1,5 @@
 import { GripVertical, Menu } from '@sofa-design/icons';
-import { ConfigProvider, Popover } from 'antd';
+import { ConfigProvider, Popover } from '../../Primitives';
 import classNames from 'clsx';
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useRefFunction } from '../../Hooks/useRefFunction';

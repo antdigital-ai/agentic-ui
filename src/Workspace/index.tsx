@@ -1,7 +1,7 @@
-import { ApartmentOutlined, BarsOutlined } from '@ant-design/icons';
+import { ApartmentOutlined, BarsOutlined } from '../Primitives/icons';
 import { Language, ListTodo, MousePointerClick, X } from '@sofa-design/icons';
-import type { SegmentedProps } from 'antd';
-import { ConfigProvider, Segmented } from 'antd';
+import type { SegmentedProps } from '../Primitives';
+import { ConfigProvider, Segmented } from '../Primitives';
 import classNames from 'clsx';
 import React, {
   FC,

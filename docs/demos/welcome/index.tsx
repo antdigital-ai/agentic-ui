@@ -3,7 +3,7 @@ import {
   MarkdownInputField,
   WelcomeMessage,
 } from '@ant-design/agentic-ui';
-import { Space } from 'antd';
+import { Space } from '@ant-design/agentic-ui/Primitives';
 import React from 'react';
 import { ChatContainer } from '../components/chat-container';
 import { ComponentContainer } from '../components/componentContainer';

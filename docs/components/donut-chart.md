@@ -33,7 +33,7 @@ group:
 | width                 | 宽度（px），移动端自适应                                                                            | `number`                                         | `200`                    | -    |
 | height                | 高度（px），移动端自适应，移动端有最大尺寸限制                                                      | `number`                                         | `200`                    | -    |
 | className             | 自定义类名                                                                                          | `string`                                         | -                        | -    |
-| theme                 | 根容器主题，与 `configs[].theme` 配合；`dark` 时容器内嵌 Ant Design 暗色算法，工具栏/筛选与画布一致 | `'light' \| 'dark'`                              | `'light'`                | -    |
+| theme                 | 根容器主题，与 `configs[].theme` 配合；`dark` 时容器内嵌 内置暗色算法，工具栏/筛选与画布一致 | `'light' \| 'dark'`                              | `'light'`                | -    |
 | title                 | 标题（同时用于工具栏）                                                                              | `string`                                         | -                        | -    |
 | showToolbar           | 是否显示下载/全屏等工具按钮                                                                         | `boolean`                                        | `true`                   | -    |
 | onDownload            | 点击下载回调（未传时使用内置下载）                                                                  | `() => void`                                     | -                        | -    |

@@ -6,7 +6,7 @@ Bubbles are the core building blocks of a chat interface. They display messages 
 
 ```tsx
 import { Bubble } from '@ant-design/agentic-ui';
-import { UserOutlined, RobotOutlined } from '@ant-design/icons';
+import { UserOutlined, RobotOutlined } from '@ant-design/agentic-ui/Primitives';
 
 // AI Bubble
 <Bubble

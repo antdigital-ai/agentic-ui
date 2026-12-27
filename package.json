@@ -56,14 +56,21 @@
       "default": "./dist/MarkdownEditor/ReadonlyMarkdownEditorView.js"
     },
     "./dist/*": "./dist/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./Primitives": {
+      "types": "./dist/Primitives/index.d.ts",
+      "import": "./dist/Primitives/index.js",
+      "default": "./dist/Primitives/index.js"
+    },
+    "./palette.css": "./theme/palette.css"
   },
   "main": "dist/index.js",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
     "dist",
-    "guidelines"
+    "guidelines",
+    "theme/palette.css"
   ],
   "scripts": {
     "bench:bubble-bundle": "node scripts/bench-bubble-bundle.mjs --dist --check",
@@ -97,7 +104,8 @@
     "test:e2e:skip-server": "cross-env SKIP_WEBSERVER=1 playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:full": "node --max-old-space-size=8192 ./node_modules/vitest/vitest.mjs --run --mode full",
-    "tsc": "tsc --noEmit"
+    "tsc": "tsc --noEmit",
+    "check:independence": "node scripts/check-independence.mjs"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
@@ -117,10 +125,6 @@
     "ajv-keywords": "5.1.0"
   },
   "dependencies": {
-    "@ant-design/cssinjs": "^2.1.2",
-    "@ant-design/cssinjs-utils": "^2.1.2",
-    "@ant-design/icons": "^5.6.1",
-    "@ant-design/theme-token": "^0.0.20",
     "@babel/runtime": "^7.28.6",
     "@better-scroll/core": "^2.5.1",
     "@better-scroll/mouse-wheel": "^2.5.1",
@@ -163,8 +167,6 @@
     "nanoid": "^5.1.6",
     "partial-json": "^0.1.7",
     "querystring": "^0.2.1",
-    "rc-resize-observer": "^1.4.3",
-    "rc-util": "^5.44.4",
     "react-chartjs-2": "^5.3.1",
     "react-error-boundary": "^5.0.0",
     "react-resizable-panels": "^2.1.9",
@@ -222,7 +224,6 @@
     "@vitejs/plugin-react": "^5.2.0",
     "@vitest/coverage-istanbul": "^4.1.5",
     "@vitest/ui": "^4.1.5",
-    "antd": "^6.6.5",
     "cross-env": "^7.0.3",
     "father": "^4.6.13",
     "glob": "^11.1.0",
@@ -249,7 +250,6 @@
   },
   "peerDependencies": {
     "@silurus/ooxml": ">=0.88.0",
-    "antd": ">=5.29.3 <7",
     "react": ">=16.9.0",
     "react-dom": ">=16.9.0"
   },

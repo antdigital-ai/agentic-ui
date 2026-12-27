@@ -6,8 +6,8 @@ import {
   DownloadOutlined,
   EditOutlined,
   ShareAltOutlined,
-} from '@ant-design/icons';
-import { Divider, message, Popover } from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
+import { Divider, message, Popover } from '@ant-design/agentic-ui/Primitives';
 import React from 'react';
 
 // 创建模拟文件的辅助函数

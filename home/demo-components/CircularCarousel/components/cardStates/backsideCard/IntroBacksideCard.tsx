@@ -1,4 +1,4 @@
-import { Button } from 'antd';
+import { Button } from '../../../../../../src/Primitives';
 import React, { useContext } from 'react';
 import designStrategyIcon from '../../../../../assets/design-strategy-icon.png';
 import { COMPONENT_LIBRARY_URL } from '../../../../../constants/links';

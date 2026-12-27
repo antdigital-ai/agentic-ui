@@ -3,8 +3,8 @@ import {
   MarkdownEditorInstance,
   parserMdToSchema,
 } from '@ant-design/agentic-ui';
-import { ConfigProvider, Divider } from 'antd';
-import zhCN from 'antd/locale/zh_CN';
+import { ConfigProvider, Divider } from '@ant-design/agentic-ui/Primitives';
+import { zhCN } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef } from 'react';
 
 const defaultValue = `<!--{"mergeCells":[{"row":1,"col":0,"rowspan":13,"colspan":1}],"colWidths":[152,373,300,88]}-->

@@ -6,7 +6,7 @@ import { ReadonlySchema } from '@ant-design/agentic-ui/MarkdownEditor/editor/ele
 import { CodeNode } from '@ant-design/agentic-ui/MarkdownEditor/el';
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../../Primitives';
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

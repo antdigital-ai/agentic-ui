@@ -1,5 +1,5 @@
 import { AgenticLayout } from '@ant-design/agentic-ui';
-import { Card, InputNumber, Slider, Space, Switch, Tag, message } from 'antd';
+import { Card, InputNumber, Slider, Space, Switch, Tag, message } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const PANEL_STYLE: React.CSSProperties = {

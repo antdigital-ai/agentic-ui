@@ -1,4 +1,4 @@
-import { Anchor, AnchorProps, ConfigProvider } from 'antd';
+import { Anchor, AnchorProps, ConfigProvider } from '../../../Primitives';
 import { nanoid } from 'nanoid';
 import React, {
   useCallback,

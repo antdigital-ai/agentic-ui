@@ -17,8 +17,8 @@ vi.mock('../../../Components/ActionIconBox', () => ({
   ),
 }));
 
-vi.mock('antd', async () => {
-  const actual = await vi.importActual<any>('antd');
+vi.mock('../../../Primitives', async () => {
+  const actual = await vi.importActual<any>('../../../Primitives');
   return {
     ...actual,
     Popconfirm: ({ children, title }: any) => (

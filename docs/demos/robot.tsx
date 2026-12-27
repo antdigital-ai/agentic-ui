@@ -9,7 +9,7 @@ import {
   TaskRunning,
   ThinkingLottie,
 } from '@ant-design/agentic-ui';
-import { Radio } from 'antd';
+import { Radio } from '@ant-design/agentic-ui/Primitives';
 import React, { Fragment, useState } from 'react';
 
 export default () => {
@@ -104,7 +104,7 @@ export default () => {
             <Radio.Group
               value={robotStatus}
               buttonStyle="solid"
-              onChange={(e) => setRobotStatus(e.target.value)}
+              onChange={(e) => setRobotStatus(e.target.value as typeof robotStatus)}
             >
               {statusOptions.map((option) => (
                 <Radio.Button key={option.value} value={option.value}>

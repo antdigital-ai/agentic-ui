@@ -1,5 +1,5 @@
 import { History } from '@ant-design/agentic-ui';
-import { Button, Space } from 'antd';
+import { Button, Space } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef } from 'react';
 
 // 模拟历史记录数据

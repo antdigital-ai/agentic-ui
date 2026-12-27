@@ -2,7 +2,7 @@
  * HtmlPreview deepen：空 html locale 回退；非空 html code 模式。
  */
 import { render, screen } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../Primitives';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { I18nContext } from '../../../I18n';

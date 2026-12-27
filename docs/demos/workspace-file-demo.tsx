@@ -1,7 +1,7 @@
 import { Workspace } from '@ant-design/agentic-ui';
 import type { GroupNode } from '@ant-design/agentic-ui/Workspace/types';
-import { ReloadOutlined } from '@ant-design/icons';
-import { Button, theme } from 'antd';
+import { ReloadOutlined } from '@ant-design/agentic-ui/Primitives';
+import { Button, theme } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 const fileGroups: GroupNode[] = [
@@ -106,7 +106,7 @@ const task = await response.json();
         id: 'react-component',
         name: 'App.tsx',
         content: `import React, { useState } from 'react';
-import { Button, Space } from 'antd';
+import { Button, Space } from '@ant-design/agentic-ui/Primitives';
 
 const App: React.FC = () => {
   const [count, setCount] = useState(0);

@@ -1,5 +1,5 @@
 import { AreaChart, AreaChartDataItem } from '@ant-design/agentic-ui';
-import { Button } from 'antd';
+import { Button } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const DynamicAreaChartExample: React.FC = () => {

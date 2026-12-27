@@ -181,7 +181,7 @@ group:
 
 ## 暗黑主题
 
-各图表设置 `theme="dark"` 后，内部 Ant Design 控件由 `ChartContainer` 自动套用暗色算法；文档 iframe 使用 `background="#141414"` 作为页面底色。
+各图表设置 `theme="dark"` 后，内部基础控件由 `ChartContainer` 自动套用暗色算法；文档 iframe 使用 `background="#141414"` 作为页面底色。
 
 <code src="../demos/charts/area-dark.tsx" background="#141414" title="面积图" iframe="480"></code>
 <code src="../demos/charts/line-dark.tsx" background="#141414" title="折线图" iframe="480"></code>

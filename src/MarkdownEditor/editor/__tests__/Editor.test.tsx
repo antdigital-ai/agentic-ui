@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../Primitives';
 import React, { createRef } from 'react';
 import { Subject } from 'rxjs';
 import {

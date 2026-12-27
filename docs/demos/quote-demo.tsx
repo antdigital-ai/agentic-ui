@@ -1,5 +1,5 @@
 import { Quote } from '@ant-design/agentic-ui';
-import { ConfigProvider, message } from 'antd';
+import { ConfigProvider, message } from '@ant-design/agentic-ui/Primitives';
 import React from 'react';
 
 export default function QuoteDemo() {

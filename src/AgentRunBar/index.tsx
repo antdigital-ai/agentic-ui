@@ -1,5 +1,5 @@
-import { PlusOutlined } from '@ant-design/icons';
-import { Button, ConfigProvider, Tooltip, Typography } from 'antd';
+import { PlusOutlined } from '../Primitives/icons';
+import { Button, ConfigProvider, Tooltip, Typography } from '../Primitives';
 import classNames from 'clsx';
 import { motion } from 'framer-motion';
 import React, { memo, useContext, useMemo } from 'react';

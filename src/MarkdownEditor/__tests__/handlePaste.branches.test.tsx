@@ -20,7 +20,7 @@ vi.mock('../editor/plugins/parseMarkdownToNodesAndInsert', () => ({
   parseMarkdownToNodesAndInsert: mocks.parseMarkdownToNodesAndInsert,
 }));
 
-vi.mock('antd', () => ({
+vi.mock('../../Primitives', () => ({
   message: {
     loading: vi.fn(() => vi.fn()),
     success: vi.fn(),

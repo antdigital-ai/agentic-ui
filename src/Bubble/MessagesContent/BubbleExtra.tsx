@@ -1,5 +1,5 @@
-import { DislikeFilled, LikeFilled } from '@ant-design/icons';
-import { ConfigProvider, Divider } from 'antd';
+import { DislikeFilled, LikeFilled } from '../../Primitives/icons';
+import { ConfigProvider, Divider } from '../../Primitives';
 import classNames from 'clsx';
 import copy from 'copy-to-clipboard';
 

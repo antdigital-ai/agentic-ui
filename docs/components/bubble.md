@@ -136,7 +136,7 @@ import {
   SuggestionList,
   MessageBubbleData,
 } from '@ant-design/agentic-ui';
-import { Card } from 'antd';
+import { Card } from '@ant-design/agentic-ui/Primitives';
 // 创建模拟文件的辅助函数
 const createMockFile = (
   name: string,
@@ -1406,7 +1406,7 @@ import type {
 
 已经进入编辑态的消息在自动模式下继续复用 Slate，切换只读时保留尚未同步给父组件的草稿。
 
-在仓库运行 `pnpm run build` 后，可用 `pnpm run bench:bubble-bundle` 验证发布包的按需导入。探针使用临时消费者安装发布产物，分别构建消息、列表、转换工具和 `ReadonlyMarkdownEditorView`，统计入口及其全部静态依赖 chunk；React、ReactDOM、Ant Design 和 CSS 不计入字节结果。消息默认不创建编辑器与入口包是否包含编辑器代码是两项独立指标，`Bubble` 仍需兼容编辑态及 Slate 配置。
+在仓库运行 `pnpm run build` 后，可用 `pnpm run bench:bubble-bundle` 验证发布包的按需导入。探针使用临时消费者安装发布产物，分别构建消息、列表、转换工具和 `ReadonlyMarkdownEditorView`，统计入口及其全部静态依赖 chunk；React、ReactDOM 和 CSS 不计入字节结果。消息默认不创建编辑器与入口包是否包含编辑器代码是两项独立指标，`Bubble` 仍需兼容编辑态及 Slate 配置。
 
 **适用场景：**
 
@@ -1517,8 +1517,8 @@ import type {
 
 ```tsx pure
 import { Bubble } from '@ant-design/agentic-ui';
-import { Button } from 'antd';
-import { StarOutlined } from '@ant-design/icons';
+import { Button } from '@ant-design/agentic-ui/Primitives';
+import { StarOutlined } from '@ant-design/agentic-ui/Primitives';
 
 const messageData = {
   id: '1',

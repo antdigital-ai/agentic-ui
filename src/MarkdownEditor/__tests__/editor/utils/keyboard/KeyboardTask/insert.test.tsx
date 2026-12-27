@@ -5,7 +5,7 @@ import { EditorStore } from '../../../../../editor/store';
 import { KeyboardTask } from '../../../../../editor/utils/keyboard';
 
 // Mock dependencies
-vi.mock('antd', () => ({
+vi.mock('../../../../../../Primitives', () => ({
   message: {
     error: vi.fn(),
     success: vi.fn(),

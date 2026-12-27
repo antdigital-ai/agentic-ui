@@ -1,5 +1,5 @@
 import { AgenticLayout, ChatLayout } from '@ant-design/agentic-ui';
-import { Badge, Button, Space, Tag } from 'antd';
+import { Badge, Button, Space, Tag } from '@ant-design/agentic-ui/Primitives';
 import React from 'react';
 
 const HistoryPanel = () => (

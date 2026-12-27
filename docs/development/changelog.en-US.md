@@ -11,6 +11,10 @@ group:
 
 ## Unreleased
 
+- Primitives / ToolUseBar
+  - 📦 Removed Ant Design, its icons, style engine and rc dependencies. Use the built-in `ConfigProvider` and optionally import `@ant-design/agentic-ui/palette.css`.
+  - 🆕 Added `mapAIToolParts` with custom titles, status, input and output rendering and per-request approval callbacks.
+
 - Bubble / ToolUseBar
   - ⚡️ Reuse unchanged rows when a tool updates in an expanded group. Edit groups show total additions and deletions when available. Mixed groups without a purpose show the call count instead of the first tool's type.
   - 📖 Switch between detailed, balanced and compact views for six tool combinations in the conversation flow gallery.
@@ -142,6 +146,10 @@ group:
   - 🛠 Removed `wrapSSR(...)` wrapper calls from 70+ components; components now return JSX directly.
 
 ## Unreleased
+
+- Primitives / ToolUseBar
+  - 📦 Removed Ant Design, its icons, style engine and rc dependencies. Use the built-in `ConfigProvider` and optionally import `@ant-design/agentic-ui/palette.css`.
+  - 🆕 Added `mapAIToolParts` with custom titles, status, input and output rendering and per-request approval callbacks.
 
 - Bubble
   - 🐞 Flush buffered content and exit streaming when generation finishes or is aborted, even with an explicit `streaming` configuration; remove word-animation nodes while retaining media playback state.

@@ -5,8 +5,8 @@ import { I18nContext } from '../../I18n';
 import { useFileUploadManager } from '../FileUploadManager';
 
 // Mock antd message
-vi.mock('antd', async () => {
-  const actual = await vi.importActual('antd');
+vi.mock('../../Primitives', async () => {
+  const actual = await vi.importActual('../../Primitives');
   return {
     ...actual,
     message: {

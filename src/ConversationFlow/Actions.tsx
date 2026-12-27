@@ -1,8 +1,8 @@
-import { Button, Dropdown, Input, Result } from 'antd';
 import copy from 'copy-to-clipboard';
-import useId from 'rc-util/lib/hooks/useId';
 import React, { useEffect, useRef, useState } from 'react';
 import { useCopied } from '../Hooks/useCopied';
+import { Button, Dropdown, Input, Result } from '../Primitives';
+import useId from '../Primitives/useId';
 import { FlowIcon } from './FlowIcon';
 import { useFlowStyle } from './style';
 import type { FlowAction, FlowDecision, FlowNoticeProps } from './types';
@@ -173,7 +173,7 @@ export function FlowNotice({
 }
 
 export function isApproval(type: FlowDecision['type']) {
-  return ['command', 'video', 'website', 'app'].includes(type);
+  return ['command', 'video', 'website', 'app', 'tool'].includes(type);
 }
 
 export interface FlowDecisionCardProps {
@@ -220,26 +220,31 @@ export function FlowDecisionCard({
           ['discard', en ? 'Discard' : '放弃'],
           ['execute', en ? 'Run plan' : '执行计划'],
         ]
-      : type === 'video'
+      : type === 'tool'
         ? [
             ['reject', en ? 'Reject' : '拒绝'],
-            ['allow', en ? 'Generate' : '确认生成'],
+            ['allow', en ? 'Allow once' : '允许本次'],
           ]
-        : approval
+        : type === 'video'
           ? [
               ['reject', en ? 'Reject' : '拒绝'],
-              ['always', en ? 'Always allow' : '始终允许'],
-              ['allow', en ? 'Allow once' : '允许本次'],
+              ['allow', en ? 'Generate' : '确认生成'],
             ]
-          : type === 'recommendation'
+          : approval
             ? [
-                ['skip', en ? 'Skip' : '跳过'],
-                ['add', en ? 'Add' : '添加'],
+                ['reject', en ? 'Reject' : '拒绝'],
+                ['always', en ? 'Always allow' : '始终允许'],
+                ['allow', en ? 'Allow once' : '允许本次'],
               ]
-            : [
-                ['cancel', en ? 'Cancel' : '取消'],
-                ['connect', en ? 'Connect' : '连接'],
-              ];
+            : type === 'recommendation'
+              ? [
+                  ['skip', en ? 'Skip' : '跳过'],
+                  ['add', en ? 'Add' : '添加'],
+                ]
+              : [
+                  ['cancel', en ? 'Cancel' : '取消'],
+                  ['connect', en ? 'Connect' : '连接'],
+                ];
   async function submit(key: string) {
     if (!onDecision || pending || (key === 'answer' && !answer)) return;
     const value = key === 'answer' ? answer : undefined;

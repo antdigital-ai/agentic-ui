@@ -11,6 +11,10 @@ group:
 
 ## Unreleased
 
+- Primitives / ToolUseBar
+  - 📦 移除 Ant Design、配套图标、样式引擎及 rc 依赖。请切换到本库导出的 `ConfigProvider`，可选导入 `@ant-design/agentic-ui/palette.css`。
+  - 🆕 新增 `mapAIToolParts`，支持自定义工具标题、状态、参数、结果和单次审批回调。
+
 - Bubble / ToolUseBar
   - ⚡️ 更新单个工具时复用展开组内未变化的子项。多文件编辑组可显示增删行数合计，混合工具组不再沿用第一项的工具类型作为默认标题。
   - 📖 对话流组件矩阵支持在六类工具组合中切换详细、均衡和精简三档。

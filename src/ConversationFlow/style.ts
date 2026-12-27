@@ -1,4 +1,4 @@
-import { ConfigProvider, theme } from 'antd';
+import { ConfigProvider, theme } from '../Primitives';
 import { useContext } from 'react';
 import { genStyleHooks, type GenStyleFn } from '../Hooks/useStyle';
 

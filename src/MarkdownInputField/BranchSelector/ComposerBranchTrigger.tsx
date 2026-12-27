@@ -1,4 +1,4 @@
-import { ConfigProvider, Dropdown, Input, MenuProps, Tooltip } from 'antd';
+import { ConfigProvider, Dropdown, Input, MenuProps, Tooltip } from '../../Primitives';
 import classNames from 'clsx';
 import React, { useContext, useMemo, useState } from 'react';
 

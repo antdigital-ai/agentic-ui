@@ -17,7 +17,7 @@
 - **🔧 工具调用展示** - 可视化 API 调用、参数传递与执行结果
 - **🧠 智能体协同** - 支持任务分解、进度跟踪与人在回路（Human-in-the-loop）交互
 - **📝 流式 Markdown** - 支持 GPT 风格逐词淡入、数学公式、代码高亮与多模态输入
-- **🎨 开箱即用** - 基于 Ant Design 体系，提供完整的 TypeScript 类型定义
+- **🎨 开箱即用** - 内置 React 基础控件、主题与 SVG 图标，支持 TypeScript
 - **🔌 插件化架构** - 灵活扩展图表、公式、代码格式化等能力
 
 ## 📦 安装
@@ -135,7 +135,7 @@ pnpm build
 ## 🔗 相关资源
 
 - [在线文档](https://ant-design.github.io/agentic-ui/)
-- [Ant Design](https://ant.design/)
+- [自定义基础控件和主题](./docs/development/css-in-js-guide.md)
 
 ## 📄 许可证
 

@@ -1,5 +1,5 @@
 import { Bubble, MessageBubbleData } from '@ant-design/agentic-ui';
-import { Card, Divider, Typography } from 'antd';
+import { Card, Divider, Typography } from '@ant-design/agentic-ui/Primitives';
 import React from 'react';
 
 const { Title, Paragraph } = Typography;

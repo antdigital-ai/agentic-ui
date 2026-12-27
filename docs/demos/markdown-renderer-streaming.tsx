@@ -11,7 +11,7 @@ import {
   Switch,
   Tag,
   Typography,
-} from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 const PREVIEW_STYLE: React.CSSProperties = {

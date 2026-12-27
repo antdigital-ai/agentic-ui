@@ -35,6 +35,7 @@ export interface FlowSource {
 
 export interface FlowDecision {
   type:
+    | 'tool'
     | 'command'
     | 'video'
     | 'website'

@@ -2,7 +2,7 @@
  * VisualList residual：href 链接、renderItem、variant、description、outline。
  */
 import { render, screen } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../Primitives';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { VisualList } from '../index';

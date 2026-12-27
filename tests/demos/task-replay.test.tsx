@@ -49,7 +49,7 @@ vi.mock('@ant-design/agentic-ui', () => ({
   },
 }));
 
-vi.mock('antd', () => ({
+vi.mock('../../src/Primitives', () => ({
   Button: (props: React.ButtonHTMLAttributes<HTMLButtonElement>) => (
     <button {...props} />
   ),

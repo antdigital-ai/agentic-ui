@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { Container } from '../Container';
 
 vi.mock('../../utils', () => ({ debounce: (fn: any) => fn }));
-vi.mock('rc-resize-observer', () => ({
+vi.mock('../../../../Primitives/ResizeObserver', () => ({
   default: ({ children, onResize }: any) => (
     <div data-testid="observer" onClick={onResize}>
       {children}

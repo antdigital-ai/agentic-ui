@@ -42,7 +42,7 @@ vi.mock('@ant-design/agentic-ui', () => ({
   ),
 }));
 
-vi.mock('antd', () => {
+vi.mock('../../src/Primitives', () => {
   const Container = ({ children }: { children?: React.ReactNode }) => (
     <div>{children}</div>
   );

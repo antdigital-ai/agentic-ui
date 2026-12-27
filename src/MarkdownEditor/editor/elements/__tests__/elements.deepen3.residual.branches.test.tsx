@@ -119,8 +119,8 @@ vi.mock('../FncLeaf', () => ({
   ),
 }));
 
-vi.mock('antd', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('antd')>();
+vi.mock('../../../../Primitives', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../../../Primitives')>();
   return {
     ...actual,
     ConfigProvider: {

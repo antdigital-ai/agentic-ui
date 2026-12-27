@@ -2,7 +2,7 @@
  * VisualList deepen：list mouseLeave / item mouseEnter 不抛。
  */
 import { fireEvent, render } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../Primitives';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { VisualList } from '../index';

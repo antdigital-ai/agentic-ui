@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { message } from 'antd';
+import { message } from '../../../Primitives';
 import copy from 'copy-to-clipboard';
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -58,8 +58,8 @@ vi.mock('copy-to-clipboard', () => ({
 }));
 
 // Mock message
-vi.mock('antd', async () => {
-  const actual = await vi.importActual('antd');
+vi.mock('../../../Primitives', async () => {
+  const actual = await vi.importActual('../../../Primitives');
   return {
     ...(actual as any),
     message: {

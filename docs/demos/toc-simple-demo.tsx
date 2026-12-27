@@ -1,5 +1,5 @@
 import { MarkdownEditor, MarkdownEditorInstance } from '@ant-design/agentic-ui';
-import { Button, Card, Space, Typography } from 'antd';
+import { Button, Card, Space, Typography } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useRef } from 'react';
 
 const { Title, Paragraph } = Typography;

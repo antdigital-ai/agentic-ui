@@ -1,4 +1,4 @@
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../Primitives';
 import classNames from 'clsx';
 import React, { useCallback, useContext, useMemo, useState } from 'react';
 import type { ContextUsageCategory } from './ContextUsageIndicator';

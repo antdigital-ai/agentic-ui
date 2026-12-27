@@ -1,4 +1,4 @@
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../../Primitives';
 import classNames from 'clsx';
 import React, { createElement, useContext } from 'react';
 import { ElementProps, ListNode } from '../../../el';

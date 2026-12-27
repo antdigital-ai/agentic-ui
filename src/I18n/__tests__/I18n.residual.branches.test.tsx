@@ -2,9 +2,9 @@
  * I18n residual：detect / save / getLocale / autoDetect Provider。
  */
 import { render, screen } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
-import enUS from 'antd/locale/en_US';
-import zhCN from 'antd/locale/zh_CN';
+import { ConfigProvider } from '../../Primitives';
+import enUS from '../../Primitives/enUS';
+import zhCN from '../../Primitives/zhCN';
 import React from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import {

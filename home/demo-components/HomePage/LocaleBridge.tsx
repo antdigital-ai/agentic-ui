@@ -1,6 +1,6 @@
-import { ConfigProvider } from 'antd';
-import enUS from 'antd/locale/en_US';
-import zhCN from 'antd/locale/zh_CN';
+import { ConfigProvider } from '../../../src/Primitives';
+import enUS from '../../../src/Primitives/enUS';
+import zhCN from '../../../src/Primitives/zhCN';
 import React from 'react';
 import { I18nProvide } from '../../../src/I18n';
 import { useSiteI18n } from '../../i18n';

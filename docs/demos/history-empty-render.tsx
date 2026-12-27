@@ -1,5 +1,5 @@
 import { History, SuggestionList } from '@ant-design/agentic-ui';
-import { Button, Flex } from 'antd';
+import { Button, Flex } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 /**

@@ -3,7 +3,7 @@ import {
   CreativeSparkLoading,
   Loading,
 } from '@ant-design/agentic-ui';
-import { Button, Space } from 'antd';
+import { Button, Space } from '@ant-design/agentic-ui/Primitives';
 import React from 'react';
 import { ChatContainer } from '../components/chat-container';
 import { ComponentContainer } from '../components/componentContainer';

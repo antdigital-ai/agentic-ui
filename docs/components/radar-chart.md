@@ -32,7 +32,7 @@ group:
 | toolbarExtra          | 头部工具条额外按钮                                                          | `React.ReactNode`                                | -         | -    |
 | renderFilterInToolbar | 是否将过滤器渲染到工具栏（当为 true 时，ChartFilter 会显示在工具栏右侧）    | `boolean`                                        | `false`   | -    |
 | dataTime              | 数据时间                                                                    | `string`                                         | -         | -    |
-| theme                 | 图表与容器主题；`dark` 时容器内嵌 Ant Design 暗色算法；暗色下图例色块无白边 | `'dark' \| 'light'`                              | `'light'` | -    |
+| theme                 | 图表与容器主题；`dark` 时容器内嵌 内置暗色算法；暗色下图例色块无白边 | `'dark' \| 'light'`                              | `'light'` | -    |
 | color                 | 自定义主色；数组按序对应各数据序列                                          | `string \| string[]`                             | -         | -    |
 | textMaxWidth          | 图例文字最大宽度（px），超出截断并加省略号                                  | `number`                                         | `80`      | -    |
 | statistic             | 指标卡配置，单个对象或数组                                                  | `ChartStatisticConfig \| ChartStatisticConfig[]` | -         | -    |

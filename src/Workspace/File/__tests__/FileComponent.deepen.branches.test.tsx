@@ -10,7 +10,7 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../Primitives';
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { I18nContext, I18nProvide } from '../../../I18n';
@@ -35,8 +35,8 @@ if (typeof URL.revokeObjectURL === 'undefined') {
   URL.revokeObjectURL = vi.fn();
 }
 
-vi.mock('antd', async () => {
-  const actual = await vi.importActual('antd');
+vi.mock('../../../Primitives', async () => {
+  const actual = await vi.importActual('../../../Primitives');
   const ReactMod = (await import('react')).default;
   return {
     ...(actual as any),

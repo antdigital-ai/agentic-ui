@@ -1,5 +1,5 @@
 import type { AttachmentFile } from '@ant-design/agentic-ui';
-import { Alert, Segmented, Space, Tag, Typography } from 'antd';
+import { Alert, Segmented, Space, Tag, Typography } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 import { ChatComposerForImeDemo } from './_ChatComposerForImeDemo';
 import { inputMinStyle, pageStyle } from './_constants';

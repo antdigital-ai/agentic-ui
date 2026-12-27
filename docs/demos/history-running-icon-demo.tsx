@@ -1,5 +1,5 @@
 import { History, HistoryDataType } from '@ant-design/agentic-ui';
-import { Button, Card, Space, Typography } from 'antd';
+import { Button, Card, Space, Typography } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const { Title, Paragraph } = Typography;

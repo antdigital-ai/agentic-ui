@@ -2,7 +2,7 @@
  * RealtimeFollow more residual：RealtimeFollowList header/back、html 受控、customContent。
  */
 import { fireEvent, render, screen } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../Primitives';
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { RealtimeFollow, RealtimeFollowList } from '../index';

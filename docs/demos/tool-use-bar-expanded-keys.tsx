@@ -1,5 +1,5 @@
 import { ToolUseBar } from '@ant-design/agentic-ui';
-import { Button, Space } from 'antd';
+import { Button, Space } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const tools = [

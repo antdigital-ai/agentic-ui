@@ -1,5 +1,5 @@
 import { FileFailed, FileUploadingSpin, X } from '@sofa-design/icons';
-import { Tooltip } from 'antd';
+import { Tooltip } from '../../../Primitives';
 import classNames from 'clsx';
 import React, { useContext } from 'react';
 import { I18nContext } from '../../../I18n';

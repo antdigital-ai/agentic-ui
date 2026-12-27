@@ -14,7 +14,7 @@ import {
   within,
 } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { message } from 'antd';
+import { message } from '../../../Primitives';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { withAntdTimers } from '../../../../_test_helpers/utils/withAntdTimers';

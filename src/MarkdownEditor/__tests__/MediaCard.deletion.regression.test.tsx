@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { Modal } from 'antd';
+import { Modal } from '../../Primitives';
 import React from 'react';
 import { Editor, Node, Range, Transforms } from 'slate';
 import { afterEach, describe, expect, it, vi } from 'vitest';

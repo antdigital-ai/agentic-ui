@@ -1,0 +1,31 @@
+name: Independent UI
+
+on:
+  pull_request:
+    paths:
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'src/**'
+      - 'docs/**'
+      - 'scripts/check-independence.mjs'
+      - '.github/workflows/independent-ui.yml'
+  push:
+    branches: [main]
+
+jobs:
+  independent-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm tsc
+      - run: pnpm run build
+      - run: pnpm run check:independence
+      - run: pnpm exec vitest run src/Primitives src/ToolUseBar src/MarkdownInputField src/MarkdownEditor/__tests__/BaseMarkdownEditor.test.tsx --mode full

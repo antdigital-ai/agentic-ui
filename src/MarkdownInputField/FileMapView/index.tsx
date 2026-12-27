@@ -1,5 +1,5 @@
 import { FileSearch, Play } from '@sofa-design/icons';
-import { ConfigProvider, Image, Modal } from 'antd';
+import { ConfigProvider, Image, Modal } from '../../Primitives';
 import classNames from 'clsx';
 import React, { useContext, useMemo, useState } from 'react';
 import { FileMetaPlaceholder } from '../AttachmentButton/AttachmentFileList/AttachmentFileIcon';

@@ -5,7 +5,7 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react';
-import { Modal } from 'antd';
+import { Modal } from '../../../../../Primitives';
 import React, { Profiler } from 'react';
 import { createEditor, Transforms } from 'slate';
 import { withHistory } from 'slate-history';

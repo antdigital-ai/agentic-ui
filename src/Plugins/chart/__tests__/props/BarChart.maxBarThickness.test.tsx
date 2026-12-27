@@ -48,7 +48,7 @@ vi.mock('chartjs-plugin-datalabels', () => ({
 }));
 
 // Mock rc-resize-observer
-vi.mock('rc-resize-observer', () => ({
+vi.mock('../../../../Primitives/ResizeObserver', () => ({
   default: ({ children }: any) => <div>{children}</div>,
 }));
 

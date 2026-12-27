@@ -7,8 +7,8 @@ import {
   CheckCircleOutlined,
   LoadingOutlined,
   ReloadOutlined,
-} from '@ant-design/icons';
-import { Button, theme } from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
+import { Button, theme } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useState } from 'react';
 
 export const reportContent = `# Agentic UI 调研简报

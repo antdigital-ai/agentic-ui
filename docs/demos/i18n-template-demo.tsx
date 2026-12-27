@@ -7,7 +7,7 @@ import {
   I18nProvide,
   useLanguage,
 } from '@ant-design/agentic-ui';
-import { Button, Card, Input, Space } from 'antd';
+import { Button, Card, Input, Space } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 function TemplateContent() {

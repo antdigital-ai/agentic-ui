@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { Button } from 'antd';
+import { Button } from '../../Primitives';
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import {

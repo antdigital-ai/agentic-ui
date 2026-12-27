@@ -2,7 +2,7 @@
  * VisualList：filter 空、loading、无 src、emptyRender、circle。
  */
 import { fireEvent, render, screen } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../Primitives';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { VisualList } from '../index';

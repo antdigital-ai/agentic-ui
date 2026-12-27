@@ -3,8 +3,8 @@ import {
   DeleteFilled,
   EditOutlined,
   ExportOutlined,
-} from '@ant-design/icons';
-import { Avatar, ConfigProvider, Popconfirm, Tooltip } from 'antd';
+} from '../../../../Primitives/icons';
+import { Avatar, ConfigProvider, Popconfirm, Tooltip } from '../../../../Primitives';
 import classNames from 'clsx';
 import dayjs from 'dayjs';
 import React, { useContext } from 'react';

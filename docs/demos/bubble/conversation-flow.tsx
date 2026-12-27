@@ -4,7 +4,7 @@ import {
   type ToolCall,
   type ToolDensity,
 } from '@ant-design/agentic-ui';
-import { Button, Flex, Segmented, Select } from 'antd';
+import { Button, Flex, Segmented, Select } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 import { useHeightMotion } from '../../../src/ConversationFlow/motion';
 

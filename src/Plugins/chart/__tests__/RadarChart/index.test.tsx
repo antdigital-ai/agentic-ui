@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../../Primitives';
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

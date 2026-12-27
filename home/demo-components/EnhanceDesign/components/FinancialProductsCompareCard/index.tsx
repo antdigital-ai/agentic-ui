@@ -1,4 +1,4 @@
-import { Modal } from 'antd';
+import { Modal } from '../../../../../src/Primitives';
 import React, { useState } from 'react';
 import ButtonBg from './assets/button-bg.svg';
 import {

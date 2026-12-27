@@ -1,5 +1,5 @@
 import { ChatLayout } from '@ant-design/agentic-ui';
-import { Button, Segmented, Tag } from 'antd';
+import { Button, Segmented, Tag } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const MessageList = ({ count }: { count: number }) => (

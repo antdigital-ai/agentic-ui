@@ -2,7 +2,7 @@
  * History menu deepen：disabled / 带 icon 项。
  */
 import { fireEvent, render, screen } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../Primitives';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GroupMenu } from '../menu';

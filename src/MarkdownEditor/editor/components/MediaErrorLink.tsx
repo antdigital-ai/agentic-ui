@@ -1,4 +1,4 @@
-import { ExclamationCircleOutlined } from '@ant-design/icons';
+import { ExclamationCircleOutlined } from '../../../Primitives/icons';
 import { SquareArrowUpRight } from '@sofa-design/icons';
 import React from 'react';
 import { useEditorStore } from '../store';

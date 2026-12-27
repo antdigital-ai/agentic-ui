@@ -1,4 +1,4 @@
-import { Button, ConfigProvider } from 'antd';
+import { Button, ConfigProvider } from '../../Primitives';
 import clsx from 'clsx';
 import React, {
   memo,

@@ -13,7 +13,7 @@ vi.mock('@sofa-design/icons', () => ({
   WarningFill: () => <span data-testid="icon-warning" />,
 }));
 
-vi.mock('antd', () => ({
+vi.mock('../../Primitives', () => ({
   ConfigProvider: {
     ConfigContext: React.createContext({
       getPrefixCls: (s: string) => `ant-${s}`,

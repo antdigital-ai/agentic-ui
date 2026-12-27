@@ -1,4 +1,4 @@
-import { Flex } from 'antd';
+import { Flex } from '../Primitives';
 import classNames from 'clsx';
 import React from 'react';
 

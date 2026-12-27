@@ -7,7 +7,7 @@ import {
   MarkdownEditor,
   useLanguage,
 } from '@ant-design/agentic-ui';
-import { Button, Card, Space, Typography } from 'antd';
+import { Button, Card, Space, Typography } from '@ant-design/agentic-ui/Primitives';
 import React from 'react';
 
 const initialMarkdown = `# Heading 1

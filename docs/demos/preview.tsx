@@ -2,7 +2,7 @@ import { MarkdownEditor, MarkdownEditorInstance } from '@ant-design/agentic-ui';
 import { ChartElement } from '@ant-design/agentic-ui/Plugins/chart';
 import { CodeElement } from '@ant-design/agentic-ui/Plugins/code';
 import { MermaidElement } from '@ant-design/agentic-ui/Plugins/mermaid';
-import { Tooltip } from 'antd';
+import { Tooltip } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 import {
   energyFundDemoCommentList,

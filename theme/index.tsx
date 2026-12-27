@@ -9,7 +9,7 @@ import React, { lazy, Suspense } from 'react';
 import './agentic-site.css';
 import ServerStyleProvider from './ServerStyleProvider';
 
-const DemoAntdProvider = lazy(() => import('./DemoAntdProvider'));
+const DemoProvider = lazy(() => import('./DemoProvider'));
 
 function isDemoRoute(pathname: string) {
   return /\/~demos(?:\/|$)/.test(pathname);
@@ -31,11 +31,11 @@ export function Layout(props: React.ComponentProps<typeof OriginalLayout>) {
 export function Root({ children }: RootProps) {
   const { pathname } = useLocation();
 
-  // 普通文档页只渲染 Rspress 主题和 iframe 容器，无需加载完整 antd。
-  // ConfigProvider 及 reset.css 仅在独立 demo 路由中按需加载。
+  // 普通文档页只渲染 Rspress 主题和 iframe 容器。
+  // ConfigProvider 仅在独立 demo 路由中按需加载。
   const content = isDemoRoute(pathname) ? (
     <Suspense fallback={null}>
-      <DemoAntdProvider>{children}</DemoAntdProvider>
+      <DemoProvider>{children}</DemoProvider>
     </Suspense>
   ) : (
     children

@@ -1,5 +1,5 @@
 import { BrowserItem, Workspace } from '@ant-design/agentic-ui';
-import { QuestionCircleOutlined } from '@ant-design/icons';
+import { QuestionCircleOutlined } from '../../../../src/Primitives/icons';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useAnimationVisibility } from '../../../hooks/useAnimationVisibility';
 import { useSiteI18n } from '../../../i18n';

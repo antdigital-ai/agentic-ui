@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
-import { DeleteOutlined } from '@ant-design/icons';
-import { Input, InputRef, Modal, Tooltip } from 'antd';
+import { DeleteOutlined } from '../../../Primitives/icons';
+import { Input, Modal, Tooltip } from '../../../Primitives';
 import React, { useContext, useRef } from 'react';
 import { Selection, Text, Transforms } from 'slate';
 import { useRefFunction } from '../../../Hooks/useRefFunction';
@@ -59,7 +59,7 @@ export const InsertLink = () => {
     useEditorStore();
   const { locale } = useContext(I18nContext);
   const selRef = useRef<Selection | null>(null);
-  const inputRef = useRef<InputRef>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const [state, setState] = useGetSetState({
     open: false,

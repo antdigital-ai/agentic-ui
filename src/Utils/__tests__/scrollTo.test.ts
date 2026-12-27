@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import scrollTo from '../scrollTo';
 
 // Mock rc-util/lib/raf
-vi.mock('rc-util/lib/raf', () => ({
+vi.mock('../../Primitives/raf', () => ({
   default: (fn: any) => {
     const timeoutId = setTimeout(fn, 16); // ~60fps
     return timeoutId;

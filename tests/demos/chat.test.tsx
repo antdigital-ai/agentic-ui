@@ -113,7 +113,7 @@ vi.mock('@ant-design/agentic-ui', () => {
   };
 });
 
-vi.mock('antd', () => ({
+vi.mock('../../src/Primitives', () => ({
   Flex: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
   Button: ({
     children,

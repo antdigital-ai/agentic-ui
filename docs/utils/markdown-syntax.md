@@ -208,10 +208,10 @@ graph TD
 
 ### 内嵌组件
 
-你可以在 Markdown 中直接使用 React 组件（MDX），例如 Ant Design 的组件。
+你可以在 Markdown 中直接使用 React 组件（MDX），例如本库的 Card 组件。
 
 ```markdown
-import { Card } from 'antd';
+import { Card } from '@ant-design/agentic-ui/Primitives';
 
 <Card title="卡片标题">
   卡片内容

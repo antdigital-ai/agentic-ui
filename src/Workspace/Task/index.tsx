@@ -1,5 +1,5 @@
 import { Check, CircleDashed, OctagonX } from '@sofa-design/icons';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../Primitives';
 import classNames from 'clsx';
 import React, { type FC, useContext } from 'react';
 import { LoadingEffect } from '../../Components/effects';

@@ -3,8 +3,8 @@ import {
   useRefFunction,
   type MarkdownEditorInstance,
 } from '@ant-design/agentic-ui';
-import { ThunderboltOutlined, UserOutlined } from '@ant-design/icons';
-import { List, Tooltip, Typography } from 'antd';
+import { ThunderboltOutlined, UserOutlined } from '@ant-design/agentic-ui/Primitives';
+import { List, Tooltip, Typography } from '@ant-design/agentic-ui/Primitives';
 import React, { useMemo, useRef, useState } from 'react';
 import {
   TAG_MARK_MENTION_ITEMS,

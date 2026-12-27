@@ -6,7 +6,7 @@ import {
   BaseMarkdownEditor,
   MarkdownEditorInstance,
 } from '@ant-design/agentic-ui';
-import { Button, Card, Space, Spin } from 'antd';
+import { Button, Card, Space, Spin } from '@ant-design/agentic-ui/Primitives';
 import React, {
   useCallback,
   useEffect,

@@ -1,5 +1,5 @@
 import { ChevronDown } from '@sofa-design/icons';
-import { ConfigProvider, Dropdown, MenuProps } from 'antd';
+import { ConfigProvider, Dropdown, MenuProps } from '../../../../Primitives';
 import classNames from 'clsx';
 import React, {
   MouseEvent,

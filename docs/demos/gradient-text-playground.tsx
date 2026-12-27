@@ -1,5 +1,5 @@
 import { GradientText } from '@ant-design/agentic-ui';
-import { Card, Divider, Input, InputNumber, Slider, Space, Tag } from 'antd';
+import { Card, Divider, Input, InputNumber, Slider, Space, Tag } from '@ant-design/agentic-ui/Primitives';
 import React, { useMemo, useState } from 'react';
 
 const PRESETS: { label: string; colors: string[] }[] = [

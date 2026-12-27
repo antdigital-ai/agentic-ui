@@ -1,4 +1,4 @@
-import { Modal } from 'antd';
+import { Modal } from '../../../../Primitives';
 import React from 'react';
 
 import type { FootnoteDefinitionNode } from '../../../el';

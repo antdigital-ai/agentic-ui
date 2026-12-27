@@ -1,5 +1,5 @@
-import { CopyOutlined, DownloadOutlined } from '@ant-design/icons';
-import { ConfigProvider, Tooltip } from 'antd';
+import { CopyOutlined, DownloadOutlined } from '../../../../Primitives/icons';
+import { ConfigProvider, Tooltip } from '../../../../Primitives';
 import clsx from 'clsx';
 import React, { useContext } from 'react';
 import { Loading } from '../../../../Components/Loading';

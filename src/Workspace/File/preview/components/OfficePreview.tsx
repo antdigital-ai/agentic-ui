@@ -1,4 +1,4 @@
-import { Spin } from 'antd';
+import { Spin } from '../../../../Primitives';
 import classNames from 'clsx';
 import React, { type FC, lazy, Suspense } from 'react';
 import { inferOfficeFileType } from '../../../../Components/OfficeViewer/utils';

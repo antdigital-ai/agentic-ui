@@ -1,6 +1,6 @@
 import type { AttachmentFile } from '@ant-design/agentic-ui';
 import { FileMapView } from '@ant-design/agentic-ui';
-import { Button, message, Space } from 'antd';
+import { Button, message, Space } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const createAttachmentFile = (

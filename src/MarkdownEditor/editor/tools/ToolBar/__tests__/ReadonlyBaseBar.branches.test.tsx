@@ -4,7 +4,7 @@
  */
 import '@testing-library/jest-dom';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { Modal } from 'antd';
+import { Modal } from '../../../../../Primitives';
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -30,8 +30,8 @@ vi.mock('copy-to-clipboard', () => ({
   default: vi.fn(() => true),
 }));
 
-vi.mock('antd', async () => {
-  const actual = await vi.importActual<any>('antd');
+vi.mock('../../../../../Primitives', async () => {
+  const actual = await vi.importActual<any>('../../../../../Primitives');
   return {
     ...actual,
     Modal: { confirm: vi.fn() },

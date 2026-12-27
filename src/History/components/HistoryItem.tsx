@@ -3,8 +3,8 @@ import {
   FileCheckFill,
   WarningFill,
 } from '@sofa-design/icons';
-import { Checkbox, ConfigProvider, Divider, Tooltip } from 'antd';
-import type { CheckboxChangeEvent } from 'antd/es/checkbox';
+import { Checkbox, ConfigProvider, Divider, Tooltip } from '../../Primitives';
+import type { CheckboxChangeEvent } from '../../Primitives';
 import React, { useContext } from 'react';
 import { useAdaptiveTooltipProps } from '../../Hooks/useAdaptiveTooltipProps';
 import { useRefFunction } from '../../Hooks/useRefFunction';

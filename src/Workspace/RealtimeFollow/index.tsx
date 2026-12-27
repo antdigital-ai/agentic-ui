@@ -4,7 +4,7 @@ import {
   ArrowLeft as LeftIcon,
   SquareTerminal,
 } from '@sofa-design/icons';
-import { ConfigProvider, Empty, Segmented, Spin } from 'antd';
+import { ConfigProvider, Empty, Segmented, Spin } from '../../Primitives';
 import classNames from 'clsx';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import useAutoScroll from '../../Hooks/useAutoScroll';

@@ -48,6 +48,10 @@ export default defineConfig({
         // DemoCard 由主题目录提供（standalone 页样式并入 agentic-site.css）
         '@internal/demo-card': path.join(__dirname, 'theme/DemoCard.tsx'),
         // 文档站 demo / 首页通过包名自引用源码（对齐 dumi alias）
+        '@ant-design/agentic-ui/Primitives': path.join(
+          __dirname,
+          'src/Primitives/index.ts',
+        ),
         '@ant-design/agentic-ui': path.join(__dirname, 'src/index.ts'),
       },
     },

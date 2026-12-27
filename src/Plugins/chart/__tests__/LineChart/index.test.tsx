@@ -70,8 +70,8 @@ vi.mock('react-chartjs-2', () => ({
 }));
 
 // Mock antd ConfigProvider
-vi.mock('antd', async () => {
-  const actual: any = await vi.importActual('antd');
+vi.mock('../../../../Primitives', async () => {
+  const actual: any = await vi.importActual('../../../../Primitives');
   const mockConfigContext = {
     Provider: ({ children }: any) => children,
     Consumer: ({ children }: any) =>

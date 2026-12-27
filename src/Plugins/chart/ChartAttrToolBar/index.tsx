@@ -1,5 +1,5 @@
-import { DeleteOutlined } from '@ant-design/icons';
-import { ConfigProvider, Tooltip } from 'antd';
+import { DeleteOutlined } from '../../../Primitives/icons';
+import { ConfigProvider, Tooltip } from '../../../Primitives';
 import clsx from 'clsx';
 import React, { useContext, useRef } from 'react';
 import { NodeEntry, Transforms } from 'slate';

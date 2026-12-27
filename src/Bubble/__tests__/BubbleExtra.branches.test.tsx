@@ -85,13 +85,13 @@ vi.mock('@ant-design/agentic-ui', () => ({
   RefreshLottie: () => <span>refresh-lottie</span>,
 }));
 
-vi.mock('@ant-design/icons', () => ({
+vi.mock('../../Primitives/icons', () => ({
   LikeFilled: () => <span data-testid="like-filled">filled</span>,
   DislikeFilled: () => <span data-testid="dislike-filled">filled</span>,
 }));
 
-vi.mock('antd', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('antd')>();
+vi.mock('../../Primitives', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../Primitives')>();
   return {
     ...actual,
     ConfigProvider: {

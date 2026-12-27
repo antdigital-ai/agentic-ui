@@ -4,8 +4,8 @@ import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import ChartToolBar from '../../components/ChartToolBar/ChartToolBar';
 // Mock Ant Design components
-vi.mock('antd', async () => {
-  const actual = await vi.importActual('antd');
+vi.mock('../../../../Primitives', async () => {
+  const actual = await vi.importActual('../../../../Primitives');
   return {
     ...actual,
     Tooltip: ({ children, title }: any) => (
@@ -17,7 +17,7 @@ vi.mock('antd', async () => {
 });
 
 // Mock DownloadOutlined icon
-vi.mock('@ant-design/icons', () => ({
+vi.mock('../../../../Primitives/icons', () => ({
   DownloadOutlined: ({ onClick }: { onClick: () => void }) => (
     <span data-testid="download-icon" onClick={onClick}>
       下载

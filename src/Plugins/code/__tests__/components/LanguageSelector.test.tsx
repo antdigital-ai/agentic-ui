@@ -242,7 +242,7 @@ describe('LanguageSelector Component', () => {
       await user.click(button);
       await user.click(button); // 重新打开
 
-      expect(searchInput).toHaveValue('');
+      expect(screen.getByPlaceholderText('Search')).toHaveValue('');
     });
   });
 
@@ -309,8 +309,7 @@ describe('LanguageSelector Component', () => {
         expect(screen.getByPlaceholderText('Search')).toBeInTheDocument();
       });
 
-      // 模拟选择语言
-      setLanguage('javascript');
+      await user.click(screen.getByRole('option', { name: 'JavaScript' }));
       expect(setLanguage).toHaveBeenCalledWith('javascript');
     });
 
@@ -326,9 +325,8 @@ describe('LanguageSelector Component', () => {
         expect(screen.getByPlaceholderText('Search')).toBeInTheDocument();
       });
 
-      // 模拟选择语言 - 由于我们只是模拟了 setLanguage 调用，
-      // 弹层不会自动关闭，所以这个测试需要调整
-      expect(screen.getByPlaceholderText('Search')).toBeInTheDocument();
+      await user.click(screen.getByRole('option', { name: 'Python' }));
+      expect(screen.queryByPlaceholderText('Search')).not.toBeInTheDocument();
     });
   });
 

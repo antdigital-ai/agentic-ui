@@ -1,4 +1,4 @@
-import { ConfigProvider, Popover, Progress, Tooltip } from 'antd';
+import { ConfigProvider, Popover, Progress, Tooltip } from '../../Primitives';
 import classNames from 'clsx';
 import React, { useContext, useMemo, useRef, useState } from 'react';
 import type { ContextUsagePanelLabels } from './ContextUsagePanel';

@@ -1,5 +1,5 @@
 import { OfficeViewer } from '@ant-design/agentic-ui';
-import { Alert, Segmented, Space, Upload } from 'antd';
+import { Alert, Segmented, Space, Upload } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 import { OFFICE_SAMPLES, type OfficeSampleKey } from './office-viewer-samples';
 

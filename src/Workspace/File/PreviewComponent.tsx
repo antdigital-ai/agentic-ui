@@ -1,11 +1,11 @@
-import { LoadingOutlined } from '@ant-design/icons';
+import { LoadingOutlined } from '../../Primitives/icons';
 import {
   Download as DownloadIcon,
   ArrowLeft as LeftIcon,
   Locate,
   SquareArrowOutUpRight as ShareIcon,
 } from '@sofa-design/icons';
-import { Alert, ConfigProvider, Segmented, Spin } from 'antd';
+import { Alert, ConfigProvider, Segmented, Spin } from '../../Primitives';
 import classNames from 'clsx';
 import React, { type FC, useContext, useEffect, useState } from 'react';
 import { ActionIconBox } from '../../Components/ActionIconBox';

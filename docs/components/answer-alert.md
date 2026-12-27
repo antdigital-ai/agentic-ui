@@ -47,7 +47,7 @@ AnswerAlert 是一个用于展示系统状态和用户提示的组件，特别�
 
 ```tsx
 import { AnswerAlert } from '@ant-design/agentic-ui';
-import { Space } from 'antd';
+import { Space } from '@ant-design/agentic-ui/Primitives';
 
 export default () => {
   return (
@@ -67,7 +67,7 @@ export default () => {
 
 ```tsx
 import { AnswerAlert } from '@ant-design/agentic-ui';
-import { Button, Space } from 'antd';
+import { Button, Space } from '@ant-design/agentic-ui/Primitives';
 import { AiAgentManagement } from '@sofa-design/icons';
 
 export default () => {
@@ -116,7 +116,7 @@ export default () => {
 
 ```tsx
 import { AnswerAlert } from '@ant-design/agentic-ui';
-import { Button, Space } from 'antd';
+import { Button, Space } from '@ant-design/agentic-ui/Primitives';
 
 export default () => {
   const action = (
@@ -143,7 +143,7 @@ export default () => {
 
 ```tsx
 import { AnswerAlert } from '@ant-design/agentic-ui';
-import { SmileOutlined } from '@ant-design/icons';
+import { SmileOutlined } from '@ant-design/agentic-ui/Primitives';
 
 export default () => {
   return (
@@ -162,7 +162,7 @@ export default () => {
 
 ```tsx
 import { AnswerAlert } from '@ant-design/agentic-ui';
-import { Button, Space, Typography } from 'antd';
+import { Button, Space, Typography } from '@ant-design/agentic-ui/Primitives';
 
 const { Text, Link } = Typography;
 

@@ -1,5 +1,5 @@
 import { MarkdownEditor, MarkdownEditorInstance } from '@ant-design/agentic-ui';
-import { Tooltip } from 'antd';
+import { Tooltip } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef } from 'react';
 const defaultValue = `以下是使用HTML、CSS和JavaScript实现的七色旋转背景，并带有速度控制滑块的代码：
 

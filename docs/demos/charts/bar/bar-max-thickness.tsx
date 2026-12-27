@@ -1,7 +1,7 @@
 import BarChart, {
   BarChartDataItem,
 } from '@ant-design/agentic-ui/Plugins/chart/BarChart';
-import { Slider } from 'antd';
+import { Slider } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 // 少量数据示例 - 用于展示柱子宽度控制

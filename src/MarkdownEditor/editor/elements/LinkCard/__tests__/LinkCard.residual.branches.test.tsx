@@ -2,7 +2,7 @@
  * LinkCard residual：finished=false 骨架→超时文本；完成态渲染。
  */
 import { act, render, screen } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../../../Primitives';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LinkCard } from '../index';

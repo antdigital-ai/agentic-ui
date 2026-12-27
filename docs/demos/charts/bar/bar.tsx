@@ -1,7 +1,7 @@
 import BarChart, {
   BarChartDataItem,
 } from '@ant-design/agentic-ui/Plugins/chart/BarChart';
-import { Button } from 'antd';
+import { Button } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const DynamicBarChartExample: React.FC = () => {

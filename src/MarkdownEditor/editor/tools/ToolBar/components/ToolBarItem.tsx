@@ -1,4 +1,4 @@
-import { Tooltip } from 'antd';
+import { Tooltip } from '../../../../../Primitives';
 import React from 'react';
 import { useRefFunction } from '../../../../../Hooks/useRefFunction';
 

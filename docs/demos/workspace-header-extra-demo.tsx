@@ -1,6 +1,6 @@
 import { Workspace } from '@ant-design/agentic-ui';
-import { MoreOutlined } from '@ant-design/icons';
-import { Button, Dropdown, Empty, theme } from 'antd';
+import { MoreOutlined } from '@ant-design/agentic-ui/Primitives';
+import { Button, Dropdown, Empty, theme } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const guide = `# 工作台快捷操作

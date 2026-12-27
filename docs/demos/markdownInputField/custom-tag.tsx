@@ -1,5 +1,5 @@
 import { MarkdownInputField } from '@ant-design/agentic-ui';
-import { Typography, theme } from 'antd';
+import { Typography, theme } from '@ant-design/agentic-ui/Primitives';
 import React, { useMemo } from 'react';
 import { TagRender } from './_TagRender';
 import {

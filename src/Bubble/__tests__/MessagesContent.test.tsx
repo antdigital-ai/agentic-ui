@@ -152,8 +152,8 @@ vi.mock('../../MarkdownEditor', () => ({
 }));
 
 // Mock Antd 组件
-vi.mock('antd', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('antd')>();
+vi.mock('../../Primitives', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../Primitives')>();
   return {
     ...actual,
     Popover: ({ children, content, title, placement }: any) => (
@@ -212,7 +212,7 @@ vi.mock('antd', async (importOriginal) => {
 });
 
 // Mock 图标
-vi.mock('@ant-design/icons', () => ({
+vi.mock('../../Primitives/icons', () => ({
   ExportOutlined: () => <div data-testid="export-icon">Export</div>,
   DislikeOutlined: () => <div data-testid="dislike-icon">Dislike</div>,
   LikeOutlined: () => <div data-testid="like-icon">Like</div>,

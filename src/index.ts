@@ -144,6 +144,14 @@ export {
   type ChatLayoutScrollState,
 } from './ChatLayout';
 
+export {
+  ConfigProvider,
+  theme,
+  type ConfigProviderProps,
+  type ThemeConfig,
+  type ThemeToken,
+} from './Primitives/config';
+
 // ─── 思维链 / 工具调用 ──────────────────────────────────────────────────────
 export {
   FlowDecisionCard,
@@ -161,6 +169,9 @@ export {
 export {
   ToolUseBar,
   ToolUseBarItem,
+  mapAIToolParts,
+  type AIToolOptions,
+  type AIToolPart,
   type ToolCall,
   type ToolUseBarItemProps,
   type ToolUseBarProps,

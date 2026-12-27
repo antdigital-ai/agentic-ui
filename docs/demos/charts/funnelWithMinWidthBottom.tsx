@@ -1,5 +1,5 @@
 import { FunnelChart, FunnelChartDataItem } from '@ant-design/agentic-ui';
-import { Slider } from 'antd';
+import { Slider } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 // 模拟数据跨度很大的场景

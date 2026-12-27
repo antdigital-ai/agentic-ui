@@ -4,7 +4,7 @@ import {
   ChatLayoutRef,
   MessageBubbleData,
 } from '@ant-design/agentic-ui';
-import { Button, Flex, Input } from 'antd';
+import { Button, Flex, Input } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   assistantMeta,

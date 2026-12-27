@@ -1,6 +1,6 @@
-import type { DropdownProps, MenuProps } from 'antd';
-import { Dropdown, Spin } from 'antd';
-import { useMergedState } from 'rc-util';
+import type { DropdownProps, MenuProps } from '../../Primitives';
+import { Dropdown, Spin } from '../../Primitives';
+import { useMergedState } from '../../Primitives/state';
 import React, { useEffect, useRef, useState } from 'react';
 // SuggestionContext 提取到独立文件，打断与 TagPopup 的循环依赖
 import { SuggestionContext } from './SuggestionContext';

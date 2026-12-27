@@ -1,5 +1,5 @@
 import { Workspace, type TaskProps } from '@ant-design/agentic-ui';
-import { Button, theme } from 'antd';
+import { Button, theme } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const taskSteps = [

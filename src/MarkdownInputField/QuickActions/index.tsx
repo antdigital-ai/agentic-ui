@@ -1,5 +1,5 @@
 import classNames from 'clsx';
-import RcResizeObserver from 'rc-resize-observer';
+import RcResizeObserver from '../../Primitives/ResizeObserver';
 import React, { useState } from 'react';
 import { useRefFunction } from '../../Hooks/useRefFunction';
 import type { MarkdownEditorInstance } from '../../MarkdownEditor';

@@ -1,4 +1,4 @@
-import { Avatar, ConfigProvider, Tooltip } from 'antd';
+import { Avatar, ConfigProvider, Tooltip } from '../../../../Primitives';
 import classNames from 'clsx';
 import React from 'react';
 import { useStyle } from './style';

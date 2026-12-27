@@ -2,7 +2,7 @@
  * CommentList：pure spacer、可选 onDelete/onEdit、空列表。
  */
 import { render, screen } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../../../Primitives';
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 

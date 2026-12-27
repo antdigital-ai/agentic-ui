@@ -108,7 +108,7 @@ try {
             fileName: () => `${name}.js`,
           },
           rollupOptions: {
-            external: (id) => /^(?:react|react-dom|antd)(?:\/|$)/.test(id),
+            external: (id) => /^(?:react|react-dom)(?:\/|$)/.test(id),
           },
         },
       });
@@ -175,7 +175,7 @@ try {
         platform: 'browser',
         minify: true,
         metafile: true,
-        external: ['react', 'react-dom', 'react-dom/*', 'antd', 'antd/*'],
+        external: ['react', 'react-dom', 'react-dom/*'],
         define: { 'process.env.NODE_ENV': '"production"' },
         loader: {
           '.png': 'dataurl',
@@ -276,7 +276,7 @@ try {
         source,
         engine,
         splitting: engine === 'vite' ? true : splitting,
-        external: ['react', 'react-dom', 'antd'],
+        external: ['react', 'react-dom'],
         css: 'excluded',
         metrics:
           'minified ESM; all statically imported chunks, gzip summed per chunk',

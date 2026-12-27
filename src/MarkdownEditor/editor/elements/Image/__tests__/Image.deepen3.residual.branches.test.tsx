@@ -67,7 +67,7 @@ vi.mock('slate', async (importOriginal) => {
   };
 });
 
-vi.mock('antd', () => {
+vi.mock('../../../../../Primitives', () => {
   const confirm = vi.fn((opts: any) => {
     (globalThis as any).__imgConfirm = opts;
   });
@@ -91,7 +91,7 @@ vi.mock('antd', () => {
   };
 });
 
-vi.mock('@ant-design/icons', () => ({
+vi.mock('../../../../../Primitives/icons', () => ({
   BlockOutlined: () => <span />,
   DeleteFilled: () => <span />,
   LoadingOutlined: () => <span />,

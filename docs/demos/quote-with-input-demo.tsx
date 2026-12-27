@@ -1,5 +1,5 @@
 import { MarkdownInputField, Quote } from '@ant-design/agentic-ui';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 export default function QuoteWithInputDemo() {

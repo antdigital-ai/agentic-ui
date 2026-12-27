@@ -1,5 +1,5 @@
 import { RefreshCcw, SwapRight } from '@sofa-design/icons';
-import { ConfigProvider, Tooltip } from 'antd';
+import { ConfigProvider, Tooltip } from '../../Primitives';
 import classNames from 'clsx';
 import React, {
   memo,

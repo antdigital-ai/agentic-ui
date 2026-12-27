@@ -17,11 +17,11 @@ import * as editorUtils from '../../../utils';
 import * as domUtils from '../../../utils/dom';
 import { ReadonlyMedia } from '../ReadonlyMedia';
 
-vi.mock('antd', () => ({
+vi.mock('../../../../../Primitives', () => ({
   Skeleton: { Image: () => <div data-testid="skeleton" /> },
 }));
 
-vi.mock('@ant-design/icons', () => ({
+vi.mock('../../../../../Primitives/icons', () => ({
   LoadingOutlined: () => <span data-testid="loading" />,
 }));
 

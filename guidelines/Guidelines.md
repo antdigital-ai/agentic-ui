@@ -26,6 +26,6 @@ Step 4: Read Component Guidelines BEFORE Using Components (REQUIRED)
 BEFORE using ANY component, you MUST read its guidelines file first.
 
 Step 5: Plan what icons you need to use (REQUIRED)
-Check `overview-icons.md` and `@ant-design/icons` usage.
+Check `overview-icons.md` and `@ant-design/agentic-ui/Primitives` usage.
 
 DO NOT write code using a component until you have read its specific guidelines.

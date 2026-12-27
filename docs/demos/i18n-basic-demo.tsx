@@ -3,7 +3,7 @@
  * description: 展示国际化的基本使用方法，支持中英文切换。
  */
 import { I18nProvide, useLanguage } from '@ant-design/agentic-ui';
-import { Button, Card, Space } from 'antd';
+import { Button, Card, Space } from '@ant-design/agentic-ui/Primitives';
 import React from 'react';
 
 function I18nContent() {

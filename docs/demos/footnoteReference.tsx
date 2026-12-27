@@ -1,5 +1,5 @@
 import { MarkdownEditor } from '@ant-design/agentic-ui';
-import { Tooltip } from 'antd';
+import { Tooltip } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 import {
   energyFundDemoCommentList,

@@ -187,12 +187,12 @@ const message: MessageBubbleData = {
 ### 自定义更多操作
 
 ```tsx pure
-import { Popover, Button } from 'antd';
+import { Popover, Button } from '@ant-design/agentic-ui/Primitives';
 import {
   MoreOutlined,
   ShareAltOutlined,
   DeleteOutlined,
-} from '@ant-design/icons';
+} from '@ant-design/agentic-ui/Primitives';
 
 <Bubble
   originData={message}

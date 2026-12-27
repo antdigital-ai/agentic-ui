@@ -4,9 +4,9 @@
  * @author Code Plugin Team
  */
 
-import { CloseCircleOutlined } from '@ant-design/icons';
+import { CloseCircleOutlined } from '../../../Primitives/icons';
 import { ArrowUpRight, ChevronsUpDown, Copy } from '@sofa-design/icons';
-import { Segmented } from 'antd';
+import { Segmented } from '../../../Primitives';
 import copy from 'copy-to-clipboard';
 import React, { useContext, useMemo } from 'react';
 import { ActionIconBox } from '../../../Components/ActionIconBox';

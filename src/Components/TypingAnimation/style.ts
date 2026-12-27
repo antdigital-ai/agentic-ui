@@ -1,4 +1,4 @@
-import { Keyframes } from '@ant-design/cssinjs';
+import { Keyframes } from '../../Primitives/css';
 import { genStyleHooks, type GenStyleFn } from '../../Hooks/useStyle';
 
 const animation = new Keyframes('animation', {

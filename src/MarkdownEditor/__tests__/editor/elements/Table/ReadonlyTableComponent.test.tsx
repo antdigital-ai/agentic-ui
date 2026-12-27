@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../../../Primitives';
 import copy from 'copy-to-clipboard';
 import React from 'react';
 import { createEditor } from 'slate';

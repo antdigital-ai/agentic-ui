@@ -1,4 +1,4 @@
-import { Checkbox, Image } from 'antd';
+import { Checkbox, Image } from '../Primitives';
 import { toJsxRuntime } from 'hast-util-to-jsx-runtime';
 import React from 'react';
 import { Fragment, jsx, jsxs } from 'react/jsx-runtime';

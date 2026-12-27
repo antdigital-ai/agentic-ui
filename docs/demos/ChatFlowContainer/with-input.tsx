@@ -8,7 +8,7 @@ import {
   MarkdownInputField,
   MessageBubbleData,
 } from '@ant-design/agentic-ui';
-import { Flex } from 'antd';
+import { Flex } from '@ant-design/agentic-ui/Primitives';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   assistantMeta,

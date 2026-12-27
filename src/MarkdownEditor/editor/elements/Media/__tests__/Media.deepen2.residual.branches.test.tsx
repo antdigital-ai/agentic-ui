@@ -85,7 +85,7 @@ vi.mock('../../../components/ContributorAvatar', () => ({
   ),
 }));
 
-vi.mock('antd', async (importOriginal) => {
+vi.mock('../../../../../Primitives', async (importOriginal) => {
   const actual = await importOriginal<any>();
   return {
     ...actual,

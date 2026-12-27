@@ -1,5 +1,5 @@
 import { AgenticLayout, ChatLayout } from '@ant-design/agentic-ui';
-import { Tag } from 'antd';
+import { Tag } from '@ant-design/agentic-ui/Primitives';
 import React from 'react';
 
 const HistoryPanel = () => (

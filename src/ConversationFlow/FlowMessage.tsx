@@ -1,4 +1,4 @@
-import { Button, Dropdown, Input, Modal, Select } from 'antd';
+import { Button, Dropdown, Input, Modal, Select } from '../Primitives';
 import React, { useContext, useEffect, useMemo, useState } from 'react';
 import { VoiceButton } from '../Bubble/MessagesContent/VoiceButton';
 import type { BubbleProps, MessageBubbleData } from '../Bubble/type';

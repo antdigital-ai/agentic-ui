@@ -1,5 +1,5 @@
-import { LeftOutlined, RightOutlined } from '@ant-design/icons';
-import { ConfigProvider, Spin } from 'antd';
+import { LeftOutlined, RightOutlined } from '../../Primitives/icons';
+import { ConfigProvider, Spin } from '../../Primitives';
 import classNames from 'clsx';
 import React, { memo, useContext, useMemo, useRef, useState } from 'react';
 import { useOfficeViewerStyle } from './style';

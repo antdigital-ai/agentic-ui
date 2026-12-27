@@ -1,4 +1,4 @@
-import { Dropdown } from 'antd';
+import { Dropdown } from '../../../../../Primitives';
 import classNames from 'clsx';
 import React from 'react';
 import { ToolBarItem } from './ToolBarItem';

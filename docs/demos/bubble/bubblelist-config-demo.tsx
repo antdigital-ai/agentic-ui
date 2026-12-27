@@ -3,7 +3,7 @@ import {
   BubbleMetaData,
   MessageBubbleData,
 } from '@ant-design/agentic-ui';
-import { InputNumber, Switch } from 'antd';
+import { InputNumber, Switch } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 import { BubbleDemoCard } from './BubbleDemoCard';
 

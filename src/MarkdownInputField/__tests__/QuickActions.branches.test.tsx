@@ -56,7 +56,7 @@ vi.mock('../Enlargement', () => ({
 }));
 
 let lastOnResize: ((e: { offsetWidth: number }) => void) | null = null;
-vi.mock('rc-resize-observer', () => {
+vi.mock('../../Primitives/ResizeObserver', () => {
   const ReactLib = require('react');
   const ResizeObserverMock = ({
     children,

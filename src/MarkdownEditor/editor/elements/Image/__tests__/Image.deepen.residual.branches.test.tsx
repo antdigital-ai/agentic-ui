@@ -49,7 +49,7 @@ vi.mock('slate', async (importOriginal) => {
   };
 });
 
-vi.mock('antd', () => {
+vi.mock('../../../../../Primitives', () => {
   const confirm = vi.fn();
   return {
     Image: ({ 'data-testid': testId, 'data-be': dataBe, ...props }: any) => (
@@ -71,7 +71,7 @@ vi.mock('antd', () => {
   };
 });
 
-vi.mock('@ant-design/icons', () => ({
+vi.mock('../../../../../Primitives/icons', () => ({
   BlockOutlined: () => <span />,
   DeleteFilled: () => <span />,
   LoadingOutlined: () => <span data-testid="icon-loading" />,

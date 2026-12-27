@@ -1,5 +1,5 @@
 import type { ToolDensity } from '@ant-design/agentic-ui';
-import { Button, Flex, Input, Segmented, Select, Switch, theme } from 'antd';
+import { Button, Flex, Input, Segmented, Select, Switch, theme } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useRef, useState } from 'react';
 import { FlowIcon } from '../../../src/ConversationFlow/FlowIcon';
 import { useHeightMotion } from '../../../src/ConversationFlow/motion';
@@ -121,7 +121,7 @@ export default function Matrix() {
             value={index}
             onChange={choose}
             filterOption={(value, option) =>
-              !!option?.search.includes(value.toLowerCase())
+              !!option?.search?.includes(value.toLowerCase())
             }
             options={entries.map((e, value) => ({
               value,

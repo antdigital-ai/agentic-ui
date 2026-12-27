@@ -1,5 +1,5 @@
 import { OfficeViewer, getDefaultWasmUrl } from '@ant-design/agentic-ui';
-import { Alert } from 'antd';
+import { Alert } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 import { OFFICE_SAMPLES } from './office-viewer-samples';
 

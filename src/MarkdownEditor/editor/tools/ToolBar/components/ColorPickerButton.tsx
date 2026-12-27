@@ -1,5 +1,5 @@
-import { HighlightOutlined } from '@ant-design/icons';
-import { ColorPicker } from 'antd';
+import { HighlightOutlined } from '../../../../../Primitives/icons';
+import { ColorPicker } from '../../../../../Primitives';
 import classNames from 'clsx';
 import React from 'react';
 import { useRefFunction } from '../../../../../Hooks/useRefFunction';

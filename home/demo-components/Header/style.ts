@@ -1,4 +1,4 @@
-import { Input } from 'antd';
+import { Input } from '../../../src/Primitives';
 import { styled } from 'styled-components';
 
 export const HeaderWrapper = styled.header`

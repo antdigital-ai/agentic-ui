@@ -2,8 +2,8 @@ import {
   MarkdownInputField,
   type ActionsSlotState,
 } from '@ant-design/agentic-ui';
-import { SendOutlined, SettingOutlined } from '@ant-design/icons';
-import { Button, Tooltip } from 'antd';
+import { SendOutlined, SettingOutlined } from '@ant-design/agentic-ui/Primitives';
+import { Button, Tooltip } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 /**

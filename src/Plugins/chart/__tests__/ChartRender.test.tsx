@@ -7,14 +7,14 @@ import {
   waitFor,
   within,
 } from '@testing-library/react';
-import { ConfigProvider, message } from 'antd';
+import { ConfigProvider, message } from '../../../Primitives';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { withAntdTimers } from '../../../../_test_helpers/utils/withAntdTimers';
 import { I18nContext } from '../../../I18n';
 
-vi.mock('antd', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('antd')>();
+vi.mock('../../../Primitives', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../../Primitives')>();
   return {
     ...actual,
     Dropdown: ({

@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import { fireEvent, render } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../../../Primitives';
 import React from 'react';
 import { createEditor, Editor, Transforms } from 'slate';
 import { ReactEditor, Slate, withReact } from 'slate-react';

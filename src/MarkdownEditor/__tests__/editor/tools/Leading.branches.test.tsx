@@ -19,7 +19,7 @@ vi.mock('nanoid', () => ({
   customAlphabet: () => () => 'fixed-id',
 }));
 
-vi.mock('antd', () => {
+vi.mock('../../../../Primitives', () => {
   const flatten = (items: any[] = []) =>
     items.flatMap((item) => [
       item,

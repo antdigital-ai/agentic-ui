@@ -1,7 +1,7 @@
 import type { BubbleProps, MessageBubbleData } from '@ant-design/agentic-ui';
 import { Bubble } from '@ant-design/agentic-ui';
-import { LoadingOutlined } from '@ant-design/icons';
-import { Button, Progress, Space, Spin, Tag } from 'antd';
+import { LoadingOutlined } from '@ant-design/agentic-ui/Primitives';
+import { Button, Progress, Space, Spin, Tag } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 import { BubbleDemoCard } from './BubbleDemoCard';
 

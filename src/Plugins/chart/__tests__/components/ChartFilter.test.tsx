@@ -4,8 +4,8 @@ import { describe, expect, it, vi } from 'vitest';
 import ChartFilter from '../../components/ChartFilter/ChartFilter';
 
 // Mock Ant Design components
-vi.mock('antd', async () => {
-  const actual = await vi.importActual('antd');
+vi.mock('../../../../Primitives', async () => {
+  const actual = await vi.importActual('../../../../Primitives');
   return {
     ...actual,
     Dropdown: ({ children, menu, getPopupContainer }: any) => {

@@ -103,7 +103,7 @@ vi.mock('react-chartjs-2', () => {
 });
 
 // Mock rc-resize-observer
-vi.mock('rc-resize-observer', () => ({
+vi.mock('../../../Primitives/ResizeObserver', () => ({
   default: ({ children, onResize }: any) => (
     <div data-testid="resize-observer" onClick={() => onResize()}>
       {children}

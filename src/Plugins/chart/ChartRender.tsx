@@ -1,4 +1,4 @@
-import { CopyOutlined, DownOutlined, SettingOutlined } from '@ant-design/icons';
+import { CopyOutlined, DownOutlined, SettingOutlined } from '../../Primitives/icons';
 import {
   Button,
   ConfigProvider,
@@ -9,8 +9,8 @@ import {
   Popover,
   Select,
   Table,
-} from 'antd';
-import { DescriptionsItemType } from 'antd/es/descriptions';
+} from '../../Primitives';
+import { DescriptionsItemType } from '../../Primitives';
 import copy from 'copy-to-clipboard';
 import React, { lazy, Suspense, useContext, useMemo, useState } from 'react';
 import { ActionIconBox } from '../../Components/ActionIconBox';

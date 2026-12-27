@@ -1,5 +1,5 @@
-import { CloseOutlined } from '@ant-design/icons';
-import { ConfigProvider, Divider, Flex } from 'antd';
+import { CloseOutlined } from '../../Primitives/icons';
+import { ConfigProvider, Divider, Flex } from '../../Primitives';
 import classNames from 'clsx';
 import React, { useContext, useEffect, useState } from 'react';
 import { useLocale } from '../../I18n';

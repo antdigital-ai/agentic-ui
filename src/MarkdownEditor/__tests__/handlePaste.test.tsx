@@ -19,7 +19,7 @@ vi.mock('../editor/plugins/insertParsedHtmlNodes', () => ({
 }));
 
 // Mock antd message
-vi.mock('antd', () => ({
+vi.mock('../../Primitives', () => ({
   message: {
     loading: vi.fn(() => vi.fn()),
     success: vi.fn(),

@@ -3,7 +3,7 @@ import {
   SchemaRenderer,
   validator,
 } from '@ant-design/agentic-ui';
-import { Button, Input, message, Spin } from 'antd';
+import { Button, Input, message, Spin } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useState } from 'react';
 
 const { TextArea } = Input;

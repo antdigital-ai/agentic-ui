@@ -1,5 +1,5 @@
-import type { CSSInterpolation } from '@ant-design/cssinjs';
-import { Keyframes } from '@ant-design/cssinjs';
+import type { CSSInterpolation } from '../Primitives/css';
+import { Keyframes } from '../Primitives/css';
 import {
   TEXT_SWAP_BLUR_PX,
   TEXT_SWAP_EASING,

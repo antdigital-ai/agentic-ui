@@ -489,13 +489,9 @@ describe('conversation flow', () => {
     fireEvent.click(screen.getByLabelText('保存至知识库'));
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByRole('textbox')).toHaveValue('回答');
-    fireEvent.mouseDown(within(dialog).getByRole('combobox'));
-    const option = await waitFor(
-      () =>
-        document.querySelector('.ant-select-item-option-content') ??
-        Promise.reject(),
-    );
-    fireEvent.click(option);
+    fireEvent.change(within(dialog).getByRole('combobox'), {
+      target: { value: '1' },
+    });
     fireEvent.click(within(dialog).getByRole('button', { name: /确\s*定|OK/ }));
     await waitFor(() => expect(onSave).toHaveBeenCalledWith('1', '回答'));
   });

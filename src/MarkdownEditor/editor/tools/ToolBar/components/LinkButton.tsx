@@ -1,4 +1,4 @@
-import { LinkOutlined } from '@ant-design/icons';
+import { LinkOutlined } from '../../../../../Primitives/icons';
 import classNames from 'clsx';
 import React from 'react';
 import { ToolBarItem } from './ToolBarItem';

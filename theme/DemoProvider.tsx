@@ -1,7 +1,6 @@
-import { ConfigProvider, theme as antdTheme } from 'antd';
-import 'antd/dist/reset.css';
-import zhCN from 'antd/locale/zh_CN';
 import React, { useEffect, useState } from 'react';
+import { ConfigProvider, theme } from '../src/Primitives';
+import zhCN from '../src/Primitives/zhCN';
 
 const DARK_CLASS = 'dark';
 
@@ -27,7 +26,7 @@ function useDarkMode() {
   return isDark;
 }
 
-export default function DemoAntdProvider({
+export default function DemoProvider({
   children,
 }: {
   children: React.ReactNode;
@@ -38,9 +37,7 @@ export default function DemoAntdProvider({
     <ConfigProvider
       locale={zhCN}
       theme={{
-        algorithm: isDark
-          ? antdTheme.darkAlgorithm
-          : antdTheme.defaultAlgorithm,
+        algorithm: isDark ? theme.darkAlgorithm : theme.defaultAlgorithm,
       }}
     >
       {children}

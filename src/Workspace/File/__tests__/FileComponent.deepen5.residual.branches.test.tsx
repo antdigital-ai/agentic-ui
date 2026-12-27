@@ -12,15 +12,15 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../Primitives';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { I18nProvide } from '../../../I18n';
 import type { FileNode } from '../../types';
 import { FileComponent } from '../FileComponent';
 
-vi.mock('antd', async () => {
-  const actual = await vi.importActual('antd');
+vi.mock('../../../Primitives', async () => {
+  const actual = await vi.importActual('../../../Primitives');
   return {
     ...(actual as any),
     message: { success: vi.fn(), error: vi.fn() },

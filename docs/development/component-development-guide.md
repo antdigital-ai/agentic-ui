@@ -89,29 +89,9 @@ ComponentName/
 
 ## 样式开发
 
-### 使用 @ant-design/theme-token
-
-```tsx pure
-import { createStyles } from '@ant-design/theme-token';
-
-export const useStyles = createStyles(({ token }) => ({
-  container: {
-    display: 'flex',
-    gap: token.paddingSM,
-  },
-  item: {
-    padding: token.paddingSM,
-    borderRadius: token.borderRadius,
-    '&:hover': {
-      backgroundColor: token.colorBgTextHover,
-    },
-  },
-}));
-```
-
 ### 推荐：使用 `genStyleHooks` + 组件级 ComponentToken
 
-与 antd 上游一致：每个组件在模块顶层调用一次 `genStyleHooks('ComponentName', genStyle)`
+每个组件在模块顶层调用一次 `genStyleHooks('ComponentName', genStyle)`
 得到一个 `useStyle(prefixCls)` hook，避免在每次渲染里重新构造样式注册器。
 
 ```tsx pure
@@ -153,16 +133,12 @@ const useGenStyle = genStyleHooks('ComponentName', genStyle, () => ({
 }));
 
 export function useStyle(prefixCls?: string) {
-  const [hashId] = useGenStyle(prefixCls ?? 'component-name');
+  const [, hashId] = useGenStyle(prefixCls ?? 'component-name');
   return { hashId };
 }
 ```
 
-> `genStyleHooks` 内部走的是 `@ant-design/cssinjs-utils` 的 `genStyleUtils`，
-> 与 antd 自身 `theme/util/genStyleUtils` 同源；区别仅在于：
->
-> 1. 使用 agentic-ui 自有的 `AgenticComponentTokenMap`（组件可自由扩展）
-> 2. `hashId` 始终为 `''`，避免组件库选择器随宿主 antd 主题哈希变化
+样式由本库编译、去重并在卸载后释放。默认保留原来的组件选择器。
 
 #### 何时使用 `resetComponent`
 
@@ -197,14 +173,13 @@ export function useStyle(prefixCls?: string, extra?: Partial<ChatTokenType>) {
 }
 ```
 
-`useEditorStyleRegister` 现在直接走 `@ant-design/cssinjs` 的
-`useStyleRegister`，与 `genStyleHooks` 共享同一套底层注入路径。新增样式时
+动态样式注册器与 `genStyleHooks` 共享同一套底层注入路径。新增样式时
 **优先使用 `genStyleHooks`**，仅在签名特殊时退回 `useEditorStyleRegister`。
 
 #### 组件中使用样式
 
 ```tsx pure
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '@ant-design/agentic-ui/Primitives';
 import classNames from 'classnames';
 import React, { useContext } from 'react';
 import { useStyle } from './style';
@@ -522,7 +497,7 @@ docs/demos/
 
 ### ✅ 样式开发检查
 
-- [ ] 使用 `genStyleHooks` + 组件级 `ComponentToken`（与 antd 上游一致）
+- [ ] 使用 `genStyleHooks` + 组件级 `ComponentToken`
 - [ ] 样式函数使用 `GenStyleFn<'ComponentName'>` 类型
 - [ ] 仅在动态 token / classNames 等特殊场景退回 `useEditorStyleRegister`
 - [ ] 样式变量使用 token 系统（AliasToken + 组件级 ComponentToken）

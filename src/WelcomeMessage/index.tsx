@@ -1,4 +1,4 @@
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../Primitives';
 import clsx from 'clsx';
 import React, { useContext } from 'react';
 import { TextAnimate, TextAnimateProps } from '../Components/TextAnimate';

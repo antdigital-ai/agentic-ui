@@ -1,13 +1,13 @@
 ## Icon Library
 
-This project primarily uses icons from `@ant-design/icons`.
+This project primarily uses icons from `@ant-design/agentic-ui/Primitives`.
 It also contains some custom animated icons in `src/Icons`.
 
-### Ant Design Icons
-Import icons from `@ant-design/icons`.
+### Built-in icons
+Import icons from `@ant-design/agentic-ui/Primitives`.
 Example:
 ```typescript
-import { UserOutlined, RobotOutlined } from '@ant-design/icons';
+import { UserOutlined, RobotOutlined } from '@ant-design/agentic-ui/Primitives';
 ```
 
 ### Custom Icons & Lotties

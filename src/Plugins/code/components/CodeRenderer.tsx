@@ -3,7 +3,7 @@
  * 封装代码编辑器的所有渲染逻辑
  */
 
-import { ConfigProvider, Skeleton, theme as antdTheme } from 'antd';
+import { ConfigProvider, Skeleton, theme as antdTheme } from '../../../Primitives';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useRefFunction } from '../../../Hooks/useRefFunction';
 import { MarkdownEditor } from '../../../MarkdownEditor';

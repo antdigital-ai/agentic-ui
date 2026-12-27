@@ -1,5 +1,5 @@
 import { Bubble, MessageBubbleData } from '@ant-design/agentic-ui';
-import { Button, Space, Switch } from 'antd';
+import { Button, Space, Switch } from '@ant-design/agentic-ui/Primitives';
 import React, { useMemo, useState } from 'react';
 import { BubbleDemoCard } from './BubbleDemoCard';
 

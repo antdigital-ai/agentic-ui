@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { Modal } from 'antd';
+import { Modal } from '../../../../Primitives';
 import React from 'react';
 import { createEditor, Editor, Node, Transforms } from 'slate';
 import { ReactEditor } from 'slate-react';
@@ -26,8 +26,8 @@ vi.mock('slate-react', async (importOriginal) => ({
   ...(await importOriginal<typeof import('slate-react')>()),
   useSelected: () => state.selected,
 }));
-vi.mock('antd', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('antd')>()),
+vi.mock('../../../../Primitives', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../../../Primitives')>()),
   Popover: ({
     children,
     content,

@@ -315,7 +315,7 @@ const customPastePlugin = {
 **A:** 正确配置主题：
 
 ```tsx pure
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '@ant-design/agentic-ui/Primitives';
 import { MarkdownEditor } from '@ant-design/agentic-ui';
 
 const customTheme = {
@@ -369,7 +369,7 @@ const customTheme = {
 **A:** 配置暗色主题：
 
 ```tsx pure
-import { ConfigProvider, theme } from 'antd';
+import { ConfigProvider, theme } from '@ant-design/agentic-ui/Primitives';
 
 <ConfigProvider
   theme={{

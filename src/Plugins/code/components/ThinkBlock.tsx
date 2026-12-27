@@ -3,7 +3,7 @@
  * 只读模式下渲染思考类型的代码块
  */
 
-import { useMergedState } from 'rc-util';
+import { useMergedState } from '../../../Primitives/state';
 import React, {
   createContext,
   useContext,

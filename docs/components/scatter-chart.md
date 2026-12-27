@@ -32,7 +32,7 @@ group:
 | toolbarExtra          | 头部工具条额外按钮                                                                  | `React.ReactNode`                                | -          | -    |
 | renderFilterInToolbar | 是否将过滤器渲染到工具栏（当为 true 时，ChartFilter 会显示在工具栏右侧）            | `boolean`                                        | `false`    | -    |
 | dataTime              | 数据时间                                                                            | `string`                                         | -          | -    |
-| theme                 | 图表与容器主题；`dark` 时容器内嵌 Ant Design 暗色算法；图例为实心色块并与折线图一致 | `'dark' \| 'light'`                              | `'light'`  | -    |
+| theme                 | 图表与容器主题；`dark` 时容器内嵌 内置暗色算法；图例为实心色块并与折线图一致 | `'dark' \| 'light'`                              | `'light'`  | -    |
 | xUnit                 | X 轴单位                                                                            | `string`                                         | `'月'`     | -    |
 | yUnit                 | Y 轴单位                                                                            | `string`                                         | -          | -    |
 | xAxisLabel            | X 轴标签                                                                            | `string`                                         | -          | -    |

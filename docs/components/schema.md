@@ -656,7 +656,7 @@ export default CompleteExample;
 ```tsx
 import React, { useState, useEffect } from 'react';
 import { SchemaRenderer, validator } from '@ant-design/agentic-ui';
-import { Input, Button, message, Spin, Tabs } from 'antd';
+import { Input, Button, message, Spin, Tabs } from '@ant-design/agentic-ui/Primitives';
 
 const { TextArea } = Input;
 

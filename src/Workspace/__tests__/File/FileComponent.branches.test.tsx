@@ -9,7 +9,7 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../Primitives';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { I18nContext, I18nProvide } from '../../../I18n';
@@ -23,8 +23,8 @@ Object.defineProperty(navigator, 'clipboard', {
   writable: true,
 });
 
-vi.mock('antd', async () => {
-  const actual = await vi.importActual('antd');
+vi.mock('../../../Primitives', async () => {
+  const actual = await vi.importActual('../../../Primitives');
   const React = (await import('react')).default;
   return {
     ...(actual as any),

@@ -10,8 +10,8 @@ import { withAntdTimers } from '../../../../_test_helpers/utils/withAntdTimers';
 import { I18nContext, compileTemplate } from '../../../I18n';
 import type { LowCodeSchema } from '../../types';
 
-vi.mock('antd', async (importOriginal) => {
-  const antd = await importOriginal<typeof import('antd')>();
+vi.mock('../../../Primitives', async (importOriginal) => {
+  const antd = await importOriginal<typeof import('../../../Primitives')>();
   const ReactModule = await import('react');
   const AntInputNumber = antd.InputNumber;
 
@@ -285,7 +285,7 @@ describe('SchemaForm 分支覆盖', () => {
       </Wrapper>,
     );
     expect(screen.getByLabelText('价格')).toBeInTheDocument();
-    expect(screen.getByRole('spinbutton', { name: '价格' })).toHaveValue('5.0');
+    expect(screen.getByRole('spinbutton', { name: '价格' })).toHaveValue(5);
   });
 
   it('无 locale 时使用 pattern 默认错误文案', () => {
@@ -681,9 +681,7 @@ describe('SchemaForm 分支覆盖', () => {
         <SchemaForm schema={schema} />
       </Wrapper>,
     );
-    expect(screen.getByRole('spinbutton', { name: '默认值' })).toHaveValue(
-      '42',
-    );
+    expect(screen.getByRole('spinbutton', { name: '默认值' })).toHaveValue(42);
   });
 
   it('array 无 items 定义时仍渲染添加按钮', () => {
@@ -730,7 +728,7 @@ describe('SchemaForm 分支覆盖', () => {
     ).toBeInTheDocument();
   });
 
-  it('string enum 缺失 default 时使用首项', () => {
+  it('string enum 缺失 default 时保留空选择', () => {
     const schema: LowCodeSchema = {
       ...branchSchema,
       component: {
@@ -749,7 +747,7 @@ describe('SchemaForm 分支覆盖', () => {
       </Wrapper>,
     );
     expect(screen.getByLabelText('选择')).toBeInTheDocument();
-    expect(screen.queryByText('x')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('选择')).toHaveValue('');
   });
 
   it('array items 为 string 且无 title 时使用 key 作为 label', async () => {
@@ -856,7 +854,7 @@ describe('SchemaForm 分支覆盖', () => {
         />
       </Wrapper>,
     );
-    expect(container.querySelector('.ant-select-disabled')).toBeTruthy();
+    expect(container.querySelector('select')).toBeDisabled();
     expect(screen.getByRole('spinbutton', { name: '价格' })).toBeDisabled();
   });
 
@@ -988,7 +986,7 @@ describe('SchemaForm 分支覆盖', () => {
         <SchemaForm schema={schema} />
       </Wrapper>,
     );
-    expect(screen.getByRole('spinbutton', { name: '数量' })).toHaveValue('2');
+    expect(screen.getByRole('spinbutton', { name: '数量' })).toHaveValue(2);
   });
 
   it('空 locale 时 generateRules 与 placeholder 走硬编码回退', () => {
@@ -1052,7 +1050,7 @@ describe('SchemaForm 分支覆盖', () => {
         <SchemaForm schema={schema} />
       </Wrapper>,
     );
-    expect(screen.getByRole('spinbutton')).toHaveValue('3');
+    expect(screen.getByRole('spinbutton')).toHaveValue(3);
 
     await user.click(screen.getByRole('button', { name: /添加 分数/ }));
     expect(screen.getAllByRole('spinbutton')).toHaveLength(2);
@@ -1152,7 +1150,7 @@ describe('SchemaForm 分支覆盖', () => {
       </Wrapper>,
     );
     expect(screen.getByRole('spinbutton', { name: '金额字段' })).toHaveValue(
-      '20',
+      20,
     );
   });
 
@@ -1215,7 +1213,7 @@ describe('SchemaForm 分支覆盖', () => {
       </Wrapper>,
     );
     await waitFor(() => {
-      expect(screen.getByRole('spinbutton', { name: '计数' })).toHaveValue('2');
+      expect(screen.getByRole('spinbutton', { name: '计数' })).toHaveValue(2);
     });
   });
 
@@ -1275,7 +1273,7 @@ describe('SchemaForm 分支覆盖', () => {
       </Wrapper>,
     );
     expect(screen.getByDisplayValue('杭州')).toBeInTheDocument();
-    expect(screen.getByRole('spinbutton', { name: '年龄' })).toHaveValue('18');
+    expect(screen.getByRole('spinbutton', { name: '年龄' })).toHaveValue(18);
   });
 
   it('object 内嵌 array 可添加项', async () => {

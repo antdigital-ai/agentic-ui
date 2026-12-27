@@ -1,4 +1,4 @@
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../Primitives';
 import {
   ArcElement,
   Chart as ChartJS,

@@ -27,7 +27,7 @@ vi.mock('../../../../MarkdownEditor/editor/store', () => ({
 
 // Mock 依赖
 vi.mock('copy-to-clipboard');
-vi.mock('antd', () => ({
+vi.mock('../../../../Primitives', () => ({
   message: {
     success: vi.fn(),
   },

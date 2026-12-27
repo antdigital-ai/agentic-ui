@@ -1,6 +1,6 @@
 import { Workspace } from '@ant-design/agentic-ui';
 import { FileNode, GroupNode } from '@ant-design/agentic-ui/Workspace/types';
-import { Segmented } from 'antd';
+import { Segmented } from '@ant-design/agentic-ui/Primitives';
 import React, { useMemo, useState } from 'react';
 
 const FILE_TYPES: Array<{

@@ -27,7 +27,7 @@ vi.mock('../../../../MarkdownEditor/editor/store', () => ({
 
 vi.mock('copy-to-clipboard', () => ({ default: vi.fn(() => true) }));
 
-vi.mock('antd', () => ({
+vi.mock('../../../../Primitives', () => ({
   message: { success: vi.fn() },
   ConfigProvider: {
     ConfigContext: createContext({

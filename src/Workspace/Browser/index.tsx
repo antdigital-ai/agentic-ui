@@ -9,7 +9,7 @@ import {
   Spin,
   Tag,
   Tooltip,
-} from 'antd';
+} from '../../Primitives';
 import classNames from 'clsx';
 import React, { useContext, useMemo, useState } from 'react';
 import { ActionIconBox } from '../../Components/ActionIconBox';

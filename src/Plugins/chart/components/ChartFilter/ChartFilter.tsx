@@ -1,5 +1,5 @@
 import { ChevronDown } from '@sofa-design/icons';
-import { Button, ConfigProvider, Dropdown, Segmented } from 'antd';
+import { Button, ConfigProvider, Dropdown, Segmented } from '../../../../Primitives';
 import React, { useContext } from 'react';
 import { I18nContext } from '../../../../I18n';
 import { useStyle } from './style';

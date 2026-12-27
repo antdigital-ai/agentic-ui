@@ -13,8 +13,8 @@ import WorkspaceDemo, {
 import WorkspaceRealtimeDemo from '../../../docs/demos/workspace-realtime-demo';
 
 // Keep button wave/ripple timers out of the demo lifecycle assertions.
-vi.mock('antd', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('antd')>();
+vi.mock('../../Primitives', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../Primitives')>();
   return {
     ...actual,
     Button: ({

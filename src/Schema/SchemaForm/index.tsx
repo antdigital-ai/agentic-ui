@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
-import { MinusCircleOutlined } from '@ant-design/icons';
+import { MinusCircleOutlined } from '../../Primitives/icons';
 import { Plus } from '@sofa-design/icons';
 
-import { Button, Card, Form, Input, InputNumber, Select, Space } from 'antd';
-import type { Rule } from 'antd/es/form';
+import { Button, Card, Form, Input, InputNumber, Select, Space } from '../../Primitives';
+import type { Rule } from '../../Primitives';
 import { merge } from 'lodash-es';
 import React, {
   memo,

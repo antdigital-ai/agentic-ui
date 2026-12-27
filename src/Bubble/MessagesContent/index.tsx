@@ -1,5 +1,5 @@
-import { ExportOutlined } from '@ant-design/icons';
-import { ConfigProvider, Popover, Tooltip, Typography } from 'antd';
+import { ExportOutlined } from '../../Primitives/icons';
+import { ConfigProvider, Popover, Tooltip, Typography } from '../../Primitives';
 import classNames from 'clsx';
 import React, { useContext, useMemo } from 'react';
 import { ActionIconBox } from '../../Components/ActionIconBox';

@@ -7,7 +7,7 @@ import { Suggestion, SuggestionContext } from '../index';
 
 const dropdownPropsHistory = vi.hoisted(() => [] as any[]);
 
-vi.mock('antd', () => ({
+vi.mock('../../../Primitives', () => ({
   Dropdown: (props: any) => {
     dropdownPropsHistory.push(props);
 

@@ -3,7 +3,7 @@ import {
   MarkdownEditorInstance,
   MarkdownEditorPlugin,
 } from '@ant-design/agentic-ui';
-import { Button, Card, Space, Tabs, message } from 'antd';
+import { Button, Card, Space, Tabs, message } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 
 // 自定义 Markdown 解析与转换插件

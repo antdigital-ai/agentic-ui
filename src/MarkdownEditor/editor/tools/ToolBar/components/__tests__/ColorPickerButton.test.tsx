@@ -4,7 +4,7 @@ import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { ColorPickerButton } from '../ColorPickerButton';
 
-vi.mock('antd', async (importOriginal) => {
+vi.mock('../../../../../../Primitives', async (importOriginal) => {
   const actual = (await importOriginal()) as Record<string, unknown>;
   return {
     ...actual,

@@ -9,7 +9,7 @@ import {
   Tag,
   Typography,
   message,
-} from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 const SECTION_STYLE: React.CSSProperties = {

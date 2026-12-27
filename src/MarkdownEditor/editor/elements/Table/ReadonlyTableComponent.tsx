@@ -1,6 +1,6 @@
-import { FullscreenOutlined } from '@ant-design/icons';
+import { FullscreenOutlined } from '../../../../Primitives/icons';
 import { Copy } from '@sofa-design/icons';
-import { ConfigProvider, Modal } from 'antd';
+import { ConfigProvider, Modal } from '../../../../Primitives';
 import classNames from 'clsx';
 import copy from 'copy-to-clipboard';
 import React, { useContext, useMemo, useRef, useState } from 'react';

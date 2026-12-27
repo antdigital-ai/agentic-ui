@@ -4,7 +4,7 @@ import type {
   FilePanelViewMode,
   FileTreeNode,
 } from '@ant-design/agentic-ui/Workspace/types';
-import { Alert, Button, Flex, Typography } from 'antd';
+import { Alert, Button, Flex, Typography } from '@ant-design/agentic-ui/Primitives';
 import React, { useCallback, useMemo, useState } from 'react';
 
 const TREE_ROOT: FileTreeNode[] = [

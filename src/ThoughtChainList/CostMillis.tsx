@@ -1,5 +1,5 @@
-import { FieldTimeOutlined } from '@ant-design/icons';
-import { Tooltip } from 'antd';
+import { FieldTimeOutlined } from '../Primitives/icons';
+import { Tooltip } from '../Primitives';
 import React, { useContext } from 'react';
 import { useAdaptiveTooltipProps } from '../Hooks/useAdaptiveTooltipProps';
 import { I18nContext, LocalKeys } from '../I18n';

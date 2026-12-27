@@ -1,5 +1,5 @@
-import { DeleteFilled } from '@ant-design/icons';
-import { Modal, Popover } from 'antd';
+import { DeleteFilled } from '../../../../Primitives/icons';
+import { Modal, Popover } from '../../../../Primitives';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { Editor, Node, Transforms } from 'slate';
 import { ReactEditor } from 'slate-react';

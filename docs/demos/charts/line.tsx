@@ -1,5 +1,5 @@
 import { LineChart, LineChartDataItem } from '@ant-design/agentic-ui';
-import { Button } from 'antd';
+import { Button } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const DynamicLineChartExample: React.FC = () => {

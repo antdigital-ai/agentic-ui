@@ -18,7 +18,7 @@ vi.mock('../editor/plugins/hotKeyCommands/backspace', () => ({
 }));
 
 // Mock antd message
-vi.mock('antd', () => ({
+vi.mock('../../Primitives', () => ({
   message: {
     loading: vi.fn(() => vi.fn()),
     success: vi.fn(),

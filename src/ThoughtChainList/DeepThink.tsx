@@ -1,5 +1,5 @@
-import { CloseCircleFilled } from '@ant-design/icons';
-import { Typography } from 'antd';
+import { CloseCircleFilled } from '../Primitives/icons';
+import { Typography } from '../Primitives';
 import React, { useContext, useMemo } from 'react';
 import { LoadingSpinnerIcon } from '../Components/icons/LoadingSpinnerIcon';
 import { I18nContext } from '../I18n';

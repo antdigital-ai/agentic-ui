@@ -2,7 +2,7 @@ import {
   MarkdownEditor,
   type MarkdownEditorInstance,
 } from '@ant-design/agentic-ui';
-import { Input } from 'antd';
+import { Input } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useRef, useState } from 'react';
 
 const defaultMarkdown = `# Markdown 编辑器示例

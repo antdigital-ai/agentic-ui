@@ -1,4 +1,4 @@
-import { ConfigProvider, Popover, Tooltip } from 'antd';
+import { ConfigProvider, Popover, Tooltip } from '../../../../Primitives';
 import classNames from 'clsx';
 import React, { useContext, useRef, useState } from 'react';
 import { Editor, Transforms } from 'slate';

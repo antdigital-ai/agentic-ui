@@ -1,7 +1,7 @@
 import { ChevronUp } from '@sofa-design/icons';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../Primitives';
 import classNames from 'clsx';
-import { useMergedState } from 'rc-util';
+import { useMergedState } from '../Primitives/state';
 import React, {
   memo,
   useCallback,

@@ -3,8 +3,8 @@ import {
   HeartOutlined,
   ShareAltOutlined,
   StarOutlined,
-} from '@ant-design/icons';
-import { Button, Space, Tag } from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
+import { Button, Space, Tag } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 import {
   createAssistantMessage,

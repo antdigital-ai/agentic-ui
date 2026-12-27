@@ -2,8 +2,8 @@ import {
   DeleteOutlined,
   InsertRowLeftOutlined,
   InsertRowRightOutlined,
-} from '@ant-design/icons';
-import { ConfigProvider } from 'antd';
+} from '../../../../../Primitives/icons';
+import { ConfigProvider } from '../../../../../Primitives';
 import classNames from 'clsx';
 import React, { memo, useContext, useRef } from 'react';
 import { useRefFunction } from '../../../../../Hooks/useRefFunction';

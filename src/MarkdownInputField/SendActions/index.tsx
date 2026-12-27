@@ -1,7 +1,7 @@
 import { EllipsisVertical } from '@sofa-design/icons';
-import { Button, Popover } from 'antd';
+import { Button, Popover } from '../../Primitives';
 import classNames from 'clsx';
-import RcResizeObserver from 'rc-resize-observer';
+import RcResizeObserver from '../../Primitives/ResizeObserver';
 import React, { useContext, useMemo } from 'react';
 import { ActionIconBox } from '../../Components/ActionIconBox';
 import { I18nContext } from '../../I18n';

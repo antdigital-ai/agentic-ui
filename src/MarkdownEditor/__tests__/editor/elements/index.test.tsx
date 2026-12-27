@@ -121,8 +121,8 @@ vi.mock('../../../editor/elements/Code', () => ({
 }));
 
 // Mock Ant Design components
-vi.mock('antd', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('antd')>();
+vi.mock('../../../../Primitives', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../../../Primitives')>();
   return {
     ...actual,
     ConfigProvider: {
@@ -147,7 +147,7 @@ vi.mock('antd', async (importOriginal) => {
   };
 });
 
-vi.mock('@ant-design/icons', () => ({
+vi.mock('../../../../Primitives/icons', () => ({
   ExportOutlined: ({ onClick }: any) => (
     <div data-testid="export-icon" onClick={onClick}>
       Export

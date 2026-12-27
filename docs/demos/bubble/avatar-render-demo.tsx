@@ -1,7 +1,7 @@
 import type { BubbleProps } from '@ant-design/agentic-ui';
 import { Bubble } from '@ant-design/agentic-ui';
-import { CrownOutlined, RobotOutlined, UserOutlined } from '@ant-design/icons';
-import { Avatar, Badge, Button, Space, Tooltip } from 'antd';
+import { CrownOutlined, RobotOutlined, UserOutlined } from '@ant-design/agentic-ui/Primitives';
+import { Avatar, Badge, Button, Space, Tooltip } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 import { BubbleDemoCard } from './BubbleDemoCard';
 import { createAssistantMessage, createUserMessage } from './shared';

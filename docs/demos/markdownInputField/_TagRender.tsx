@@ -1,5 +1,5 @@
 import { ChevronDown } from '@sofa-design/icons';
-import { Dropdown } from 'antd';
+import { Dropdown } from '@ant-design/agentic-ui/Primitives';
 import React, { useMemo } from 'react';
 
 export const TagRender: React.FC<{

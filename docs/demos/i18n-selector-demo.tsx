@@ -3,15 +3,15 @@
  * description: 使用 Select 组件创建语言选择器。
  */
 import { I18nProvide, useLanguage } from '@ant-design/agentic-ui';
-import { Card, Descriptions, Select, Space } from 'antd';
+import { Card, Descriptions, Select, Space } from '@ant-design/agentic-ui/Primitives';
 import React from 'react';
 
 function LanguageSelectorContent() {
   const { language, setLanguage, locale, isChinese, isEnglish } = useLanguage();
 
   const languages = [
-    { value: 'zh-CN', label: '简体中文 🇨🇳' },
-    { value: 'en-US', label: 'English 🇺🇸' },
+    { value: 'zh-CN' as const, label: '简体中文 🇨🇳' },
+    { value: 'en-US' as const, label: 'English 🇺🇸' },
   ];
 
   return (

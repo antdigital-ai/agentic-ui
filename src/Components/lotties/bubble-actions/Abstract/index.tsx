@@ -1,4 +1,4 @@
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../../Primitives';
 import classNames from 'clsx';
 import Lottie, { LottieRef } from 'lottie-react';
 import React, { useContext, useEffect, useRef } from 'react';

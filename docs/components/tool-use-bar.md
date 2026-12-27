@@ -10,6 +10,23 @@ group:
 
 ToolUseBar 是一个用于显示工具调用列表的组件，支持工具状态显示和交互功能。
 
+## AI SDK 工具调用 {#ai-tool-parts}
+
+`mapAIToolParts(parts, options)` 接收静态 `tool-*` 或 `dynamic-tool` 消息片段，返回 `ToolCall[]`。先从消息的 parts 中筛出工具片段，再传给映射函数。无需安装模型 SDK。
+
+<code src="../demos/tool-approval.tsx" description="单次审批与自定义结果，仅修改本地示例状态"></code>
+
+| Property | Description | Type | Default | Version |
+| --- | --- | --- | --- | --- |
+| inputRender | 展示或脱敏参数，返回 null 可隐藏 | `(part: AIToolPart) => React.ReactNode` | JSON | Unreleased |
+| onApproval | 用审批 ID 回传本次决定，未提供时按钮禁用 | `(response: { id: string; approved: boolean }) => void \| Promise<unknown>` | - | Unreleased |
+| onRetry | 失败后请求重试 | `(part: AIToolPart) => void \| Promise<void>` | - | Unreleased |
+| outputRender | 自定义完成态结果 | `(part: AIToolPart) => React.ReactNode` | JSON | Unreleased |
+| statusRender | 自定义状态文字 | `(part: AIToolPart) => React.ReactNode` | 内置中英文状态 | Unreleased |
+| titleRender | 自定义工具名称 | `(part: AIToolPart) => React.ReactNode` | 工具标题或名称 | Unreleased |
+
+`onApproval` 可接入 [AI SDK 的 addToolApprovalResponse](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-tool-usage)。组件只回传选择，工具执行、鉴权和结果回写由业务端负责。对包含密钥或个人信息的参数和结果，请先脱敏。回放旧消息时设置 `history` 隐藏审批操作。
+
 ## 代码演示
 
 ### 轻量思考

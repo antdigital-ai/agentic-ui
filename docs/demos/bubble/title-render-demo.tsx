@@ -6,8 +6,8 @@ import {
   ExclamationCircleOutlined,
   RobotOutlined,
   UserOutlined,
-} from '@ant-design/icons';
-import { Avatar, Badge, Button, Space, Tag } from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
+import { Avatar, Badge, Button, Space, Tag } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 import {
   createAssistantMessage,

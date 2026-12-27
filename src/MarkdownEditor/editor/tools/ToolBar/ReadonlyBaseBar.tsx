@@ -2,8 +2,8 @@ import {
   CommentOutlined,
   CopyFilled,
   HighlightFilled,
-} from '@ant-design/icons';
-import { Input, Modal } from 'antd';
+} from '../../../../Primitives/icons';
+import { Input, Modal } from '../../../../Primitives';
 import classNames from 'clsx';
 import copy from 'copy-to-clipboard';
 import React, { useContext, useEffect, useMemo } from 'react';

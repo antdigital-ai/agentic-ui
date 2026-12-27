@@ -1,6 +1,6 @@
 import { memo, useCallback, useContext, useMemo } from 'react';
 
-import { ConfigProvider, Flex } from 'antd';
+import { ConfigProvider, Flex } from '../Primitives';
 import clsx from 'clsx';
 import React from 'react';
 import { Quote, QuoteProps } from '../Quote';

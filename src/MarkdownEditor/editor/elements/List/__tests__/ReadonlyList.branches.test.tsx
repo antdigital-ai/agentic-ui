@@ -3,7 +3,7 @@
  */
 import '@testing-library/jest-dom';
 import { render } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../../../Primitives';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { ReadonlyList } from '../ReadonlyList';

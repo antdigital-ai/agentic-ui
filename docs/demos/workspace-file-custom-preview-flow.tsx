@@ -9,8 +9,8 @@ import {
   EditOutlined,
   ShareAltOutlined,
   StarOutlined,
-} from '@ant-design/icons';
-import { Button, message, Space, Tooltip } from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
+import { Button, message, Space, Tooltip } from '@ant-design/agentic-ui/Primitives';
 import React, {
   useEffect,
   useImperativeHandle,

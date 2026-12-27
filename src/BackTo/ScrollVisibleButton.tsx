@@ -1,4 +1,4 @@
-import { ConfigProvider, Tooltip, TooltipProps } from 'antd';
+import { ConfigProvider, Tooltip, TooltipProps } from '../Primitives';
 import classNames from 'clsx';
 import { isObject } from 'lodash-es';
 import React, {

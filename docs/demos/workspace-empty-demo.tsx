@@ -1,5 +1,5 @@
 import { Workspace } from '@ant-design/agentic-ui';
-import { Empty, theme } from 'antd';
+import { Empty, theme } from '@ant-design/agentic-ui/Primitives';
 import React from 'react';
 
 const WorkspaceRealtimeEmptyDemo: React.FC = () => {

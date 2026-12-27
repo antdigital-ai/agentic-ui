@@ -1,5 +1,5 @@
 import { act, fireEvent, render } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../Primitives';
 import React from 'react';
 import { Editor, Element, Node, Transforms } from 'slate';
 import { afterEach, describe, expect, it, vi } from 'vitest';

@@ -1,5 +1,5 @@
 import { ChatLayout, ChatLayoutRef } from '@ant-design/agentic-ui';
-import { Button, Input, Tag } from 'antd';
+import { Button, Input, Tag } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 
 const { TextArea } = Input;

@@ -1,4 +1,4 @@
-import type { TooltipProps } from 'antd';
+import type { TooltipProps } from '../Primitives';
 import { isMobileDevice } from './env';
 
 export type AdaptiveTooltipKind = 'informational' | 'interactive';

@@ -1,5 +1,5 @@
 import { Download as DownloadIcon } from '@sofa-design/icons';
-import { Button, Typography } from 'antd';
+import { Button, Typography } from '../../../../Primitives';
 import classNames from 'clsx';
 import React, { type FC } from 'react';
 import type { FileNode } from '../../../types';

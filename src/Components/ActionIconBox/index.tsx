@@ -1,8 +1,8 @@
-import { LoadingOutlined } from '@ant-design/icons';
-import { ConfigProvider, Tooltip, TooltipProps } from 'antd';
+import { LoadingOutlined } from '../../Primitives/icons';
+import { ConfigProvider, Tooltip, TooltipProps } from '../../Primitives';
 import classNames from 'clsx';
 import { isFunction } from 'lodash-es';
-import { useMergedState } from 'rc-util';
+import { useMergedState } from '../../Primitives/state';
 import React, { useContext, useEffect, useMemo, useState } from 'react';
 import { useNativeTitleTooltipFallback } from '../../Hooks/useNativeTitleTooltipFallback';
 import { useStyle } from './style';

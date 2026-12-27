@@ -1,4 +1,4 @@
-import { TooltipProps } from 'antd';
+import { TooltipProps } from '../Primitives';
 import { ReactNode } from 'react';
 import { MarkdownEditorProps } from '../MarkdownEditor/types';
 import { AttachmentFile } from '../MarkdownInputField/AttachmentButton/types';

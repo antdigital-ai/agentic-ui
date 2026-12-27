@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { MOBILE_BREAKPOINT } from '../../Constants/mobile';
 import {
   ChatTokenType,
@@ -719,17 +720,23 @@ export function useStyle(
   prefixCls: string,
   propsToken: Partial<ChatTokenType>,
 ) {
-  return useEditorStyleRegister('editor-content', (token) => {
-    const editorToken = {
-      ...token,
-      ...propsToken,
-      componentCls: `.${prefixCls}`,
-    };
+  return useEditorStyleRegister(
+    'editor-content',
+    useCallback(
+      (token: ChatTokenType) => {
+        const editorToken = {
+          ...token,
+          ...propsToken,
+          componentCls: `.${prefixCls}`,
+        };
 
-    return [
-      resetComponent(editorToken),
-      genStyle(editorToken),
-      genSlideStyle(editorToken),
-    ];
-  });
+        return [
+          resetComponent(editorToken),
+          genStyle(editorToken),
+          genSlideStyle(editorToken),
+        ];
+      },
+      [prefixCls, propsToken.placeholderContent],
+    ),
+  );
 }

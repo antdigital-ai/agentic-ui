@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import { ConfigProvider, theme } from 'antd';
+import { ConfigProvider, theme } from '../../../Primitives';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { useFileStyle } from '../style';

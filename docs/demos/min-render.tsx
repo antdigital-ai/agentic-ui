@@ -1,6 +1,6 @@
 import { MarkdownEditor } from '@ant-design/agentic-ui';
-import { CodeFilled } from '@ant-design/icons';
-import { Modal } from 'antd';
+import { CodeFilled } from '@ant-design/agentic-ui/Primitives';
+import { Modal } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 import { newEnergyFundContent } from './shared/newEnergyFundContent';
 
