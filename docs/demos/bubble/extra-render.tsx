@@ -1,10 +1,12 @@
 import { Bubble } from '@ant-design/agentic-ui';
 import {
+  Button,
   HeartOutlined,
   ShareAltOutlined,
+  Space,
   StarOutlined,
+  Tag,
 } from '@ant-design/agentic-ui/Primitives';
-import { Button, Space, Tag } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 import {
   createAssistantMessage,
@@ -137,7 +139,7 @@ export default function ExtraRenderDemo() {
           功能自定义气泡消息的额外操作区域。
         </p>
 
-        <Space style={{ marginBottom: 16 }}>
+        <Space wrap style={{ marginBottom: 16 }}>
           <span>操作模式：</span>
           {(['default', 'custom', 'disabled'] as const).map((mode) => (
             <Button

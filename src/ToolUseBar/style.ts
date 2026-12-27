@@ -134,6 +134,7 @@ const genStyle: GenStyleFn<'ToolUseBar'> = (token) => {
       },
 
       '&-tool-header-right': {
+        minWidth: 0,
         display: 'flex',
         alignItems: 'center',
         gap: 4,
@@ -162,6 +163,10 @@ const genStyle: GenStyleFn<'ToolUseBar'> = (token) => {
       },
 
       '&-tool-name': {
+        minWidth: 0,
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        whiteSpace: 'nowrap',
         font: 'var(--font-text-body-emphasized-sm)',
         letterSpacing: 'var(--letter-spacing-body-emphasized-sm, normal)',
         color: 'var(--color-gray-text-secondary)',
@@ -260,7 +265,8 @@ const genStyle: GenStyleFn<'ToolUseBar'> = (token) => {
         WebkitBoxOrient: 'vertical',
         lineClamp: 1,
         overflow: 'hidden',
-        textWrap: 'nowrap ',
+        whiteSpace: 'nowrap',
+        textOverflow: 'ellipsis',
         font: 'var(--font-text-body-sm)',
         letterSpacing: 'var(--letter-spacing-body-sm, normal)',
         color: 'var(--color-gray-text-light)',
@@ -273,6 +279,7 @@ const genStyle: GenStyleFn<'ToolUseBar'> = (token) => {
         },
       },
       '&-tool-time-expand': {
+        flexShrink: 0,
         display: 'flex',
         alignItems: 'center',
       },

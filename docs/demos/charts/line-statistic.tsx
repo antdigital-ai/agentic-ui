@@ -5,7 +5,7 @@ const LineChartStatisticExample: React.FC = () => {
   const data: LineChartDataItem[] = [
     {
       category: '营收数据',
-      type: 'Q1',
+      type: '营收数据',
       x: 1,
       y: 45000,
       xtitle: '季度',
@@ -13,7 +13,7 @@ const LineChartStatisticExample: React.FC = () => {
     },
     {
       category: '营收数据',
-      type: 'Q2',
+      type: '营收数据',
       x: 2,
       y: 52000,
       xtitle: '季度',
@@ -21,7 +21,7 @@ const LineChartStatisticExample: React.FC = () => {
     },
     {
       category: '营收数据',
-      type: 'Q3',
+      type: '营收数据',
       x: 3,
       y: 61000,
       xtitle: '季度',
@@ -29,7 +29,7 @@ const LineChartStatisticExample: React.FC = () => {
     },
     {
       category: '营收数据',
-      type: 'Q4',
+      type: '营收数据',
       x: 4,
       y: 67000,
       xtitle: '季度',
@@ -37,7 +37,7 @@ const LineChartStatisticExample: React.FC = () => {
     },
     {
       category: '成本数据',
-      type: 'Q1',
+      type: '成本数据',
       x: 1,
       y: 25000,
       xtitle: '季度',
@@ -45,7 +45,7 @@ const LineChartStatisticExample: React.FC = () => {
     },
     {
       category: '成本数据',
-      type: 'Q2',
+      type: '成本数据',
       x: 2,
       y: 28000,
       xtitle: '季度',
@@ -53,7 +53,7 @@ const LineChartStatisticExample: React.FC = () => {
     },
     {
       category: '成本数据',
-      type: 'Q3',
+      type: '成本数据',
       x: 3,
       y: 32000,
       xtitle: '季度',
@@ -61,7 +61,7 @@ const LineChartStatisticExample: React.FC = () => {
     },
     {
       category: '成本数据',
-      type: 'Q4',
+      type: '成本数据',
       x: 4,
       y: 35000,
       xtitle: '季度',

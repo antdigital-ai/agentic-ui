@@ -1,4 +1,3 @@
-import { ConfigProvider } from '../../../Primitives';
 import {
   BarElement,
   CategoryScale,
@@ -14,6 +13,7 @@ import ChartDataLabels, { Context } from 'chartjs-plugin-datalabels';
 import clsx from 'clsx';
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Bar } from 'react-chartjs-2';
+import { ConfigProvider } from '../../../Primitives';
 import {
   ChartContainer,
   ChartContainerProps,
@@ -35,6 +35,7 @@ import {
   resolveCssVariable,
   toNumber,
 } from '../utils';
+import { chartNavigation } from '../utils/chartNavigation';
 import { useStyle } from './style';
 
 /**
@@ -753,6 +754,7 @@ const BarChart: React.FC<BarChartProps> = ({
 
   const defaultOptions: ChartOptions<'bar'> = {
     responsive: true,
+    interaction: { mode: 'index', axis: indexAxis, intersect: false },
     maintainAspectRatio: false,
     indexAxis,
     layout: {
@@ -765,7 +767,7 @@ const BarChart: React.FC<BarChartProps> = ({
         align: legendAlign,
         labels: {
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12, weight: 'normal' },
+          font: { size: isMobile ? 11 : 12, weight: 'normal' },
           padding: isMobile ? 10 : 12,
           usePointStyle: true,
           pointStyle: 'rectRounded',
@@ -913,7 +915,7 @@ const BarChart: React.FC<BarChartProps> = ({
           display: !!xTitle,
           text: xTitle,
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12, weight: 'normal' },
+          font: { size: isMobile ? 11 : 12, weight: 'normal' },
           align: 'end',
         },
         grid: {
@@ -925,7 +927,7 @@ const BarChart: React.FC<BarChartProps> = ({
         },
         ticks: {
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12 },
+          font: { size: isMobile ? 11 : 12 },
           padding: isMobile ? 10 : 12,
         },
         border: {
@@ -941,7 +943,7 @@ const BarChart: React.FC<BarChartProps> = ({
           display: !!yTitle,
           text: yTitle,
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12, weight: 'normal' },
+          font: { size: isMobile ? 11 : 12, weight: 'normal' },
           align: 'end',
         },
         grid: {
@@ -953,7 +955,7 @@ const BarChart: React.FC<BarChartProps> = ({
         },
         ticks: {
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12 },
+          font: { size: isMobile ? 11 : 12 },
           padding: isMobile ? 10 : 12,
         },
         border: {
@@ -978,7 +980,6 @@ const BarChart: React.FC<BarChartProps> = ({
   const rootClassName = clsx(classNames?.root, className);
   const rootStyle = {
     width: responsiveWidth,
-    height: responsiveHeight,
     ...style,
     ...styles?.root,
   };
@@ -1074,9 +1075,12 @@ const BarChart: React.FC<BarChartProps> = ({
       <div className={wrapperClassName} style={wrapperStyle}>
         <Bar
           ref={chartRef}
+          tabIndex={0}
+          aria-label={title}
+          aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape"
           data={processedData}
           options={options}
-          plugins={[ChartDataLabels]}
+          plugins={[ChartDataLabels, chartNavigation]}
         />
       </div>
     </ChartContainer>

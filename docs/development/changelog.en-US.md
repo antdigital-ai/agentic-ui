@@ -11,6 +11,13 @@ group:
 
 ## Unreleased
 
+- Charts
+  - 🆕 Use arrow keys to explore line, area, bar, histogram, box plot, funnel, radar and scatter charts. Press Home or End to jump to the first or last point and Escape to dismiss the tooltip.
+  - 💄 Improved toolbar, statistic and legend layout on narrow screens, increased dark theme contrast and kept scatter and radar tooltips inside the viewport.
+
+- Primitives / AgenticLayout
+  - 🐞 Fixed undersized switch thumbs, wrapping workspace tabs and sidebars squeezing the conversation in narrow containers.
+
 - Primitives / ToolUseBar
   - 📦 Removed Ant Design, its icons, style engine and rc dependencies. Use the built-in `ConfigProvider` and optionally import `@ant-design/agentic-ui/palette.css`.
   - 🆕 Added `mapAIToolParts` with custom titles, status, input and output rendering and per-request approval callbacks.
@@ -146,10 +153,6 @@ group:
   - 🛠 Removed `wrapSSR(...)` wrapper calls from 70+ components; components now return JSX directly.
 
 ## Unreleased
-
-- Primitives / ToolUseBar
-  - 📦 Removed Ant Design, its icons, style engine and rc dependencies. Use the built-in `ConfigProvider` and optionally import `@ant-design/agentic-ui/palette.css`.
-  - 🆕 Added `mapAIToolParts` with custom titles, status, input and output rendering and per-request approval callbacks.
 
 - Bubble
   - 🐞 Flush buffered content and exit streaming when generation finishes or is aborted, even with an explicit `streaming` configuration; remove word-animation nodes while retaining media playback state.

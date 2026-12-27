@@ -7,7 +7,7 @@ describe('useChartTheme', () => {
     const { result } = renderHook(() => useChartTheme('light'));
 
     expect(result.current.isLight).toBe(true);
-    expect(result.current.axisTextColor).toBe('rgba(0, 25, 61, 0.3255)');
+    expect(result.current.axisTextColor).toBe('rgba(21, 40, 66, 0.72)');
     expect(result.current.gridColor).toBe('rgba(0,0,0,0.08)');
   });
 
@@ -23,7 +23,7 @@ describe('useChartTheme', () => {
     const { result } = renderHook(() => useChartTheme());
 
     expect(result.current.isLight).toBe(true);
-    expect(result.current.axisTextColor).toBe('rgba(0, 25, 61, 0.3255)');
+    expect(result.current.axisTextColor).toBe('rgba(21, 40, 66, 0.72)');
     expect(result.current.gridColor).toBe('rgba(0,0,0,0.08)');
   });
 

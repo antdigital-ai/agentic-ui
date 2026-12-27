@@ -11,6 +11,8 @@ group:
 
 支持多序列、筛选、图例与网格线配置，含移动端响应式优化。
 
+将指针移到图中可对比同一位置的各条曲线。也可按 Tab 聚焦画布，用左右键逐点查看，上下键切换序列，Home 和 End 跳到首尾，Esc 收起提示。
+
 ## 代码演示
 
 <code src="../demos/charts/line.tsx" background="var(--main-bg-color)" iframe="540"></code>

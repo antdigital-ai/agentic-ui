@@ -1,4 +1,3 @@
-import { ConfigProvider } from '../../../Primitives';
 import {
   BarElement,
   CategoryScale,
@@ -12,6 +11,7 @@ import {
 import classNames from 'clsx';
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Bar } from 'react-chartjs-2';
+import { ConfigProvider } from '../../../Primitives';
 import ChartStatistic from '../ChartStatistic';
 import {
   ChartContainer,
@@ -24,6 +24,7 @@ import { defaultColorList } from '../const';
 import { StatisticConfigType, useResolvedChartTheme } from '../hooks';
 import type { ChartClassNames, ChartStyles } from '../types/classNames';
 import { hexToRgba, resolveCssVariable } from '../utils';
+import { chartNavigation } from '../utils/chartNavigation';
 import { useStyle } from './style';
 
 let histogramChartComponentsRegistered = false;
@@ -455,13 +456,14 @@ const HistogramChart: React.FC<HistogramChartProps> = ({
   const { resolvedTheme, autoDetectTheme } = useResolvedChartTheme(theme);
   const isLight = resolvedTheme === 'light';
   const axisTextColor = isLight
-    ? 'rgba(0, 25, 61, 0.3255)'
+    ? 'rgba(21, 40, 66, 0.72)'
     : 'rgba(255, 255, 255, 0.8)';
   const gridColor = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.2)';
 
   // 图表配置选项
   const options: ChartOptions<'bar'> = {
     responsive: true,
+    interaction: { mode: 'index', axis: 'x', intersect: false },
     maintainAspectRatio: false,
     plugins: {
       legend: {
@@ -469,7 +471,7 @@ const HistogramChart: React.FC<HistogramChartProps> = ({
         position: legendPosition,
         labels: {
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12, weight: 'normal' },
+          font: { size: isMobile ? 11 : 12, weight: 'normal' },
           padding: isMobile ? 10 : 12,
           usePointStyle: true,
           pointStyle: 'rectRounded',
@@ -500,7 +502,7 @@ const HistogramChart: React.FC<HistogramChartProps> = ({
           display: !!xAxisLabel,
           text: xAxisLabel || '值范围',
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12, weight: 'normal' },
+          font: { size: isMobile ? 11 : 12, weight: 'normal' },
         },
         grid: {
           display: showGrid,
@@ -521,7 +523,7 @@ const HistogramChart: React.FC<HistogramChartProps> = ({
           display: !!yAxisLabel,
           text: yAxisLabel || (showFrequency ? '频率' : '计数'),
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12, weight: 'normal' },
+          font: { size: isMobile ? 11 : 12, weight: 'normal' },
         },
         grid: {
           display: showGrid,
@@ -530,7 +532,7 @@ const HistogramChart: React.FC<HistogramChartProps> = ({
         },
         ticks: {
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12 },
+          font: { size: isMobile ? 11 : 12 },
         },
       },
     },
@@ -570,7 +572,6 @@ const HistogramChart: React.FC<HistogramChartProps> = ({
         variant={props.variant}
         style={{
           width: responsiveWidth,
-          height: responsiveHeight,
           ...style,
           ...styles?.root,
         }}
@@ -609,7 +610,6 @@ const HistogramChart: React.FC<HistogramChartProps> = ({
       variant={props.variant}
       style={{
         width: responsiveWidth,
-        height: responsiveHeight,
         ...style,
         ...styles?.root,
       }}
@@ -674,7 +674,15 @@ const HistogramChart: React.FC<HistogramChartProps> = ({
           ...styles?.wrapper,
         }}
       >
-        <Bar ref={chartRef} data={processedData} options={options} />
+        <Bar
+          ref={chartRef}
+          tabIndex={0}
+          aria-label={title}
+          aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape"
+          plugins={[chartNavigation]}
+          data={processedData}
+          options={options}
+        />
       </div>
     </ChartContainer>
   );

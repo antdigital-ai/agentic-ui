@@ -2,7 +2,6 @@ import {
   BoxAndWiskers,
   BoxPlotController,
 } from '@sgratzl/chartjs-chart-boxplot';
-import { ConfigProvider } from '../../../Primitives';
 import {
   CategoryScale,
   Chart as ChartJS,
@@ -14,6 +13,7 @@ import {
 import classNames from 'clsx';
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Chart } from 'react-chartjs-2';
+import { ConfigProvider } from '../../../Primitives';
 import ChartStatistic from '../ChartStatistic';
 import {
   ChartContainer,
@@ -26,6 +26,7 @@ import { defaultColorList } from '../const';
 import { StatisticConfigType, useResolvedChartTheme } from '../hooks';
 import type { ChartClassNames, ChartStyles } from '../types/classNames';
 import { hexToRgba, resolveCssVariable } from '../utils';
+import { chartNavigation } from '../utils/chartNavigation';
 import { useStyle } from './style';
 
 let boxPlotChartComponentsRegistered = false;
@@ -383,7 +384,7 @@ const BoxPlotChart: React.FC<BoxPlotChartProps> = ({
   const { resolvedTheme, autoDetectTheme } = useResolvedChartTheme(theme);
   const isLight = resolvedTheme === 'light';
   const axisTextColor = isLight
-    ? 'rgba(0, 25, 61, 0.3255)'
+    ? 'rgba(21, 40, 66, 0.72)'
     : 'rgba(255, 255, 255, 0.8)';
   const gridColor = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.2)';
 
@@ -397,7 +398,7 @@ const BoxPlotChart: React.FC<BoxPlotChartProps> = ({
         position: legendPosition,
         labels: {
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12, weight: 'normal' },
+          font: { size: isMobile ? 11 : 12, weight: 'normal' },
           padding: isMobile ? 10 : 12,
           usePointStyle: true,
           pointStyle: 'rectRounded',
@@ -439,7 +440,7 @@ const BoxPlotChart: React.FC<BoxPlotChartProps> = ({
           display: !!xAxisLabel,
           text: xAxisLabel || '',
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12, weight: 'normal' },
+          font: { size: isMobile ? 11 : 12, weight: 'normal' },
         },
         grid: {
           display: showGrid,
@@ -448,7 +449,7 @@ const BoxPlotChart: React.FC<BoxPlotChartProps> = ({
         },
         ticks: {
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12 },
+          font: { size: isMobile ? 11 : 12 },
         },
       },
       y: {
@@ -457,7 +458,7 @@ const BoxPlotChart: React.FC<BoxPlotChartProps> = ({
           display: !!yAxisLabel,
           text: yAxisLabel || '',
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12, weight: 'normal' },
+          font: { size: isMobile ? 11 : 12, weight: 'normal' },
         },
         grid: {
           display: showGrid,
@@ -466,7 +467,7 @@ const BoxPlotChart: React.FC<BoxPlotChartProps> = ({
         },
         ticks: {
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12 },
+          font: { size: isMobile ? 11 : 12 },
         },
       },
     },
@@ -506,7 +507,6 @@ const BoxPlotChart: React.FC<BoxPlotChartProps> = ({
         variant={props.variant}
         style={{
           width: responsiveWidth,
-          height: responsiveHeight,
           ...style,
           ...styles?.root,
         }}
@@ -545,7 +545,6 @@ const BoxPlotChart: React.FC<BoxPlotChartProps> = ({
       variant={props.variant}
       style={{
         width: responsiveWidth,
-        height: responsiveHeight,
         ...style,
         ...styles?.root,
       }}
@@ -612,6 +611,10 @@ const BoxPlotChart: React.FC<BoxPlotChartProps> = ({
       >
         <Chart
           ref={chartRef}
+          tabIndex={0}
+          aria-label={title}
+          aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape"
+          plugins={[chartNavigation]}
           type="boxplot"
           data={processedData}
           options={options}

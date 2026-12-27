@@ -1,4 +1,3 @@
-import { ConfigProvider } from '../../../Primitives';
 import type { LegendItem, PointStyle } from 'chart.js';
 import {
   BarElement,
@@ -13,6 +12,7 @@ import {
 import classNames from 'clsx';
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Bar } from 'react-chartjs-2';
+import { ConfigProvider } from '../../../Primitives';
 import ChartStatistic from '../ChartStatistic';
 import {
   ChartContainer,
@@ -31,6 +31,7 @@ import {
   resolveCssVariable,
   toNumber,
 } from '../utils';
+import { chartNavigation } from '../utils/chartNavigation';
 import { useStyle } from './style';
 
 let funnelChartComponentsRegistered = false;
@@ -470,7 +471,7 @@ const FunnelChart: React.FC<FunnelChartProps> = ({
         align: legendAlign,
         labels: {
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12, weight: 'normal' },
+          font: { size: isMobile ? 11 : 12, weight: 'normal' },
           padding: isMobile ? 10 : 12,
           usePointStyle: true,
           pointStyle: 'rectRounded',
@@ -844,9 +845,12 @@ const FunnelChart: React.FC<FunnelChartProps> = ({
         <Bar
           key={`funnel-${theme}-${pluginToggleKey}`}
           ref={chartRef}
+          tabIndex={0}
+          aria-label={title}
+          aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape"
           data={processedData}
           options={options}
-          plugins={[trapezoidPlugin, rightLabelPlugin]}
+          plugins={[trapezoidPlugin, rightLabelPlugin, chartNavigation]}
         />
       </div>
     </ChartContainer>

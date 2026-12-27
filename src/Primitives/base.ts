@@ -15,13 +15,16 @@ function controlSheet(t: ThemeToken) {
   const cached = cache.get(t);
   if (cached) return cached;
   const css = `
- .aui-control{font:inherit;box-sizing:border-box;border-radius:${t.borderRadius}px;color:${t.colorText};background:${t.colorBgContainer};border:1px solid ${t.colorBorder};padding:5px 11px;line-height:1.5;min-width:0}
+ .aui-control{font:inherit;font-size:${t.fontSize}px;box-sizing:border-box;border-radius:${t.borderRadius}px;color:${t.colorText};background:${t.colorBgContainer};border:1px solid ${t.colorBorder};padding:4px 11px;line-height:1.57;min-width:0}
+ label[data-agentic-required=true]::before{content:"*";margin-inline-end:4px;color:${t.colorError}}
+ [data-form-control]>select.aui-control{width:100%}
  button.aui-control{display:inline-flex;gap:6px;align-items:center;justify-content:center;cursor:pointer;white-space:nowrap}
- .aui-control:focus-visible{outline:2px solid ${t.colorPrimary};outline-offset:2px}
+ .aui-control:focus-visible,span.aui-control:focus-within{outline:2px solid ${t.colorPrimary};outline-offset:2px}
  button.aui-control:hover:enabled{border-color:${t.colorPrimary};color:${t.colorPrimary}}
+ .aui-control::placeholder,.aui-control input::placeholder{color:${t.colorTextDisabled}}
  .aui-control:disabled{opacity:.5;cursor:not-allowed}
- .aui-control[data-size=small]{padding:2px 7px;font-size:12px}
- .aui-control[data-size=large]{padding:8px 15px;font-size:16px}
+ .aui-control[data-size=small]{padding:0 7px;font-size:${t.fontSize}px}
+ .aui-control[data-size=large]{padding:6px 15px;font-size:${t.fontSizeLG}px}
  .aui-control[data-kind=text],.aui-control[data-kind=link]{border-color:transparent;background:transparent}
  .aui-control[data-kind=link]{color:${t.colorLink}}
  .aui-control[data-kind=primary],.aui-control[data-kind=primary]:enabled:hover{background:${t.colorPrimary};border-color:transparent;color:white}

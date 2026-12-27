@@ -4,11 +4,12 @@ import {
   Workspace,
 } from '@ant-design/agentic-ui';
 import {
+  Button,
   CheckCircleOutlined,
   LoadingOutlined,
   ReloadOutlined,
+  theme,
 } from '@ant-design/agentic-ui/Primitives';
-import { Button, theme } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useState } from 'react';
 
 export const reportContent = `# Agentic UI 调研简报
@@ -232,7 +233,7 @@ const Demo = () => {
                 ['4', '参考来源'],
                 ['2', '交付文件'],
               ].map(([value, label]) => (
-                <div key={label} style={{ flex: '1 1 100px' }}>
+                <div key={label} style={{ flex: '1 1 80px' }}>
                   <dd
                     style={{
                       margin: 0,

@@ -1,5 +1,5 @@
-import { Keyframes } from '../Primitives/css';
 import { genStyleHooks, type GenStyleFn } from '../Hooks/useStyle';
+import { Keyframes } from '../Primitives/css';
 
 // 定义旋转动画
 const stopIconRotate = new Keyframes('stopIconRotate', {
@@ -50,7 +50,8 @@ const genStyle: GenStyleFn<'AgentRunBar'> = (token) => {
   return {
     [componentCls]: {
       position: 'relative',
-      minWidth: 398,
+      boxSizing: 'border-box',
+      minWidth: 'min(398px, 100%)',
       width: 'max-content',
       maxWidth: 'min(800px,100%)',
       height: 58,

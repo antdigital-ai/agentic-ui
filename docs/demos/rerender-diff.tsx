@@ -20,18 +20,24 @@ export const RerenderMdDemo = () => {
   }, []);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'row', gap: 24 }}>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+        gap: 24,
+      }}
+    >
       <MarkdownEditor
         readonly
         reportMode
         initValue={content}
         editorRef={editorRef}
-        style={{ width: '50%' }}
+        style={{ minWidth: 0 }}
       />
       <MarkdownRenderer
         content={content}
         streaming={false}
-        style={{ width: '50%' }}
+        style={{ minWidth: 0 }}
       />
     </div>
   );

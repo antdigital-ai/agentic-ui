@@ -10,7 +10,10 @@ const genStyle: GenStyleFn<'ChartStatistic'> = (token) => {
       display: 'flex',
       flexDirection: 'column',
       gap: '12px',
-      minWidth: '160px',
+      minWidth: 0,
+      flex: '1 1 92px',
+      maxWidth: '100%',
+      overflowWrap: 'anywhere',
 
       [`${token.componentCls}-header`]: {
         display: 'flex',
@@ -56,8 +59,8 @@ const genStyle: GenStyleFn<'ChartStatistic'> = (token) => {
       },
 
       [`${token.componentCls}-value`]: {
-        fontFamily: 'Rubik',
-        fontSize: '24px',
+        fontVariantNumeric: 'tabular-nums',
+        fontSize: 'clamp(18px, 4vw, 24px)',
         fontWeight: 500,
         lineHeight: 1,
         color: 'var(--color-gray-text-default)',
@@ -100,12 +103,12 @@ const genStyle: GenStyleFn<'ChartStatistic'> = (token) => {
         },
 
         [`${token.componentCls}-value`]: {
-          color: 'var(--color-gray-bg-card-white)',
+          color: '#f1f5f9',
           [`${token.componentCls}-value-prefix`]: {
-            color: 'var(--color-gray-bg-card-white)',
+            color: '#f1f5f9',
           },
           [`${token.componentCls}-value-suffix`]: {
-            color: 'var(--color-gray-bg-card-white)',
+            color: '#f1f5f9',
           },
         },
       },

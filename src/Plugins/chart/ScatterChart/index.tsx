@@ -1,4 +1,3 @@
-import { ConfigProvider } from '../../../Primitives';
 import {
   ChartData,
   Chart as ChartJS,
@@ -13,6 +12,7 @@ import {
 import classNames from 'clsx';
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Scatter } from 'react-chartjs-2';
+import { ConfigProvider } from '../../../Primitives';
 import ChartStatistic from '../ChartStatistic';
 import {
   ChartContainer,
@@ -26,6 +26,8 @@ import { useChartTheme, useResolvedChartTheme } from '../hooks';
 import { StatisticConfigType } from '../hooks/useChartStatistic';
 import type { ChartClassNames, ChartStyles } from '../types/classNames';
 import { hexToRgba, resolveCssVariable } from '../utils';
+import { chartNavigation } from '../utils/chartNavigation';
+import { renderPointTooltip } from '../utils/pointTooltip';
 import { useStyle } from './style';
 
 let scatterChartComponentsRegistered = false;
@@ -274,7 +276,6 @@ const ScatterChart: React.FC<ScatterChartProps> = ({
         variant={props.variant}
         style={{
           width: responsiveWidth,
-          height: responsiveHeight,
           ...props.style,
           ...props.styles?.root,
         }}
@@ -425,6 +426,7 @@ const ScatterChart: React.FC<ScatterChartProps> = ({
       borderColor: resolvedColor,
       pointRadius: isMobile ? 4 : 6,
       pointHoverRadius: isMobile ? 6 : 8,
+      pointHitRadius: isMobile ? 10 : 4,
     };
   });
 
@@ -457,7 +459,7 @@ const ScatterChart: React.FC<ScatterChartProps> = ({
         labels: {
           color: axisTextColor,
           font: {
-            size: isMobile ? 10 : 12,
+            size: isMobile ? 11 : 12,
             weight: 'normal',
           },
           padding: isMobile ? 10 : 20,
@@ -547,7 +549,7 @@ const ScatterChart: React.FC<ScatterChartProps> = ({
             tooltipEl.id = 'custom-scatter-tooltip';
             tooltipEl.style.position = 'absolute';
             tooltipEl.style.pointerEvents = 'none';
-            tooltipEl.style.transition = 'all 0.1s ease';
+            tooltipEl.style.transition = 'opacity 0.1s ease';
             document.body.appendChild(tooltipEl);
           }
 
@@ -592,91 +594,17 @@ const ScatterChart: React.FC<ScatterChartProps> = ({
           const iconColor =
             dataPoint?.dataset?.borderColor?.toString() || '#917EF7';
 
-          // 创建 HTML 内容
-          const isDark = !isLight;
-          const bgColor = isDark
-            ? 'rgba(0, 0, 0, 0.8)'
-            : 'rgba(255, 255, 255, 0.95)';
-          const labelColor = isDark ? '#fff' : '#767E8B'; // 左边图标信息颜色
-
-          tooltipEl.innerHTML = `
-            <div style="
-              background-color: ${bgColor};
-              border: 1px solid ${isDark ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 16, 32, 0.0627)'};
-              border-radius: ${isMobile ? '6px' : '8px'};
-              padding: ${isMobile ? '8px 12px' : '12px 16px'};
-              font-family: 'PingFang SC', sans-serif;
-              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-              backdrop-filter: blur(10px);
-              display: flex;
-              flex-direction: column;
-              gap: 8px;
-              min-width: 120px;
-            ">
-              <div style="
-                font-family: 'PingFang SC', sans-serif;
-                font-size: 12px;
-                font-weight: normal;
-                line-height: 20px;
-                text-align: center;
-                letter-spacing: 0em;
-                font-variation-settings: 'opsz' auto;
-                color: #767E8B;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-              ">${dimensionTitle}</div>
-              <div style="
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 20px;
-              ">
-                <div style="
-                  display: flex;
-                  align-items: center;
-                  gap: 8px;
-                ">
-                  <div style="
-                    width: 12px;
-                    height: 12px;
-                    background-color: ${iconColor};
-                    border-radius: 2px;
-                    flex-shrink: 0;
-                  "></div>
-                  <span style="
-                    color: ${labelColor};
-                    font-size: ${isMobile ? '11px' : '12px'};
-                    font-weight: 500;
-                    font-family: 'PingFang SC', sans-serif;
-                    white-space: nowrap;
-                  ">${label}</span>
-                </div>
-                <span style="
-                  font-family: Rubik, sans-serif;
-                  font-size: 13px;
-                  font-weight: 500;
-                  line-height: 13px;
-                  text-align: center;
-                  letter-spacing: 0.04em;
-                  font-variation-settings: 'opsz' auto;
-                  font-feature-settings: 'kern' on;
-                  color: ${isDark ? '#F9FAFB' : '#343A45'};
-                  white-space: nowrap;
-                ">${coordinates}</span>
-              </div>
-            </div>
-          `;
-
-          // 定位 tooltip
           const position = chart.canvas.getBoundingClientRect();
-
-          tooltipEl.style.opacity = '1';
-          tooltipEl.style.left =
-            position.left + window.pageXOffset + tooltip.caretX + 'px';
-          tooltipEl.style.top =
-            position.top + window.pageYOffset + tooltip.caretY + 'px';
-          tooltipEl.style.zIndex = '1000';
+          renderPointTooltip(tooltipEl, {
+            title: dimensionTitle,
+            label,
+            value: coordinates,
+            color: iconColor,
+            dark: !isLight,
+            compact: isMobile,
+            x: position.left + tooltip.caretX,
+            y: position.top + tooltip.caretY,
+          });
         },
       },
     },
@@ -690,7 +618,7 @@ const ScatterChart: React.FC<ScatterChartProps> = ({
           text: xAxisLabel || '',
           color: axisTextColor,
           font: {
-            size: isMobile ? 10 : 12,
+            size: isMobile ? 11 : 12,
             weight: 500,
           },
         },
@@ -722,7 +650,7 @@ const ScatterChart: React.FC<ScatterChartProps> = ({
           color: axisTextColor,
           font: {
             family: 'PingFang SC',
-            size: isMobile ? 10 : 12,
+            size: isMobile ? 11 : 12,
             weight: 'normal',
           },
           align: 'center',
@@ -779,7 +707,6 @@ const ScatterChart: React.FC<ScatterChartProps> = ({
       variant={props.variant}
       style={{
         width: responsiveWidth,
-        height: responsiveHeight,
         ...props.style,
         ...props.styles?.root,
       }}
@@ -848,7 +775,15 @@ const ScatterChart: React.FC<ScatterChartProps> = ({
           ...props.styles?.wrapper,
         }}
       >
-        <Scatter ref={chartRef} data={processedData} options={options} />
+        <Scatter
+          ref={chartRef}
+          tabIndex={0}
+          aria-label={title}
+          aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape"
+          plugins={[chartNavigation]}
+          data={processedData}
+          options={options}
+        />
       </div>
     </ChartContainer>
   );

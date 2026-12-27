@@ -466,9 +466,32 @@ List.Item = ({
 }: React.HTMLAttributes<HTMLLIElement> & { actions?: Node[] }) => {
   const { cls } = useBase('list-item');
   return (
-    <li {...props} className={classNames(cls, className)}>
+    <li
+      {...props}
+      className={classNames(cls, className)}
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 8,
+        minWidth: 0,
+        ...props.style,
+      }}
+    >
       {children}
-      {actions && <div className={cls + '-action'}>{actions}</div>}
+      {actions && (
+        <div
+          className={cls + '-action'}
+          style={{
+            display: 'flex',
+            flexShrink: 0,
+            alignItems: 'center',
+            gap: 8,
+          }}
+        >
+          {actions}
+        </div>
+      )}
     </li>
   );
 };
@@ -609,7 +632,12 @@ export function Tabs({
       <div
         className={cls + '-nav'}
         role="tablist"
-        style={{ display: 'flex', gap: tabBarGutter }}
+        style={{
+          display: 'flex',
+          gap: tabBarGutter,
+          overflowX: 'auto',
+          whiteSpace: 'nowrap',
+        }}
       >
         {items.map((o) => (
           <button

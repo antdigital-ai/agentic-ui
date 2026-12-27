@@ -73,7 +73,16 @@ const customBlockquotePlugin: MarkdownEditorPlugin = {
           },
           ...(node as any).children.map((child: any) => ({
             type: 'paragraph',
-            children: child.children || [{ text: child.value || '' }],
+            children: [
+              {
+                text:
+                  child.children
+                    ?.map((part: { value?: string }) => part.value ?? '')
+                    .join('') ??
+                  child.value ??
+                  '',
+              },
+            ],
           })),
         ],
       }),

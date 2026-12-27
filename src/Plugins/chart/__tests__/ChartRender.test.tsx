@@ -7,11 +7,11 @@ import {
   waitFor,
   within,
 } from '@testing-library/react';
-import { ConfigProvider, message } from '../../../Primitives';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { withAntdTimers } from '../../../../_test_helpers/utils/withAntdTimers';
 import { I18nContext } from '../../../I18n';
+import { ConfigProvider, message } from '../../../Primitives';
 
 vi.mock('../../../Primitives', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../../Primitives')>();
@@ -1356,12 +1356,9 @@ describe('ChartRender', () => {
         chartBeforeSubmit.getAttribute('data-mount-id');
 
       await openChartConfigForm();
-      fireEvent.mouseDown(screen.getAllByRole('combobox')[0]);
-      fireEvent.click(
-        await screen.findByText('Value', {
-          selector: '.ant-select-item-option-content',
-        }),
-      );
+      fireEvent.change(screen.getAllByRole('combobox')[0], {
+        target: { value: 'value' },
+      });
 
       const submitButton = await getChartConfigSubmitButton();
       await act(async () => {

@@ -119,24 +119,37 @@ function Item({
       onChange?: (event: unknown) => void;
       id?: string;
       'aria-invalid'?: boolean;
+      'aria-required'?: boolean;
     }>(children);
   return (
-    <div className={cls} style={{ marginBottom: 14, ...style }}>
+    <div
+      className={cls}
+      style={{ marginBottom: 22, fontSize: token.fontSize, ...style }}
+    >
       {label && (
         <label
           htmlFor={id}
           className={cls + '-label'}
+          data-agentic-required={
+            rules?.some((rule) => rule.required) || undefined
+          }
           style={{ display: 'block', marginBottom: 5 }}
         >
           {label}
         </label>
       )}
-      <div className={cls + '-control'} aria-invalid={!!issue}>
+      <div
+        className={cls + '-control'}
+        data-form-control
+        aria-invalid={!!issue}
+      >
         {bind
           ? React.cloneElement(children, {
               id,
               value: value ?? '',
               'aria-invalid': !!issue,
+              'aria-required':
+                rules?.some((rule) => rule.required) || undefined,
               onChange: (event: unknown) => {
                 const next =
                   event && typeof event === 'object' && 'target' in event

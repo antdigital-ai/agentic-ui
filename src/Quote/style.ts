@@ -5,8 +5,9 @@ const genQuoteStyle: GenStyleFn<'Quote'> = (token) => {
     [token.componentCls]: {
       '&-container': {
         width: 'fit-content',
-        minWidth: '150px',
-        maxWidth: '560px',
+        boxSizing: 'border-box',
+        minWidth: 'min(150px, 100%)',
+        maxWidth: 'min(560px, 100%)',
         position: 'relative',
         display: 'flex',
         alignItems: 'center',

@@ -38,13 +38,13 @@ export const Flex = React.forwardRef<HTMLDivElement, FlexProps>(
 export function Space({
   direction,
   size,
-  align = 'center',
+  align = direction === 'vertical' ? 'stretch' : 'center',
   ...props
 }: Omit<FlexProps, 'gap'> & {
   direction?: string;
   size?: number | string | [number, number];
 }) {
-  const { getPrefixCls } = useConfig();
+  const { getPrefixCls, token } = useConfig();
   return (
     <Flex
       {...props}
@@ -53,6 +53,9 @@ export function Space({
       align={align}
       style={{
         display: 'inline-flex',
+        fontSize: token.fontSize,
+        minWidth: 0,
+        maxWidth: '100%',
         gap: Array.isArray(size) ? size[1] + 'px ' + size[0] + 'px' : gap(size),
         ...props.style,
       }}
@@ -123,8 +126,19 @@ function Text({
       ...props,
       className: classNames(cls, className),
       style: {
-        color,
-        fontWeight: strong ? 600 : undefined,
+        color: color ?? token.colorText,
+        fontSize: level ? [0, 38, 30, 24, 20, 16][level] : token.fontSize,
+        lineHeight: level ? 1.4 : token.lineHeight,
+        fontWeight: strong || level ? 600 : undefined,
+        ...(code
+          ? {
+              padding: '0.1em 0.35em',
+              borderRadius: token.borderRadiusSM,
+              background: token.colorFillTertiary,
+              fontFamily: token.fontFamilyCode,
+              fontSize: '0.9em',
+            }
+          : {}),
         ...(ellipsis
           ? {
               display: 'block',
@@ -223,6 +237,7 @@ export function Avatar({
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
+        flexShrink: 0,
         background: token.colorFillSecondary,
         width,
         height: width,
@@ -295,7 +310,11 @@ export function Card({
         <Flex
           justify="space-between"
           align="center"
-          style={{ padding: 12, ...styles?.header }}
+          style={{
+            padding: size === 'small' ? '10px 12px' : '14px 24px',
+            borderBottom: '1px solid ' + token.colorBorderSecondary,
+            ...styles?.header,
+          }}
         >
           <strong className={cls + '-head-title'}>{title}</strong>
           {extra}
@@ -303,7 +322,7 @@ export function Card({
       )}
       <div
         className={cls + '-body'}
-        style={{ padding: size === 'small' ? 12 : 20, ...styles?.body }}
+        style={{ padding: size === 'small' ? 12 : 24, ...styles?.body }}
       >
         {children}
       </div>
@@ -433,6 +452,7 @@ export function Alert({
       role="alert"
       className={cls}
       style={{
+        overflowWrap: 'anywhere',
         padding: 12,
         borderRadius: 8,
         background:

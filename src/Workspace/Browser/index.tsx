@@ -1,4 +1,9 @@
 import { ArrowLeft, Locate, Search } from '@sofa-design/icons';
+import classNames from 'clsx';
+import React, { useContext, useMemo, useState } from 'react';
+import { ActionIconBox } from '../../Components/ActionIconBox';
+import { useAdaptiveTooltipProps } from '../../Hooks/useAdaptiveTooltipProps';
+import { I18nContext, compileTemplate } from '../../I18n';
 import {
   Avatar,
   Button,
@@ -10,11 +15,6 @@ import {
   Tag,
   Tooltip,
 } from '../../Primitives';
-import classNames from 'clsx';
-import React, { useContext, useMemo, useState } from 'react';
-import { ActionIconBox } from '../../Components/ActionIconBox';
-import { useAdaptiveTooltipProps } from '../../Hooks/useAdaptiveTooltipProps';
-import { I18nContext, compileTemplate } from '../../I18n';
 import { useBrowserStyle } from './style';
 
 export type BrowserItem = {
@@ -420,9 +420,7 @@ const Browser: React.FC<BrowserProps> = ({
                 className={classNames(`${prefixCls}-suggestion`, hashId)}
                 actions={[
                   <div key="count">
-                    <Tag
-                      style={{ ...RESULT_COUNT_TAG_STYLE, marginRight: '-8px' }}
-                    >
+                    <Tag style={RESULT_COUNT_TAG_STYLE}>
                       {typeof countFormatter === 'function'
                         ? countFormatter(item.count)
                         : compileTemplate(totalResultsTemplate, {

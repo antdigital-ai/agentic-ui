@@ -1,9 +1,9 @@
-import { CopyOutlined, DownloadOutlined } from '../../../../Primitives/icons';
-import { ConfigProvider, Tooltip } from '../../../../Primitives';
 import clsx from 'clsx';
 import React, { useContext } from 'react';
 import { Loading } from '../../../../Components/Loading';
 import { I18nContext } from '../../../../I18n';
+import { ConfigProvider, Tooltip } from '../../../../Primitives';
+import { CopyOutlined, DownloadOutlined } from '../../../../Primitives/icons';
 import TimeIcon from '../icons/TimeIcon';
 import { useStyle } from './style';
 
@@ -152,37 +152,47 @@ const ChartToolBar: React.FC<ChartToolBarProps> = ({
       {/* 右侧时间+下载按钮 */}
       <div className={clsx(`${prefixCls}-header-actions`, hashId)}>
         {dataTime ? (
-          <>
+          <span className={prefixCls + '-time'}>
             <TimeIcon className={clsx(`${prefixCls}-time-icon`, hashId)} />
             <span className={clsx(`${prefixCls}-data-time`, hashId)}>
               {i18n?.locale?.dataTime || '数据时间'}: {dataTime}
             </span>
-          </>
+          </span>
         ) : null}
-        {filter}
-        {extra}
-        {onCopyMarkdown ? (
-          <Tooltip
-            mouseEnterDelay={0.3}
-            title={i18n?.locale?.copyMarkdown || '复制表格'}
-          >
-            <CopyOutlined
-              className={clsx(`${prefixCls}-copy-btn`, hashId)}
-              onClick={handleCopyMarkdown}
-            />
-          </Tooltip>
-        ) : null}
-        {onDownload ? (
-          <Tooltip
-            mouseEnterDelay={0.3}
-            title={i18n?.locale?.download || '下载'}
-          >
-            <DownloadOutlined
-              className={clsx(`${prefixCls}-download-btn`, hashId)}
-              onClick={handleDownload}
-            />
-          </Tooltip>
-        ) : null}
+        <div className={prefixCls + '-tools'}>
+          {filter}
+          {extra}
+          {onCopyMarkdown ? (
+            <Tooltip
+              mouseEnterDelay={0.3}
+              title={i18n?.locale?.copyMarkdown || '复制表格'}
+            >
+              <button
+                type="button"
+                aria-label={i18n?.locale?.copyMarkdown || '复制表格'}
+                className={clsx(`${prefixCls}-copy-btn`, hashId)}
+                onClick={handleCopyMarkdown}
+              >
+                <CopyOutlined aria-hidden />
+              </button>
+            </Tooltip>
+          ) : null}
+          {onDownload ? (
+            <Tooltip
+              mouseEnterDelay={0.3}
+              title={i18n?.locale?.download || '下载'}
+            >
+              <button
+                type="button"
+                aria-label={i18n?.locale?.download || '下载'}
+                className={clsx(`${prefixCls}-download-btn`, hashId)}
+                onClick={handleDownload}
+              >
+                <DownloadOutlined aria-hidden />
+              </button>
+            </Tooltip>
+          ) : null}
+        </div>
       </div>
     </div>
   );

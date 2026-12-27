@@ -70,8 +70,14 @@ export default () => {
   }, [value]);
 
   return (
-    <div style={{ display: 'flex', gap: 24 }}>
-      <div style={{ flex: 1 }}>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+        gap: 20,
+      }}
+    >
+      <div style={{ minWidth: 0, overflowX: 'auto' }}>
         <h3 style={{ marginBottom: 16 }}>可编辑模式</h3>
         <Input.TextArea
           style={{ height: '500px' }}
@@ -81,7 +87,7 @@ export default () => {
           }}
         />
       </div>
-      <div style={{ flex: 1 }}>
+      <div style={{ minWidth: 0, overflowX: 'auto' }}>
         <h3 style={{ marginBottom: 16 }}>只读模式</h3>
         <MarkdownEditor
           width="100%"

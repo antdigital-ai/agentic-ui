@@ -183,11 +183,19 @@ export default () => {
         <Space size="large" wrap>
           <Space>
             <span>streaming</span>
-            <Switch checked={streaming} onChange={setStreaming} />
+            <Switch
+              aria-label="streaming"
+              checked={streaming}
+              onChange={setStreaming}
+            />
           </Space>
           <Space>
             <span>throttleOptions.fade</span>
-            <Switch checked={fade} onChange={setFade} />
+            <Switch
+              aria-label="throttleOptions.fade"
+              checked={fade}
+              onChange={setFade}
+            />
           </Space>
         </Space>
       </div>
@@ -198,11 +206,19 @@ export default () => {
         <Space size="large" wrap>
           <Space>
             <span>openInNewTab</span>
-            <Switch checked={openInNewTab} onChange={setOpenInNewTab} />
+            <Switch
+              aria-label="openInNewTab"
+              checked={openInNewTab}
+              onChange={setOpenInNewTab}
+            />
           </Space>
           <Space>
             <span>onClick 拦截跳转</span>
-            <Switch checked={interceptLink} onChange={setInterceptLink} />
+            <Switch
+              aria-label="onClick 拦截跳转"
+              checked={interceptLink}
+              onChange={setInterceptLink}
+            />
           </Space>
         </Space>
       </div>
@@ -214,6 +230,7 @@ export default () => {
           <Space>
             <span>对 h1 应用渐变标题</span>
             <Switch
+              aria-label="对 h1 应用渐变标题"
               checked={enableCustomRender}
               onChange={setEnableCustomRender}
             />

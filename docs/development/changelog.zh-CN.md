@@ -11,6 +11,13 @@ group:
 
 ## Unreleased
 
+- Charts
+  - 🆕 折线图、面积图、柱状图、直方图、箱线图、漏斗图、雷达图和散点图支持用方向键查看数据，用 Home、End 跳到首尾，用 Esc 收起提示。
+  - 💄 改善窄屏下工具栏、统计值和图例的排版，增强暗色主题对比度，避免散点图和雷达图的提示框超出视口。
+
+- Primitives / AgenticLayout
+  - 🐞 修复开关滑块缩成圆点、工作区页签折行及窄容器中侧栏挤压对话的问题。
+
 - Primitives / ToolUseBar
   - 📦 移除 Ant Design、配套图标、样式引擎及 rc 依赖。请切换到本库导出的 `ConfigProvider`，可选导入 `@ant-design/agentic-ui/palette.css`。
   - 🆕 新增 `mapAIToolParts`，支持自定义工具标题、状态、参数、结果和单次审批回调。

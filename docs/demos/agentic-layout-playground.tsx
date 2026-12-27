@@ -1,5 +1,13 @@
 import { AgenticLayout } from '@ant-design/agentic-ui';
-import { Card, InputNumber, Slider, Space, Switch, Tag, message } from '@ant-design/agentic-ui/Primitives';
+import {
+  Card,
+  InputNumber,
+  Slider,
+  Space,
+  Switch,
+  Tag,
+  message,
+} from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const PANEL_STYLE: React.CSSProperties = {
@@ -112,13 +120,14 @@ export default () => {
                 max={400}
                 value={leftWidth}
                 onChange={setLeftWidth}
-                style={{ width: 220 }}
+                style={{ width: 220, minWidth: 0, flex: '1 1 220px' }}
               />
               <InputNumber
                 min={160}
                 max={400}
                 value={leftWidth}
                 onChange={(v) => setLeftWidth(v ?? 256)}
+                style={{ width: 76, flexShrink: 0 }}
                 addonAfter="px"
               />
             </Space>
@@ -129,13 +138,14 @@ export default () => {
                 max={800}
                 value={rightWidth}
                 onChange={setRightWidth}
-                style={{ width: 220 }}
+                style={{ width: 220, minWidth: 0, flex: '1 1 220px' }}
               />
               <InputNumber
                 min={0}
                 max={1200}
                 value={rightWidth}
                 onChange={(v) => setRightWidth(v ?? 540)}
+                style={{ width: 76, flexShrink: 0 }}
                 addonAfter="px"
               />
             </Space>
@@ -170,6 +180,7 @@ export default () => {
           }}
         >
           <AgenticLayout
+            style={{ minHeight: 0 }}
             left={showLeft ? <Left /> : undefined}
             center={<Center />}
             right={showRight ? <Right /> : undefined}
@@ -208,6 +219,7 @@ export default () => {
                 }}
               >
                 <AgenticLayout
+                  style={{ minHeight: 0 }}
                   left={cfg.left}
                   center={<Center />}
                   right={cfg.right}

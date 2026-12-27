@@ -92,6 +92,7 @@ const TextInput = React.forwardRef<InputRef, InputProps>(
     ref,
   ) => {
     const { cls, componentSize, control } = useBase('input');
+    const affixed = !!prefix || !!allowClear;
     const element = React.useRef<HTMLInputElement>(null);
     React.useImperativeHandle(ref, () => element.current!);
     const input = (
@@ -99,9 +100,21 @@ const TextInput = React.forwardRef<InputRef, InputProps>(
         {...props}
         ref={element}
         data-size={size ?? componentSize}
-        className={classNames(cls, control, className)}
+        className={classNames(cls, !affixed && control, className)}
         style={{
           width: '100%',
+          ...(affixed
+            ? {
+                minWidth: 0,
+                flex: 1,
+                border: 0,
+                padding: 0,
+                outline: 0,
+                background: 'transparent',
+                color: 'inherit',
+                font: 'inherit',
+              }
+            : {}),
           ...(variant === 'borderless'
             ? { background: 'transparent', border: 0 }
             : {}),
@@ -117,12 +130,20 @@ const TextInput = React.forwardRef<InputRef, InputProps>(
     if (!prefix && !allowClear) return input;
     return (
       <span
-        className={cls + '-affix-wrapper'}
+        className={classNames(
+          cls + '-affix-wrapper',
+          cls + '-' + (variant ?? 'outlined'),
+          control,
+        )}
+        data-size={size ?? componentSize}
         style={{
           display: 'inline-flex',
           alignItems: 'center',
           gap: 4,
           width: '100%',
+          ...(variant === 'borderless'
+            ? { background: 'transparent', border: 0 }
+            : {}),
         }}
       >
         {prefix}
@@ -130,6 +151,7 @@ const TextInput = React.forwardRef<InputRef, InputProps>(
         {allowClear && props.value !== '' && (
           <button
             className={cls + '-clear-icon aui-option'}
+            style={{ padding: 0, lineHeight: 1 }}
             type="button"
             aria-label="Clear"
             disabled={props.disabled || props.readOnly}
@@ -293,15 +315,19 @@ export function Segmented<T extends Value = Value>({
       className={classNames(cls, className)}
       style={{
         display: block ? 'flex' : 'inline-flex',
+        boxSizing: 'border-box',
+        maxWidth: '100%',
+        overflowX: 'auto',
         background: token.colorFillTertiary,
-        padding: 3,
+        fontSize: token.fontSize,
+        padding: 2,
         borderRadius: 8,
         ...style,
       }}
     >
       <div
         className={cls + '-group'}
-        style={{ display: 'flex', width: '100%' }}
+        style={{ display: 'flex', minWidth: '100%', width: 'max-content' }}
       >
         {items.map((o) => (
           <button
@@ -315,11 +341,14 @@ export function Segmented<T extends Value = Value>({
               cls + '-item',
               'aui-option',
               o.className,
+              (disabled || o.disabled) && cls + '-item-disabled',
               active === o.value && cls + '-item-selected',
             )}
             style={{
-              flex: block ? 1 : undefined,
-              padding: size === 'small' ? '2px 6px' : undefined,
+              flex: block ? '1 0 auto' : 'none',
+              whiteSpace: 'nowrap',
+              textAlign: 'center',
+              padding: size === 'small' ? '1px 6px' : '3px 8px',
               background:
                 active === o.value ? token.colorBgContainer : undefined,
             }}
@@ -600,32 +629,68 @@ export function Switch({
   onChange,
   checkedChildren,
   unCheckedChildren,
+  size,
+  style,
+  className,
   ...props
 }: Base & {
   checked?: boolean;
+  'aria-label'?: string;
   onChange?: (checked: boolean) => void;
   checkedChildren?: Node;
   unCheckedChildren?: Node;
 }) {
-  const { token, cls } = useBase('switch');
+  const { token, cls, componentSize, direction } = useBase('switch');
+  const small = (size ?? componentSize) === 'small';
+  const diameter = small ? 12 : 18;
+  const [active, setActive] = useMergedState(false, {
+    value: checked,
+    onChange: (next) => onChange?.(next),
+  });
   return (
     <button
       {...props}
-      className={cls}
+      className={classNames(cls, className)}
       type="button"
       role="switch"
-      aria-checked={checked}
-      onClick={() => onChange?.(!checked)}
+      dir={direction}
+      aria-checked={active}
+      onClick={() => setActive(!active)}
       style={{
         border: 0,
-        borderRadius: 18,
-        padding: '4px 8px',
+        borderRadius: diameter,
+        position: 'relative',
+        flexShrink: 0,
+        boxSizing: 'border-box',
+        minWidth: small ? 28 : 44,
+        paddingBlock: 0,
+        verticalAlign: 'middle',
+        height: diameter + 4,
+        paddingInlineStart: active ? 6 : diameter + 4,
+        paddingInlineEnd: active ? diameter + 4 : 6,
+        fontSize: token.fontSizeSM,
+        lineHeight: 1,
         cursor: 'pointer',
         color: 'white',
-        background: checked ? token.colorPrimary : token.colorTextDisabled,
+        background: active ? token.colorPrimary : token.colorTextDisabled,
+        ...style,
       }}
     >
-      {checked ? (checkedChildren ?? '　●') : (unCheckedChildren ?? '●　')}
+      <span
+        aria-hidden
+        style={{
+          position: 'absolute',
+          insetInlineStart: active ? 'auto' : 2,
+          insetInlineEnd: active ? 2 : 'auto',
+          top: 2,
+          width: diameter,
+          height: diameter,
+          borderRadius: '50%',
+          background: token.colorWhite,
+          boxShadow: token.boxShadowTertiary,
+        }}
+      />
+      {active ? checkedChildren : unCheckedChildren}
     </button>
   );
 }
