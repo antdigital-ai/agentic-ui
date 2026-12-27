@@ -1,12 +1,12 @@
 import '@testing-library/jest-dom';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { ConfigProvider } from '../../Primitives';
-import enUS from '../../Primitives/enUS';
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { I18nContext } from '../../I18n';
 import type { MarkdownEditorPlugin } from '../../MarkdownEditor/plugin';
 import type { MarkdownEditorProps } from '../../MarkdownEditor/types';
+import { ConfigProvider } from '../../Primitives';
+import enUS from '../../Primitives/enUS';
 import { BubbleConfigContext } from '../BubbleConfigProvide';
 import { MarkdownPreview } from '../MessagesContent/MarkdownPreview';
 import { ReadonlyMarkdownContent } from '../MessagesContent/ReadonlyMarkdownContent';
@@ -236,11 +236,10 @@ describe('Bubble readonly renderer selection', () => {
     const trigger = container.firstElementChild!;
     expect(screen.queryByRole('button', { name: 'Hover actions' })).toBeNull();
     fireEvent.mouseEnter(trigger);
-    const action = await screen.findByRole('button', { name: 'Hover actions' });
-    const popup = action.closest('.ant-popover')!;
+    expect(
+      await screen.findByRole('button', { name: 'Hover actions' }),
+    ).toBeVisible();
     fireEvent.mouseLeave(trigger);
-    await waitFor(() => expect(popup.className).toContain('-leave-active'));
-    fireEvent.animationEnd(popup);
     await waitFor(() =>
       expect(
         screen.queryByRole('button', { name: 'Hover actions', hidden: true }),

@@ -407,7 +407,7 @@ export function FlowDecisionCard({
               }
               onClick={() => submit(key)}
             >
-              {label}
+              <span>{label}</span>
               {(approval || question || plan) && key !== 'always' && (
                 <kbd aria-hidden="true" data-key={i === 0 ? 'Escape' : 'Enter'}>
                   {i === 0 ? 'Esc' : <FlowIcon name="enter" size={14} />}

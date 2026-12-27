@@ -13,9 +13,7 @@ const HomePage: React.FC = () => {
   return (
     <SiteLanguageProvider>
       <PageWrapper>
-        <SectionWithDividers>
-          <Hero />
-        </SectionWithDividers>
+        <Hero />
         <SectionWithDividers>
           <CircularCarousel />
         </SectionWithDividers>

@@ -103,6 +103,8 @@ export default function SuggestionListBasicDemo() {
                   marginTop: 0,
                   marginLeft: 10,
                   width: 'fit-content',
+                  maxWidth: 'calc(100% - 10px)',
+                  overflowWrap: 'anywhere',
                 }}
               >
                 <SuggestionList
@@ -148,6 +150,8 @@ export default function SuggestionListBasicDemo() {
                 style={{
                   marginLeft: 10,
                   width: 'fit-content',
+                  maxWidth: 'calc(100% - 10px)',
+                  overflowWrap: 'anywhere',
                 }}
               >
                 <SuggestionList

@@ -90,7 +90,7 @@ flowchart LR
 
 对齐 [Ollama Chat API](https://docs.ollama.com/api/chat) 的 `ChatMessage`：`role` 为 `system` | `user` | `assistant` | `tool`，`content` 为字符串；可选 **`images`**（base64 列表）、**`tool_calls`**、**`thinking`** 等。
 
-映射时会将 `thinking`、图片数量等以可读占位拼入正文（可通过 `appendThinkingToContent`、`appendImagesPlaceholder` 关闭）；默认 id：`msg.id ?? \`ollama-msg-${index}\``；原始消息可在 `extra.ollama.raw`（`preserveOllamaRawInExtra`，默认开启）。
+映射时会将 `thinking`、图片数量等以可读占位拼入正文（可通过 `appendThinkingToContent`、`appendImagesPlaceholder` 关闭）；默认 ID 为 `` msg.id ?? `ollama-msg-${index}` ``；原始消息可在 `extra.ollama.raw`（`preserveOllamaRawInExtra`，默认开启）。
 
 | 入口                                   | 说明       |
 | -------------------------------------- | ---------- |

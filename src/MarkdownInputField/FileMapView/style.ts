@@ -30,7 +30,7 @@ const genStyle: GenStyleFn<'FileMapView'> = (token) => {
         alignItems: 'flex-start',
         gap: 4,
         padding: 2,
-        maxWidth: 'calc(285px * 3 + 4px * 2)', // 3列：每列285px，间距4px
+        maxWidth: 'min(100%, 863px)', // 3列：每列285px，间距4px
         '& > :only-child': {
           marginTop: 8,
           padding: 2,
@@ -99,6 +99,7 @@ const genStyle: GenStyleFn<'FileMapView'> = (token) => {
         },
       },
       '&-video-row': {
+        maxWidth: '100%',
         display: 'flex',
         flexWrap: 'wrap',
         gap: 8,
@@ -108,6 +109,8 @@ const genStyle: GenStyleFn<'FileMapView'> = (token) => {
         },
       },
       '&-video-thumb': {
+        maxWidth: '100%',
+        minWidth: 0,
         position: 'relative',
         cursor: 'pointer',
         opacity: 1,
@@ -153,6 +156,7 @@ const genStyle: GenStyleFn<'FileMapView'> = (token) => {
       },
       '&-more-file-container': {
         width: '285px',
+        maxWidth: '100%',
         height: '56px',
         borderRadius: 'var(--radius-card-base)',
         background: 'var(--color-gray-bg-card-white)',
@@ -184,6 +188,7 @@ const genStyle: GenStyleFn<'FileMapView'> = (token) => {
       },
       '&-item': {
         width: '285px',
+        maxWidth: '100%',
         height: '56px',
         borderRadius: 'var(--radius-card-base)',
         opacity: 1,
@@ -275,6 +280,7 @@ const genStyle: GenStyleFn<'FileMapView'> = (token) => {
           color: 'var(--color-gray-text-default)',
           fontSize: 'var(--font-text-h6-base)',
           width: '150px',
+          maxWidth: '100%',
           alignItems: 'center',
           lineHeight: '18px',
           fontFamily: token.fontFamily,

@@ -414,53 +414,201 @@ export function Select<T extends Value>({
   size,
   ...props
 }: SelectProps<T>) {
-  const { cls, control } = useBase('select');
-  const [query, set] = React.useState('');
-  const list = options?.filter(
-    (o) =>
-      !query ||
-      (typeof filterOption === 'function'
-        ? filterOption(query, o)
-        : String(o.label ?? o.value)
-            .toLowerCase()
-            .includes(query.toLowerCase())),
-  );
-  return (
-    <>
-      {showSearch && (
-        <input
-          type="search"
-          value={query}
-          placeholder={placeholder}
-          onChange={(e) => set(e.target.value)}
-        />
-      )}
-      <select
-        {...props}
-        data-size={size}
-        disabled={disabled || readOnly}
-        className={classNames(cls, control, className)}
-        value={value ?? ''}
-        onChange={(e) => {
-          const opt = options?.find(
-            (o) => String(o.value) === e.target.value,
-          ) ?? { value: e.target.value as T };
-          onChange?.(opt.value, opt);
+  const { cls, control, token } = useBase('select');
+  const id = useId();
+  const [query, setQuery] = React.useState<string | null>(null);
+  const [index, highlight] = React.useState(0);
+  const [selected, setSelected] = useMergedState<T | undefined>(undefined, {
+    value,
+  });
+  const choose = (item: Option<T>) => {
+    if (item.disabled) return;
+    setSelected(item.value);
+    setQuery(null);
+    onChange?.(item.value, item);
+  };
+  if (showSearch && options) {
+    const label =
+      options.find((o) => o.value === selected)?.label ?? placeholder;
+    const list = options.filter(
+      (o) =>
+        !query ||
+        filterOption === false ||
+        (typeof filterOption === 'function'
+          ? filterOption(query, o)
+          : String(o.label ?? o.value)
+              .toLowerCase()
+              .includes(query.toLowerCase())),
+    );
+    const active = list[index]?.disabled ? -1 : index;
+    const open = query !== null && !disabled && !readOnly;
+    const start = () => {
+      setQuery('');
+      highlight(0);
+    };
+    return (
+      <div
+        style={{
+          position: 'relative',
+          minWidth: 0,
+          maxWidth: '100%',
+          ...style,
         }}
-        style={style}
       >
-        {placeholder && (
-          <option disabled value="">
-            {placeholder}
-          </option>
+        <input
+          role="combobox"
+          type="text"
+          autoComplete="off"
+          aria-autocomplete="list"
+          aria-label={props['aria-label']}
+          id={props.id}
+          aria-expanded={open}
+          aria-controls={open ? id : undefined}
+          aria-activedescendant={
+            open && list[active] ? id + '-' + active : undefined
+          }
+          value={query ?? String(label ?? '')}
+          placeholder={String(label ?? '')}
+          disabled={disabled}
+          readOnly={readOnly}
+          data-size={size}
+          className={classNames(cls, control, className)}
+          style={{
+            width: '100%',
+            paddingInlineEnd: 26,
+            textOverflow: 'ellipsis',
+          }}
+          onFocus={() => {
+            if (!readOnly) start();
+          }}
+          onClick={() => {
+            if (!open && !readOnly) start();
+          }}
+          onBlur={() => setQuery(null)}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            highlight(0);
+          }}
+          onKeyDown={(e) => {
+            if (e.nativeEvent.isComposing || readOnly) return;
+            if (e.key === 'Escape' && open) {
+              e.stopPropagation();
+              setQuery(null);
+            }
+            if (e.key === 'Enter' && open) {
+              e.preventDefault();
+              if (list[active]) choose(list[active]);
+            }
+            if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && list.length) {
+              e.preventDefault();
+              if (!open) {
+                start();
+                return;
+              }
+              const step = e.key === 'ArrowDown' ? 1 : -1;
+              for (let i = 1; i <= list.length; i++) {
+                const next = (index + step * i + list.length) % list.length;
+                if (!list[next].disabled) {
+                  highlight(next);
+                  document
+                    .getElementById(id + '-' + next)
+                    ?.scrollIntoView?.({ block: 'nearest' });
+                  break;
+                }
+              }
+            }
+          }}
+        />
+        <span
+          aria-hidden
+          style={{
+            position: 'absolute',
+            insetInlineEnd: 12,
+            top: '40%',
+            width: 6,
+            height: 6,
+            border: 'solid currentColor',
+            borderWidth: '0 1px 1px 0',
+            transform: 'rotate(45deg)',
+            pointerEvents: 'none',
+          }}
+        />
+        {open && (
+          <div
+            role="listbox"
+            id={id}
+            style={{
+              position: 'absolute',
+              top: 'calc(100% + 4px)',
+              insetInline: 0,
+              maxHeight: 'min(36vh,240px)',
+              overflowY: 'auto',
+              zIndex: 1000,
+              borderRadius: token.borderRadius,
+              padding: 4,
+              boxShadow: token.boxShadowSecondary,
+              background: token.colorBgElevated,
+              color: token.colorText,
+            }}
+          >
+            {list.map((o, i) => (
+              <button
+                type="button"
+                key={o.value}
+                role="option"
+                tabIndex={-1}
+                disabled={o.disabled}
+                aria-selected={selected === o.value}
+                id={id + '-' + i}
+                className="aui-option"
+                style={{
+                  display: 'block',
+                  width: '100%',
+                  background: i === active ? token.colorPrimaryBg : undefined,
+                }}
+                onMouseDown={(e) => e.preventDefault()}
+                onMouseMove={() => highlight(i)}
+                onClick={() => choose(o)}
+              >
+                {o.label ?? o.value}
+              </button>
+            ))}
+            {!list.length && (
+              <div role="status" style={{ padding: 8 }}>
+                {placeholder ?? '—'}
+              </div>
+            )}
+          </div>
         )}
-        {list?.map((o) => (
-          <option key={o.value} disabled={o.disabled} value={o.value}>
-            {o.label ?? o.value}
-          </option>
-        )) ?? children}
-      </select>
-    </>
+      </div>
+    );
+  }
+  return (
+    <select
+      {...props}
+      data-size={size}
+      disabled={disabled || readOnly}
+      className={classNames(cls, control, className)}
+      value={selected ?? (placeholder ? '' : undefined)}
+      onChange={(e) => {
+        const opt = options?.find(
+          (o) => String(o.value) === e.target.value,
+        ) ?? { value: e.target.value as T };
+        choose(opt);
+      }}
+      style={style}
+    >
+      {placeholder && (
+        <option disabled value="">
+          {placeholder}
+        </option>
+      )}
+      {options?.map((o) => (
+        <option key={o.value} disabled={o.disabled} value={o.value}>
+          {o.label ?? o.value}
+        </option>
+      )) ?? children}
+    </select>
   );
 }
 Select.Option = 'option' as const;
@@ -695,38 +843,96 @@ export function Switch({
   );
 }
 const RadioContext = React.createContext<{
+  name?: string;
+  solid?: boolean;
   value?: Value;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
 }>({});
-export const Radio = {
-  Group: ({
-    children,
-    value,
-    onChange,
-  }: Base & {
-    value?: Value;
-    buttonStyle?: string;
-    onChange?: React.ChangeEventHandler<HTMLInputElement>;
-  }) => (
-    <RadioContext.Provider value={{ value, onChange }}>
-      {children}
-    </RadioContext.Provider>
-  ),
-  Button: ({ children, value }: Base & { value: Value }) => {
-    const radio = React.useContext(RadioContext);
-    return (
-      <label>
-        <input
-          type="radio"
-          checked={radio.value === value}
-          value={value}
-          onChange={radio.onChange}
-        />
+function RadioGroup({
+  children,
+  value,
+  onChange,
+  buttonStyle,
+  style,
+  className,
+}: Base & {
+  value?: Value;
+  buttonStyle?: string;
+  onChange?: React.ChangeEventHandler<HTMLInputElement>;
+}) {
+  const name = useId();
+  return (
+    <RadioContext.Provider
+      value={{ name, value, onChange, solid: buttonStyle === 'solid' }}
+    >
+      <div
+        role="radiogroup"
+        className={className}
+        style={{
+          display: 'inline-flex',
+          flexWrap: 'wrap',
+          gap: 4,
+          minWidth: 0,
+          ...style,
+        }}
+      >
         {children}
-      </label>
-    );
-  },
-};
+      </div>
+    </RadioContext.Provider>
+  );
+}
+function RadioButton({
+  children,
+  value,
+  style,
+  className,
+}: Base & { value: Value }) {
+  const radio = React.useContext(RadioContext);
+  const { control, cls, token } = useBase('radio-button');
+  const selected = radio.value === value;
+  return (
+    <label
+      className={classNames(cls, control, className)}
+      style={{
+        position: 'relative',
+        cursor: 'pointer',
+        paddingInline: 10,
+        borderColor: selected ? token.colorPrimary : undefined,
+        background: selected
+          ? radio.solid
+            ? token.colorPrimary
+            : token.colorPrimaryBg
+          : undefined,
+        color: selected
+          ? radio.solid
+            ? token.colorWhite
+            : token.colorPrimary
+          : undefined,
+        ...style,
+      }}
+    >
+      <input
+        type="radio"
+        name={radio.name}
+        checked={selected}
+        readOnly={!radio.onChange}
+        value={value}
+        onChange={radio.onChange}
+        style={{
+          position: 'absolute',
+          opacity: 0,
+          inset: 0,
+          margin: 0,
+          width: '100%',
+          height: '100%',
+          cursor: 'inherit',
+        }}
+      />
+      {children}
+    </label>
+  );
+}
+export const Radio = { Group: RadioGroup, Button: RadioButton };
 export function Upload({
   children,
   accept,

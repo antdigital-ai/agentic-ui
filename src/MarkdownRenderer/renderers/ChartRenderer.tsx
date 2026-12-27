@@ -1,4 +1,3 @@
-import { Button, ConfigProvider } from '../../Primitives';
 import clsx from 'clsx';
 import React, {
   memo,
@@ -13,6 +12,8 @@ import { Loading } from '../../Components/Loading';
 import { useRefFunction } from '../../Hooks/useRefFunction';
 import { ChartRender } from '../../Plugins/chart/ChartRender';
 import { parseChineseCurrencyToNumber } from '../../Plugins/chart/utils';
+import { chartColumns, chartGrid } from '../../Plugins/chart/utils/chartGrid';
+import { Button, ConfigProvider } from '../../Primitives';
 import { debugInfo } from '../../Utils/debugUtils';
 import { extractBlockTextContent } from '../extractBlockTextContent';
 import type { RendererBlockProps } from '../types';
@@ -176,12 +177,8 @@ const ChartWithRetry: React.FC<{
   return (
     <div
       style={{
-        margin: 'auto',
         minWidth: 0,
-        width:
-          columnLength === 1 ? '100%' : `calc(${100 / columnLength}% - 8px)`,
-        maxWidth: '100%',
-        flex: 1,
+        width: '100%',
         userSelect: 'none',
       }}
     >
@@ -261,17 +258,17 @@ export const ChartBlockRenderer: React.FC<RendererBlockProps> = (props) => {
     }
     const updateWidth = () => {
       const width = containerRef.current?.clientWidth || 400;
-      const columnLength = Math.min(
-        Math.floor(Math.max(width, 256) / 256),
-        charts.length,
-      );
+      const columnLength = chartColumns(width, charts.length);
       setLayout((current) =>
-        current.width === width && current.columnLength === columnLength
-          ? current
-          : { width, columnLength },
+        current.width === width ? current : { width, columnLength },
       );
     };
     updateWidth();
+    if (typeof ResizeObserver !== 'undefined' && containerRef.current) {
+      const observer = new ResizeObserver(updateWidth);
+      observer.observe(containerRef.current);
+      return () => observer.disconnect();
+    }
     window.addEventListener('resize', updateWidth);
     return () => window.removeEventListener('resize', updateWidth);
   }, [charts.length, mounted]);
@@ -311,9 +308,7 @@ export const ChartBlockRenderer: React.FC<RendererBlockProps> = (props) => {
       ) : (
         <div
           style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 8,
+            ...chartGrid(layout.width, layout.columnLength),
             userSelect: 'none',
           }}
         >

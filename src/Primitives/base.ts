@@ -19,7 +19,7 @@ function controlSheet(t: ThemeToken) {
  label[data-agentic-required=true]::before{content:"*";margin-inline-end:4px;color:${t.colorError}}
  [data-form-control]>select.aui-control{width:100%}
  button.aui-control{display:inline-flex;gap:6px;align-items:center;justify-content:center;cursor:pointer;white-space:nowrap}
- .aui-control:focus-visible,span.aui-control:focus-within{outline:2px solid ${t.colorPrimary};outline-offset:2px}
+ .aui-control:focus-visible,span.aui-control:focus-within,label.aui-control:focus-within{outline:2px solid ${t.colorPrimary};outline-offset:2px}
  button.aui-control:hover:enabled{border-color:${t.colorPrimary};color:${t.colorPrimary}}
  .aui-control::placeholder,.aui-control input::placeholder{color:${t.colorTextDisabled}}
  .aui-control:disabled{opacity:.5;cursor:not-allowed}

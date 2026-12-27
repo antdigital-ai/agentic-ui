@@ -230,6 +230,7 @@ function Popup({
           className:
             classNames(
               original?.className,
+              kind === 'dropdown' && cls + '-trigger',
               className,
               active && cls + '-open',
             ) || undefined,
@@ -241,7 +242,11 @@ function Popup({
           ref={attach}
           style={{ display: 'contents', ...style }}
           className={
-            classNames(className, active && cls + '-open') || undefined
+            classNames(
+              className,
+              kind === 'dropdown' && cls + '-trigger',
+              active && cls + '-open',
+            ) || undefined
           }
         >
           {children}
@@ -269,6 +274,8 @@ function Popup({
               position: 'fixed',
               zIndex: 1100,
               maxWidth: 'min(92vw, 640px)',
+              boxSizing: 'border-box',
+              overflowWrap: 'anywhere',
               maxHeight: '90vh',
               overflow: 'auto',
               background:
@@ -628,7 +635,7 @@ function Dialog({
     >
       <div
         ref={ref}
-        className={cls}
+        className={classNames(cls, cls + '-container')}
         role="dialog"
         tabIndex={-1}
         aria-modal="true"
@@ -758,7 +765,7 @@ function notify(content: Node, duration = 3) {
   const host = document.createElement('div');
   host.setAttribute('role', 'status');
   host.style.cssText =
-    'position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#242730;color:white;z-index:2100;padding:8px 16px;border-radius:10px';
+    'position:fixed;top:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;overflow-wrap:anywhere;background:#242730;color:white;z-index:2100;padding:8px 16px;border-radius:10px';
   document.body.appendChild(host);
   const root = createRoot(host);
   root.render(<>{content}</>);

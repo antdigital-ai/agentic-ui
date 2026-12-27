@@ -1,6 +1,10 @@
 import { MarkdownEditor } from '@ant-design/agentic-ui';
-import { CodeFilled } from '@ant-design/agentic-ui/Primitives';
-import { Modal } from '@ant-design/agentic-ui/Primitives';
+import {
+  Button,
+  CodeFilled,
+  Modal,
+  Switch,
+} from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 import { newEnergyFundContent } from './shared/newEnergyFundContent';
 
@@ -265,7 +269,7 @@ export default () => {
   return (
     <div
       style={{
-        padding: 64,
+        padding: 'clamp(4px, 2vw, 16px)',
         display: 'flex',
         flexDirection: 'column',
         gap: 24,
@@ -302,39 +306,39 @@ export default () => {
             <div
               key={index}
               style={{
-                padding: 24,
+                padding: 'clamp(8px, 3vw, 24px)',
                 borderRadius: 24,
                 backgroundColor: '#fff',
-                margin: '20px auto',
+                margin: '0 auto',
                 width: '100%',
                 position: 'relative',
               }}
             >
               <div
                 style={{
-                  position: 'absolute',
-                  top: 14,
-                  right: 24,
                   display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'flex-end',
                   gap: 8,
-                  zIndex: 999,
+                  marginBottom: 12,
                 }}
               >
-                <div
-                  onClick={() => {
-                    setTypewriter(!typewriter);
+                <label
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6,
                   }}
                 >
-                  {typewriter ? 'typewriter' : ''}
-                </div>
-                <a
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSourceText('## ' + item);
-                  }}
-                >
-                  <CodeFilled />
-                </a>
+                  打字机效果
+                  <Switch checked={typewriter} onChange={setTypewriter} />
+                </label>
+                <Button
+                  size="small"
+                  aria-label="查看源码"
+                  onClick={() => setSourceText('## ' + item)}
+                  icon={<CodeFilled />}
+                />
               </div>
               <MarkdownEditor
                 toc={false}

@@ -207,6 +207,13 @@ export function dumiDemoPlugin() {
       node.name = 'DemoCard';
       node.attributes = [
         strAttr('demoId', demoId),
+        strAttr(
+          'sourcePath',
+          path
+            .relative(path.resolve(__dirname, '..'), srcAbs)
+            .split(path.sep)
+            .join('/'),
+        ),
         exprAttr('height', String(height ?? 480)),
         ...(attrs.background ? [strAttr('background', attrs.background)] : []),
         ...(attrs.title ? [strAttr('title', attrs.title)] : []),

@@ -37,5 +37,5 @@ test('独立打开示例保留交互且不渲染站点顶栏', async ({ page }) 
     .getByRole('button', { name: `选择建议：${suggestion}` })
     .first()
     .click();
-  await expect(page.getByRole('alert')).toContainText(suggestion);
+  await expect(page.getByRole('status')).toContainText(suggestion);
 });

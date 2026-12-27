@@ -1,11 +1,5 @@
 import '@testing-library/jest-dom';
-import {
-  act,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { Editor, Node, Transforms } from 'slate';
@@ -259,10 +253,6 @@ describe('BubbleList readonly Markdown runtime', () => {
       document.querySelector('[data-slate-editor]'),
     ).not.toBeInTheDocument();
     await user.unhover(footnote);
-    const popup = document.querySelector('.ant-popover')!;
-    await waitFor(() => expect(popup.className).toContain('leave-active'));
-    fireEvent.animationEnd(popup);
-    fireEvent.transitionEnd(popup);
     await waitFor(() =>
       expect(screen.getAllByTestId('markdown-renderer')).toHaveLength(1),
     );

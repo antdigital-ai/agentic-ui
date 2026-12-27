@@ -135,3 +135,255 @@ body {
   text-align: center;
   border-block-start: 1px solid var(--rp-c-divider-light);
 }
+
+/* Keep more space for interactive examples at desktop and tablet widths. */
+html:root {
+  --rp-sidebar-width: 252px;
+  --rp-sidebar-padding: 16px;
+  --rp-outline-width: 216px;
+  --rp-content-padding-x: clamp(24px, 3vw, 52px);
+  --rp-content-padding-y: 36px;
+  --rp-content-max-width: 1080px;
+  --rp-c-brand: #3758d9;
+  --rp-c-brand-light: #edf2ff;
+  --rp-c-text-1: #182237;
+  --rp-c-text-2: #526178;
+  --rp-c-divider-light: #e3e8f0;
+  --site-muted: #f7f9fc;
+}
+html.dark:root {
+  --rp-c-brand: #98b4ff;
+  --rp-c-brand-light: #253454;
+  --rp-c-text-1: #edf1fa;
+  --rp-c-text-2: #b2bed0;
+  --rp-c-divider-light: #303949;
+  --site-muted: #191f2b;
+  --demo-card-meta-bg: #191f2b;
+  --demo-card-border: #343e51;
+}
+.rp-nav .rp-nav__title__link::after {
+  content: 'Agentic UI';
+  white-space: nowrap;
+  font:
+    720 20px/1 system-ui,
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+.rp-nav .rp-nav-menu__item--active {
+  font-weight: 600;
+}
+html .rp-search-button {
+  background: var(--site-muted);
+  border-color: var(--rp-c-divider-light);
+  border-radius: 10px;
+}
+html .rp-doc-layout__sidebar {
+  background: var(--site-muted);
+  scrollbar-width: thin;
+}
+.rp-doc-layout__sidebar .rp-sidebar-item {
+  border-radius: 7px;
+  min-height: 34px;
+  height: auto;
+  overflow-wrap: anywhere;
+}
+.rp-doc-layout__sidebar .rp-sidebar-item--active {
+  background: var(--rp-c-brand-light);
+  color: var(--rp-c-brand);
+  font-weight: 600;
+}
+.rp-doc-layout__sidebar .rp-sidebar-item__left {
+  min-width: 0;
+}
+.rp-doc-layout__sidebar .rp-sidebar-item__left .rp-doc {
+  white-space: normal;
+  line-height: 1.5;
+}
+
+.rp-doc-layout__doc-container .rspress-doc {
+  font-size: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.rp-doc-layout__doc-container .rspress-doc > h1 {
+  font-size: clamp(28px, 2.6vw, 40px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  margin: 0 0 20px;
+}
+.rp-doc-layout__doc-container .rspress-doc > h1 + p {
+  font-size: 17px;
+  color: var(--rp-c-text-2);
+}
+.rp-doc-layout__doc-container .rspress-doc > p {
+  margin: 14px 0;
+  line-height: 1.8;
+}
+.rp-doc-layout__doc-container .rspress-doc > h2 {
+  margin: 36px 0 16px;
+  padding-top: 24px;
+  font-size: 24px;
+  line-height: 1.4;
+}
+.rp-doc-layout__doc-container .rspress-doc > h3 {
+  margin: 28px 0 14px;
+  font-size: 19px;
+}
+.rp-doc-layout__doc-container .rp-table-scroll-container {
+  border-radius: 10px;
+  max-width: 100%;
+  overflow: auto;
+}
+.rp-doc-layout__doc-container .rspress-doc table {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.rp-doc-layout__doc-container .rspress-doc th {
+  background: var(--site-muted);
+  white-space: nowrap;
+  text-align: start;
+}
+.rp-doc-layout__doc-container .rspress-doc td {
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+.rp-doc-layout__doc-container .rspress-doc td:first-child {
+  min-width: 7em;
+}
+.rp-doc-layout__doc-container .rspress-doc td:nth-child(2) {
+  min-width: 10em;
+}
+.rspress-doc .demo-card {
+  border-radius: 14px;
+  box-shadow: 0 4px 16px #1b386408;
+  margin-block: 18px 32px;
+}
+.demo-card__meta {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--site-muted);
+}
+.demo-card__desc {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.demo-card__meta .demo-card__desc h5 {
+  margin: 0;
+  line-height: 1.5;
+}
+.demo-card__meta .demo-card__open,
+.demo-card__meta .demo-card__action {
+  background: transparent;
+  color: var(--rp-c-text-2);
+  text-decoration: none;
+  line-height: 22px;
+  font-weight: 500;
+  font-size: 13px;
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 7px;
+}
+.demo-card__meta .demo-card__action {
+  background: var(--rp-c-brand-light);
+  color: var(--rp-c-brand);
+}
+.demo-card__meta .demo-card__open:hover {
+  color: var(--rp-c-brand);
+}
+.demo-card__source {
+  display: grid;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1080px) {
+  html:root {
+    --rp-sidebar-width: 220px;
+    --rp-sidebar-padding: 12px;
+  }
+  .rp-nav .rp-nav__right {
+    gap: 12px;
+  }
+  .rp-nav .rp-nav-menu {
+    gap: 16px;
+  }
+}
+@media (max-width: 768px) {
+  html:root {
+    --rp-sidebar-width: min(300px, 86vw);
+    --rp-content-padding-x: 16px;
+    --rp-content-padding-y: 24px;
+  }
+  .rp-doc-layout__doc-container .rspress-doc > h1 {
+    margin-bottom: 14px;
+  }
+  .rp-doc-layout__doc-container .rspress-doc > h1 + p {
+    font-size: 16px;
+  }
+  .rp-doc-layout__doc-container .rspress-doc > h2 {
+    font-size: 21px;
+    margin-top: 24px;
+    padding-top: 18px;
+  }
+  .rp-doc-layout__doc-container .rspress-doc > h3 {
+    font-size: 18px;
+  }
+  .demo-card__meta {
+    padding: 8px;
+    gap: 4px;
+  }
+  .demo-card__meta .demo-card__desc {
+    flex-basis: 100%;
+    padding: 4px;
+  }
+  .rspress-doc .demo-card {
+    border-radius: 10px;
+    margin-block: 14px 22px;
+  }
+}
+
+.rp-doc-layout__doc-container .rspress-doc > h2:first-of-type::before {
+  content: none;
+}
+.rp-doc-layout__doc-container .rspress-doc > h2 {
+  padding-top: 0;
+}
+.rp-doc-layout__doc-container .rspress-doc > :is(h1, h2, h3, h4, h5, h6) {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.rp-doc-layout__doc-container .rspress-doc :not(pre) > code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html.dark .agentic-home-fullscreen section .hero-heading button {
+  border-color: #667290;
+  background-color: #303956;
+}
+
+.rp-prev-next-page .rp-prev-next-page__item {
+  min-width: 0;
+  max-width: 100%;
+}
+.rp-prev-next-page .rp-prev-next-page__item__title {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.rp-prev-next-page .rp-prev-next-page__item__title svg {
+  flex-shrink: 0;
+}
+@media (max-width: 480px) {
+  .rp-doc-footer .rp-prev-next-page {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .rp-prev-next-page .rp-prev-next-page__item {
+    background: var(--site-muted);
+  }
+  .rp-prev-next-page .rp-prev-next-page__placeholder {
+    display: none;
+  }
+}

@@ -111,6 +111,8 @@ function Text({
   ...props
 }: TextProps): React.ReactElement {
   const { cls, token } = useBase('typography');
+  const rows = typeof ellipsis === 'object' ? ellipsis.rows : undefined;
+  const tooltip = typeof ellipsis === 'object' ? ellipsis.tooltip : undefined;
   const Tag = level ? 'h' + level : code ? 'code' : strong ? 'strong' : 'span';
   const color =
     type === 'secondary'
@@ -124,6 +126,7 @@ function Text({
     Tag,
     {
       ...props,
+      title: typeof tooltip === 'string' ? tooltip : undefined,
       className: classNames(cls, className),
       style: {
         color: color ?? token.colorText,
@@ -141,8 +144,15 @@ function Text({
           : {}),
         ...(ellipsis
           ? {
-              display: 'block',
-              whiteSpace: 'nowrap',
+              ...(rows && rows > 1
+                ? {
+                    display: '-webkit-box',
+                    WebkitLineClamp: rows,
+                    WebkitBoxOrient: 'vertical',
+                    whiteSpace: 'normal',
+                    overflowWrap: 'anywhere',
+                  }
+                : { display: 'block', whiteSpace: 'nowrap' }),
               textOverflow: 'ellipsis',
               overflow: 'hidden',
             }
@@ -280,6 +290,7 @@ export function Card({
   variant,
   size,
   hoverable,
+  className,
   onClick,
 }: Base & {
   title?: Node;
@@ -292,9 +303,11 @@ export function Card({
   const { cls, token } = useBase('card');
   return (
     <div
-      className={cls}
+      className={classNames(cls, className)}
       onClick={onClick}
       style={{
+        minWidth: 0,
+        boxSizing: 'border-box',
         cursor: hoverable ? 'pointer' : undefined,
         background: token.colorBgContainer,
         color: token.colorText,
@@ -310,7 +323,10 @@ export function Card({
         <Flex
           justify="space-between"
           align="center"
+          wrap
+          gap={8}
           style={{
+            overflowWrap: 'anywhere',
             padding: size === 'small' ? '10px 12px' : '14px 24px',
             borderBottom: '1px solid ' + token.colorBorderSecondary,
             ...styles?.header,
@@ -466,8 +482,8 @@ export function Alert({
         ...style,
       }}
     >
-      {showIcon ? 'ⓘ ' : null}
-      {message}
+      {showIcon && <span aria-hidden="true">ⓘ </span>}
+      <span>{message}</span>
       {description && <div>{description}</div>}
       {closable && (
         <button

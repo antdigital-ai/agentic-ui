@@ -3,7 +3,12 @@ import {
   SchemaRenderer,
   validator,
 } from '@ant-design/agentic-ui';
-import { Button, Input, message, Spin } from '@ant-design/agentic-ui/Primitives';
+import {
+  Button,
+  Input,
+  message,
+  Spin,
+} from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useState } from 'react';
 
 const { TextArea } = Input;
@@ -106,7 +111,7 @@ const SchemaJsonEditor: React.FC = () => {
       </div>
 
       <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
-        <div style={{ flex: '1 1 400px', minWidth: '350px' }}>
+        <div style={{ flex: '1 1 400px', minWidth: 0 }}>
           <div style={{ marginBottom: '8px', fontWeight: 'bold' }}>
             Schema JSON:
           </div>
@@ -129,7 +134,7 @@ const SchemaJsonEditor: React.FC = () => {
           )}
         </div>
 
-        <div style={{ flex: '1 1 400px', minWidth: '350px' }}>
+        <div style={{ flex: '1 1 400px', minWidth: 0 }}>
           <div style={{ marginBottom: '8px', fontWeight: 'bold' }}>
             渲染结果:
           </div>

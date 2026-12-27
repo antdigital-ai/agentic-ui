@@ -3,6 +3,35 @@ import { Card } from '@ant-design/agentic-ui/Primitives';
 import React from 'react';
 import { newEnergyFundContent } from './shared/newEnergyFundContent';
 
+// Only decorate the outer block. Table cells and list items can contain paragraphs.
+const InCard = React.createContext(false);
+function BlockCard({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  const nested = React.useContext(InCard);
+  if (nested) return <>{children}</>;
+  return (
+    <InCard.Provider value={true}>
+      <Card
+        title={title}
+        extra={
+          <a href="/components/api/" target="_blank" rel="noreferrer">
+            查看 API
+          </a>
+        }
+        style={{ marginBottom: 24 }}
+        size="small"
+      >
+        {children}
+      </Card>
+    </InCard.Provider>
+  );
+}
+
 export default () => {
   return (
     <div>
@@ -19,16 +48,7 @@ export default () => {
             props.element.type !== 'card-after'
           ) {
             return (
-              <Card
-                title={props.element.type}
-                extra={<a href="#">More</a>}
-                style={{
-                  marginBottom: 24,
-                }}
-                hoverable
-              >
-                {defaultDom}
-              </Card>
+              <BlockCard title={props.element.type}>{defaultDom}</BlockCard>
             );
           }
           return defaultDom as React.ReactElement;

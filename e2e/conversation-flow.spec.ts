@@ -568,10 +568,7 @@ test('窄屏中头像、进度和工具行保持尺寸，附件避开用户操�
   }
   await matrix.getByRole('button', { name: /整轮状态/ }).click();
   const variant = matrix.getByRole('combobox', { name: '组件变体' });
-  await variant.focus();
-  await variant.press('ArrowDown');
-  await variant.press('ArrowDown');
-  await variant.press('Enter');
+  await variant.selectOption({ label: '文件附件' });
   const file = preview.getByTestId('file-view-file-list');
   await expect(file).toBeVisible();
   await preview.locator('[data-user=true]').hover();

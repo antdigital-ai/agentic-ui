@@ -4,7 +4,7 @@ import { styled } from 'styled-components';
 export const CarouselContainer = styled.div`
   position: relative;
   --carousel-card-height: 660px;
-  background: white;
+  background: var(--rp-c-bg, white);
   padding-block: 32px 48px;
   overflow: hidden;
 
@@ -20,7 +20,7 @@ export const StickyContainer = styled.div`
   flex-direction: column;
   align-items: center;
   gap: 16px;
-  background: rgba(249, 250, 251, 0.3);
+  background: transparent;
   /* 确保整个容器在分隔线之上 */
   z-index: 10;
   isolation: isolate;
@@ -37,6 +37,12 @@ export const NavigationMenu = styled.div`
   justify-content: center;
   gap: 8px;
   flex-wrap: wrap;
+  @media (max-width: 767px) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 0 14px;
+  }
 
   @media (min-width: 768px) {
     gap: 16px;
@@ -61,10 +67,11 @@ export const NavButton = styled.button<{ $isActive: boolean }>`
   }
 
   color: ${(props) =>
-    props.$isActive ? '#14161C' : 'rgba(84, 93, 109, 0.65)'};
+    props.$isActive ? 'var(--rp-c-text-1)' : 'var(--rp-c-text-2)'};
 
   &:hover {
-    color: ${(props) => (props.$isActive ? '#14161C' : '#343a45')};
+    color: ${(props) =>
+      props.$isActive ? 'var(--rp-c-text-1)' : 'var(--rp-c-brand)'};
   }
 
   &:focus-visible {
@@ -73,7 +80,7 @@ export const NavButton = styled.button<{ $isActive: boolean }>`
   }
 
   @media (max-width: 767px) {
-    padding-inline: 12px;
+    padding-inline: 2px;
     font-size: 14px;
   }
 `;

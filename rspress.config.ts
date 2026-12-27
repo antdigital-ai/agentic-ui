@@ -10,8 +10,7 @@ export const docsRoot = 'docs';
 export default defineConfig({
   root: docsRoot,
   title: 'Agentic UI',
-  description:
-    '基于 React 与 Ant Design 的智能体 UI 组件库：多步推理可视化、工具调用展示、任务执行协同',
+  description: '面向智能体的 React 组件库，支持流式对话、工具调用与任务协作',
   icon: 'https://mdn.alipayobjects.com/huamei_ptjqan/afts/img/A*ObqVQoMht3oAAAAARuAAAAgAekN6AQ/original',
   lang: 'zh',
   outDir: 'doc_build',
@@ -107,7 +106,7 @@ export default defineConfig({
       {
         icon: 'github',
         mode: 'link',
-        content: 'https://github.com/ant-design/agentic-ui',
+        content: 'https://github.com/antdigital-ai/agentic-ui',
       },
     ],
     footer: {

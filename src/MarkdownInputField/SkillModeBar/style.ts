@@ -14,6 +14,7 @@ const genStyle: GenStyleFn<'SkillModeBar'> = (token) => {
       // 使用 grid-template-rows 0fr↔1fr 实现"任意高度"过渡。
       display: 'grid',
       gridTemplateRows: '1fr',
+      gridTemplateColumns: 'minmax(0,1fr)',
       opacity: 1,
       transition:
         'grid-template-rows 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.3s cubic-bezier(0.25, 0.1, 0.25, 1)',
@@ -54,6 +55,8 @@ const genStyle: GenStyleFn<'SkillModeBar'> = (token) => {
 
     [`${token.componentCls}-title`]: {
       flex: 1,
+      minWidth: 0,
+      overflowWrap: 'anywhere',
       font: 'var(--font-text-h5-base)',
       letterSpacing: 'var(--letter-spacing-h5-base, normal)',
       color: 'var(--color-primary-control-fill-primary)',
@@ -61,6 +64,7 @@ const genStyle: GenStyleFn<'SkillModeBar'> = (token) => {
     },
 
     [`${token.componentCls}-right`]: {
+      flexShrink: 0,
       font: 'var(--font-text-body-sm)',
       letterSpacing: 'var(--letter-spacing-body-sm, normal)',
       color: 'var(--color-gray-text-secondary)',

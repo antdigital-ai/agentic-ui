@@ -9,13 +9,69 @@ import {
   Image,
   Input,
   Modal,
+  Radio,
   Segmented,
+  Select,
   theme,
   Tree,
 } from '..';
 import { genStyleHooks } from '../../Hooks/useStyle';
 import { compileStyles, Keyframes } from '../css';
 describe('independent primitives', () => {
+  it('filters a single combobox and restores its label on Escape', () => {
+    const change = vi.fn();
+    render(
+      <Select
+        showSearch
+        aria-label="Pick"
+        onChange={change}
+        options={[
+          { value: 1, label: 'one' },
+          { value: 2, label: 'other', disabled: true },
+          { value: 3, label: 'omega' },
+        ]}
+      />,
+    );
+    const input = screen.getByRole('combobox', { name: 'Pick' });
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: 'o' } });
+    fireEvent.keyDown(input, { key: 'ArrowDown' });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(input).toHaveValue('omega');
+    expect(change).toHaveBeenCalledWith(
+      3,
+      expect.objectContaining({ label: 'omega' }),
+    );
+    expect(screen.queryByRole('listbox')).toBeNull();
+    fireEvent.change(input, { target: { value: 'on' } });
+    expect(screen.getAllByRole('option')).toHaveLength(1);
+    fireEvent.keyDown(input, { key: 'Escape' });
+    expect(input).toHaveValue('omega');
+    expect(change).toHaveBeenCalledTimes(1);
+  });
+
+  it('groups native radio buttons without combining independent groups', () => {
+    const change = vi.fn();
+    render(
+      <>
+        <Radio.Group buttonStyle="solid" value="one" onChange={change}>
+          <Radio.Button value="one">First</Radio.Button>
+          <Radio.Button value="two">Second</Radio.Button>
+        </Radio.Group>
+        <Radio.Group value="one">
+          <Radio.Button value="one">Other</Radio.Button>
+        </Radio.Group>
+      </>,
+    );
+    const [first, second, other] = screen.getAllByRole('radio');
+    expect(first).toBeChecked();
+    expect(other).toBeChecked();
+    expect(first.getAttribute('name')).toBe(second.getAttribute('name'));
+    expect(first.getAttribute('name')).not.toBe(other.getAttribute('name'));
+    fireEvent.click(second);
+    expect(change).toHaveBeenCalledOnce();
+  });
+
   it('navigates only previewable images and supports keyboard controls', () => {
     render(
       <Image.PreviewGroup>

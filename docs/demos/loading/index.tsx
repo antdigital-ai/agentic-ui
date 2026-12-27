@@ -119,7 +119,8 @@ export default () => {
           gap: 8,
           width: '100%',
           paddingBlock: 16,
-          marginInline: -24,
+          flexWrap: 'wrap',
+          justifyContent: 'center',
         }}
       >
         <DemoCard title="loading" description="默认">
@@ -137,7 +138,8 @@ export default () => {
       <div
         style={{
           display: 'flex',
-          gap: 83,
+          gap: 'clamp(12px,10vw,83px)',
+          flexWrap: 'wrap',
           alignItems: 'center',
           width: '100%',
           paddingBlock: 16,

@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 export interface DemoCardProps {
   /** demo 稳定 ID（对应 /~demos/<demoId> 路由） */
   demoId: string;
+  sourcePath?: string;
   /** iframe 高度（dumi 的 iframe=540 语义） */
   height?: number;
   /** demo 容器背景，如 var(--main-bg-color) */
@@ -46,19 +47,58 @@ function useNearViewport() {
  */
 export function DemoCard({
   demoId,
+  sourcePath,
   height = 480,
   background = DEFAULT_DEMO_BG,
   title,
   description,
 }: DemoCardProps) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [previewHeight, setPreviewHeight] = useState(height);
   const [showSource, setShowSource] = useState(false);
   const { containerRef, isNearViewport } = useNearViewport();
 
+  // Chart legends, filters and statistics can exceed the requested plot height.
+  // Leave interactive workspaces and editors at their authored viewport size.
+  useEffect(() => {
+    const iframe = frame.current;
+    if (
+      !iframe ||
+      !sourcePath?.startsWith('docs/demos/charts/') ||
+      typeof ResizeObserver === 'undefined'
+    )
+      return;
+    let observer: ResizeObserver | undefined;
+    const observe = () => {
+      observer?.disconnect();
+      const body = iframe.contentDocument?.body;
+      if (!body) return;
+      observer = new ResizeObserver(() => {
+        const measured = Math.ceil(body.getBoundingClientRect().height);
+        if (measured > 0)
+          setPreviewHeight(
+            Math.min(Math.max(height, measured), Math.max(height, 1000)),
+          );
+      });
+      observer.observe(body);
+    };
+    iframe.addEventListener('load', observe);
+    observe();
+    return () => {
+      iframe.removeEventListener('load', observe);
+      observer?.disconnect();
+    };
+  }, [isNearViewport, sourcePath, height]);
+
   return (
     <section ref={containerRef} className="demo-card" data-demo-id={demoId}>
-      <div className="demo-card__canvas" style={{ background, height }}>
+      <div
+        className="demo-card__canvas"
+        style={{ background, height: previewHeight }}
+      >
         {isNearViewport && (
           <iframe
+            ref={frame}
             src={`/~demos/${demoId}`}
             title={title ?? demoId}
             data-demo-frame={demoId}
@@ -71,12 +111,22 @@ export function DemoCard({
           <div className="demo-card__desc">
             {title && (
               <h5>
-                <a href={`#/~demos/${demoId}`}>{title}</a>
+                <a href={`/~demos/${demoId}`} target="_blank" rel="noreferrer">
+                  {title}
+                </a>
               </h5>
             )}
             {description && <p>{description}</p>}
           </div>
         )}
+        <a
+          className="demo-card__open"
+          href={`/~demos/${demoId}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          独立预览 ↗
+        </a>
         <button
           type="button"
           className="demo-card__action"
@@ -89,6 +139,15 @@ export function DemoCard({
       </div>
       {showSource && (
         <div className="demo-card__source">
+          {sourcePath && (
+            <a
+              href={`https://github.com/antdigital-ai/agentic-ui/blob/main/${sourcePath}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {sourcePath}
+            </a>
+          )}
           <a href={`/~demos/${demoId}`} target="_blank" rel="noreferrer">
             在新窗口打开该示例（源码见 docs/demos）
           </a>

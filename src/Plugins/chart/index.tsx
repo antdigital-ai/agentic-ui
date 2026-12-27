@@ -8,6 +8,7 @@ import { DragHandle } from '../../MarkdownEditor/editor/tools/DragHandle';
 import { useMEditor } from '../../MarkdownEditor/hooks/editor';
 import { ChartRender } from './ChartRender';
 import { sortChartDataRowsByXField } from './utils';
+import { chartColumns, chartGrid } from './utils/chartGrid';
 
 /**
  * @fileoverview 图表插件主入口文件
@@ -368,9 +369,7 @@ export const ChartElement = (props: RenderElementProps) => {
       if (width === previousWidth) return;
       previousWidth = width;
       setMinWidth(width);
-      setColumnLength(
-        Math.max(1, Math.min(Math.floor(width / 256), config.length)),
-      );
+      setColumnLength(chartColumns(width, Math.min(4, config.length)));
     };
 
     updateWidth();
@@ -430,6 +429,7 @@ export const ChartElement = (props: RenderElementProps) => {
                   columnLength={columnLength}
                   onColumnLengthChange={setColumnLength}
                   isChartList
+                  maxColumns={chartColumns(minWidth, 4)}
                   config={{
                     height,
                     x,
@@ -482,14 +482,8 @@ export const ChartElement = (props: RenderElementProps) => {
                 <div
                   key={`${index}-${subIndex}`}
                   style={{
-                    margin: 'auto',
                     minWidth: 0,
-                    width:
-                      columnLength === 1
-                        ? '100%'
-                        : `calc(${100 / columnLength}% - 8px)`,
-                    maxWidth: '100%',
-                    flex: 1,
+                    width: '100%',
                     userSelect: 'none',
                   }}
                   contentEditable={false}
@@ -505,14 +499,8 @@ export const ChartElement = (props: RenderElementProps) => {
               contentEditable={false}
               style={{
                 userSelect: 'none',
-                margin: 'auto',
                 minWidth: 0,
-                width:
-                  columnLength === 1
-                    ? '100%'
-                    : `calc(${100 / columnLength}% - 8px)`,
-                maxWidth: '100%',
-                flex: 1,
+                width: '100%',
               }}
               onClick={(e) => {
                 e.stopPropagation();
@@ -581,13 +569,11 @@ export const ChartElement = (props: RenderElementProps) => {
               {children}
             </div>
             <div
+              data-chart-grid
               style={{
                 position: 'relative',
                 zIndex: 1,
-                display: 'flex',
-                flexWrap: 'wrap',
-                flexDirection: minWidth < 400 ? 'column' : 'row',
-                gap: 8,
+                ...chartGrid(minWidth, columnLength),
                 userSelect: 'none',
               }}
               contentEditable={false}

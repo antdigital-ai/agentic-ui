@@ -455,7 +455,7 @@ describe('ChartElement', () => {
 
       const chartNode = screen.getByTestId('chart-render');
       const chartLayer = chartNode.closest(
-        'div[style*="flex-wrap: wrap"]',
+        '[data-chart-grid]',
       ) as HTMLDivElement | null;
       expect(chartLayer).toBeInTheDocument();
       expect(chartLayer).toHaveStyle('position: relative');

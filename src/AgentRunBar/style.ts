@@ -54,7 +54,9 @@ const genStyle: GenStyleFn<'AgentRunBar'> = (token) => {
       minWidth: 'min(398px, 100%)',
       width: 'max-content',
       maxWidth: 'min(800px,100%)',
-      height: 58,
+      minHeight: 58,
+      flexWrap: 'wrap',
+      rowGap: 8,
       padding: 8,
       gap: 12,
       zIndex: 2,
@@ -106,7 +108,7 @@ const genStyle: GenStyleFn<'AgentRunBar'> = (token) => {
         fontSize,
         lineHeight: '20px',
         color: colorText,
-        flex: 1,
+        flex: '1 1 180px',
         minWidth: 0,
       },
 
@@ -114,7 +116,8 @@ const genStyle: GenStyleFn<'AgentRunBar'> = (token) => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        marginRight: 20,
+        flexShrink: 0,
+        marginInlineEnd: 4,
         width: 40,
         height: 40,
       },
@@ -158,6 +161,9 @@ const genStyle: GenStyleFn<'AgentRunBar'> = (token) => {
       },
 
       '&-button-wrapper': {
+        marginInlineStart: 'auto',
+        maxWidth: '100%',
+        flexWrap: 'wrap',
         display: 'flex',
         alignItems: 'center',
         gap: 8,
@@ -230,7 +236,7 @@ const genStyle: GenStyleFn<'AgentRunBar'> = (token) => {
     // Simple variant
     [`${componentCls}${componentCls}-simple`]: {
       width: '100%',
-      height: 39,
+      minHeight: 39,
       padding: '8px 12px',
       borderRadius: 8,
 

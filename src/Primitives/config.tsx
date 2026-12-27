@@ -172,10 +172,11 @@ export const theme = {
   darkAlgorithm,
   defaultAlgorithm: () => defaults,
   useToken() {
-    const { token, theme } = React.useContext(ConfigContext);
+    const { token = defaults, theme } = React.useContext(ConfigContext);
     return { token, theme, hashId: '' };
   },
 };
 export function useConfig() {
-  return React.useContext(ConfigContext);
+  const config = React.useContext(ConfigContext);
+  return config.token ? config : { ...config, token: defaults };
 }

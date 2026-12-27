@@ -80,7 +80,7 @@ const sampleSchema = {
         padding: 2rem;
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
         color: white;
-        width: 280px;
+        width: min(280px, calc(100vw - 4rem));
         position: relative;
         overflow: hidden;
     ">

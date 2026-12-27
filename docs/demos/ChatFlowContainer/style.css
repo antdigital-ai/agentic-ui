@@ -5,6 +5,7 @@
 }
 
 .chat-flow-demo {
+  position: relative;
   min-height: 520px;
   height: 640px;
   max-width: 100%;
@@ -35,9 +36,28 @@
   display: none;
 }
 
+.chat-flow-demo__dismiss {
+  display: none;
+}
 @media (max-width: 640px) {
+  .chat-flow-demo__sidebar:not(.collapsed) .chat-flow-demo__dismiss {
+    display: block;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    padding: 8px 0;
+    cursor: pointer;
+  }
   .chat-flow-demo__sidebar {
-    flex-basis: 45%;
-    max-width: 45%;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 110;
+    max-width: 78%;
+    background: var(--color-gray-bg-page-light);
+    overflow-y: auto;
+  }
+  .chat-flow-demo__sidebar:not(.collapsed) {
+    box-shadow: 6px 0 24px rgba(0, 16, 48, 0.14);
   }
 }

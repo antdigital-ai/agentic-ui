@@ -51,7 +51,7 @@ describe('Workspace index branches', () => {
       </Workspace>,
     );
     const segmented = screen.getByTestId('workspace-segmented');
-    const options = segmented.querySelectorAll('label');
+    const options = segmented.querySelectorAll('[role=radio]');
     if (options.length >= 2) {
       fireEvent.click(options[1]);
       expect(onTabChange).toHaveBeenCalled();
@@ -162,7 +162,7 @@ describe('Workspace index branches', () => {
     );
     expect(screen.getByTestId('file-panel')).toHaveTextContent('file-0');
     const segmented = screen.getByTestId('workspace-segmented');
-    const options = segmented.querySelectorAll('label');
+    const options = segmented.querySelectorAll('[role=radio]');
     if (options.length >= 2) {
       fireEvent.click(options[1]);
       fireEvent.click(options[0]);
@@ -179,7 +179,7 @@ describe('Workspace index branches', () => {
     );
     expect(screen.getByTestId('file-panel')).toHaveTextContent('file-0');
     const segmented = screen.getByTestId('workspace-segmented');
-    const options = segmented.querySelectorAll('label');
+    const options = segmented.querySelectorAll('[role=radio]');
     if (options.length >= 2) {
       fireEvent.click(options[1]);
       fireEvent.click(options[0]);
@@ -195,7 +195,9 @@ describe('Workspace index branches', () => {
       </Workspace>,
     );
     fireEvent.click(
-      screen.getByTestId('workspace-segmented').querySelectorAll('label')[0],
+      screen
+        .getByTestId('workspace-segmented')
+        .querySelectorAll('[role=radio]')[0],
     );
     expect(screen.getByTestId('file-tree-panel')).toBeInTheDocument();
   });

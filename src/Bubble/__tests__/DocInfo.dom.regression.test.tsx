@@ -77,12 +77,6 @@ describe('DocInfoList DOM lifecycle', () => {
     await user.hover(row);
     expect(await screen.findByTestId('reference-preview')).toBeInTheDocument();
     await user.unhover(row);
-    const popup = screen
-      .getByTestId('reference-preview')
-      .closest('.ant-popover')!;
-    await waitFor(() => expect(popup.className).toContain('leave-active'));
-    fireEvent.animationEnd(popup);
-    fireEvent.transitionEnd(popup);
     await waitFor(() =>
       expect(screen.queryByTestId('reference-preview')).not.toBeInTheDocument(),
     );

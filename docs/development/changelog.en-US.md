@@ -11,7 +11,12 @@ group:
 
 ## Unreleased
 
+- Documentation and primitives
+  - 💄 Redesigned the homepage, navigation and demo area. Chart previews adapt to their content and page links stack on narrow screens.
+  - 🐞 Fixed layout and keyboard interactions for searchable selects, radio groups, attachments, chat actions and editor toolbars.
+
 - Charts
+  - 🐞 Grouped charts now wrap to fit their container. Use the keyboard to switch chart types or choose a column count that fits.
   - 🆕 Use arrow keys to explore line, area, bar, histogram, box plot, funnel, radar and scatter charts. Press Home or End to jump to the first or last point and Escape to dismiss the tooltip.
   - 💄 Improved toolbar, statistic and legend layout on narrow screens, increased dark theme contrast and kept scatter and radar tooltips inside the viewport.
 

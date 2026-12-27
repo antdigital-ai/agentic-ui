@@ -264,6 +264,7 @@ const genStyle: GenStyleFn<'ToolUseBarThink'> = (token) => {
         '&-light': {
           borderLeft: '1px solid var(--color-gray-border-light)',
           paddingLeft: 12,
+          width: 'calc(100% - 16px)',
           marginLeft: 16,
           marginTop: -10,
           backdropFilter: LIGHT_MODE_BACKDROP_FILTER,

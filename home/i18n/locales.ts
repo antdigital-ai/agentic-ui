@@ -49,6 +49,14 @@ export const siteZhCN = {
     badge: '蚂蚁数科一站式企业 Agent 应用',
     title: '让模糊，变精准',
     startButton: '开始使用',
+    subtitle: '面向智能体的 React 组件库',
+    description: '从流式对话到工具审批，用户能看见进度，也能参与决策。',
+    explore: '探索组件',
+    entries: [
+      ['对话气泡', '呈现流式回答、引用与附件'],
+      ['工具调用', '查看执行状态，批准或拒绝请求'],
+      ['交互图表', '筛选指标，逐点对比多组数据'],
+    ],
   },
   nav: {
     home: '首页',
@@ -562,6 +570,15 @@ export const siteEnUS: SiteMessages = {
     badge: 'One-stop Enterprise Agent Applications by Ant Digital',
     title: 'From Ambiguity to Precision',
     startButton: 'Get Started',
+    subtitle: 'React components for AI agents',
+    description:
+      'Stream responses, track progress and let users approve tool calls.',
+    explore: 'Explore components',
+    entries: [
+      ['Conversation', 'Stream replies with sources and files'],
+      ['Tool calls', 'Review requests and approve actions'],
+      ['Charts', 'Filter and compare data point by point'],
+    ],
   },
   nav: {
     home: 'Home',

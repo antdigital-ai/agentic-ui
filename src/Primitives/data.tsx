@@ -386,7 +386,13 @@ export interface AnchorProps extends Base {
   targetOffset?: number;
   getContainer?: () => HTMLElement | Window;
 }
-export function Anchor({ items, offsetTop, style, onClick }: AnchorProps) {
+export function Anchor({
+  items,
+  offsetTop,
+  style,
+  onClick,
+  className,
+}: AnchorProps) {
   const { cls } = useBase('anchor');
   function links(nodes: AnchorItem[]): Node {
     return nodes.map((item) => (
@@ -408,7 +414,10 @@ export function Anchor({ items, offsetTop, style, onClick }: AnchorProps) {
     ));
   }
   return (
-    <nav className={cls} style={{ top: offsetTop, ...style }}>
+    <nav
+      className={classNames(cls, cls + '-wrapper', className)}
+      style={{ top: offsetTop, ...style }}
+    >
       {links(items ?? [])}
     </nav>
   );
