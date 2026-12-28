@@ -5,7 +5,7 @@ import {
   BoldOutlined,
   ItalicOutlined,
   StrikethroughOutlined,
-} from '@ant-design/icons';
+} from '../../../../../Primitives/icons';
 import React, { useContext } from 'react';
 import { Editor, Element } from 'slate';
 import { I18nContext } from '../../../../../I18n';

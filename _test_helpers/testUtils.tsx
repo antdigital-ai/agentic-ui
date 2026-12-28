@@ -1,4 +1,4 @@
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../src/Primitives';
 import React from 'react';
 import { I18nProvide } from '../src/I18n';
 

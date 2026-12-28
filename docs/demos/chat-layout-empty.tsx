@@ -3,7 +3,7 @@ import {
   ChatLayout,
   MessageBubbleData,
 } from '@ant-design/agentic-ui';
-import { Button, Input, Tag } from 'antd';
+import { Button, Input, Tag } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const assistantAvatar =

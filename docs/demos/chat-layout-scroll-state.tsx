@@ -5,7 +5,7 @@ import {
   ChatLayoutScrollState,
   MessageBubbleData,
 } from '@ant-design/agentic-ui';
-import { Button } from 'antd';
+import { Button } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 
 const assistantAvatar =

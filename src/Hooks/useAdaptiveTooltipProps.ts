@@ -1,4 +1,4 @@
-import type { TooltipProps } from 'antd';
+import type { TooltipProps } from '../Primitives';
 import { useSyncExternalStore } from 'react';
 import {
   type AdaptiveTooltipKind,

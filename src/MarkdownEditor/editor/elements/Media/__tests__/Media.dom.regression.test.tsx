@@ -76,7 +76,7 @@ describe('media DOM budget', () => {
     },
   );
 
-  it('uses the existing Ant Design preview surface for readonly images', () => {
+  it('uses the local preview surface for readonly images', () => {
     const editorRef = React.createRef<MarkdownEditorInstance>();
     const schema: Elements[] = Array.from({ length: 50 }, (_, index) =>
       EditorUtils.wrapperCardNode({
@@ -160,9 +160,7 @@ describe('media DOM budget', () => {
       });
       const popup = deleteButton.closest('.ant-popover')!;
       fireEvent.mouseLeave(trigger);
-      await waitFor(() => expect(popup.className).toContain('leave-active'));
-      fireEvent.animationEnd(popup);
-      fireEvent.transitionEnd(popup);
+      await waitFor(() => expect(popup).not.toBeInTheDocument());
       await waitFor(() =>
         expect(
           screen.queryByRole('button', { name: /删除|Delete/ }),

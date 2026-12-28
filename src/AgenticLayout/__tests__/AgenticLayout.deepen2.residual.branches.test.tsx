@@ -10,7 +10,7 @@ import {
   render,
   screen,
 } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../Primitives';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AGENTIC_LAYOUT_TEST_ID, AgenticLayout } from '../index';

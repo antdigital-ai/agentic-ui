@@ -21,7 +21,7 @@ export const useChartTheme = (
   return useMemo(() => {
     const isLight = (theme ?? 'light') === 'light';
     const axisTextColor = isLight
-      ? 'rgba(0, 25, 61, 0.3255)'
+      ? 'rgba(21, 40, 66, 0.72)'
       : 'rgba(255, 255, 255, 0.8)';
     const gridColor = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.2)';
 

@@ -6,9 +6,9 @@ import {
   PlayCircleOutlined,
   TableOutlined,
   UnorderedListOutlined,
-} from '@ant-design/icons';
-import { Button, ConfigProvider, Input, Menu, Tabs } from 'antd';
-import { ItemType } from 'antd/es/breadcrumb/Breadcrumb';
+} from '../../../Primitives/icons';
+import { Button, ConfigProvider, Input, Menu, Tabs } from '../../../Primitives';
+import { ItemType } from '../../../Primitives';
 import classNames from 'clsx';
 import isHotkey from 'is-hotkey';
 import React, {

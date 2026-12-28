@@ -1,4 +1,4 @@
-import { Button, Image, Modal, Progress } from 'antd';
+import { Button, Image, Modal, Progress } from '../Primitives';
 import React, { useState } from 'react';
 import type { ToolCall } from '../ToolUseBar';
 import { shouldRenderUrlAsPlainText } from '../Utils/htmlUrlSafety';

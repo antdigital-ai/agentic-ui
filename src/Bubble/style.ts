@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import {
   ChatTokenType,
   CSSInterpolation,
@@ -373,15 +374,21 @@ export function useStyle(
   prefixCls?: string,
   _classNames?: BubbleProps['classNames'],
 ) {
-  return useEditorStyleRegister(`ListItem-${prefixCls}`, (token) => {
-    const proChatToken = {
-      ...token,
-      componentCls: `.${prefixCls}`,
-    };
+  return useEditorStyleRegister(
+    `ListItem-${prefixCls}`,
+    useCallback(
+      (token: ChatTokenType) => {
+        const proChatToken = {
+          ...token,
+          componentCls: `.${prefixCls}`,
+        };
 
-    return [
-      resetComponent(proChatToken),
-      genStyle(proChatToken),
-    ] as CSSInterpolation[];
-  });
+        return [
+          resetComponent(proChatToken),
+          genStyle(proChatToken),
+        ] as CSSInterpolation[];
+      },
+      [prefixCls],
+    ),
+  );
 }

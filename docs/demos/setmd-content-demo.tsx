@@ -6,7 +6,7 @@ import {
   BaseMarkdownEditor,
   MarkdownEditorInstance,
 } from '@ant-design/agentic-ui';
-import { Button, Progress, Space } from 'antd';
+import { Button, Progress, Space } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useRef, useState } from 'react';
 
 const TOTAL_CHAPTERS = 200;

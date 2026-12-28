@@ -1,5 +1,5 @@
 import classNames from 'clsx';
-import { useMergedState } from 'rc-util';
+import { useMergedState } from '../../Primitives/state';
 import React, { memo, useMemo } from 'react';
 import { useRefFunction } from '../../Hooks/useRefFunction';
 import { isNestedControl } from '../isNestedControl';

@@ -8,8 +8,8 @@ import {
   PaperClipOutlined,
   ThunderboltOutlined,
   UserOutlined,
-} from '@ant-design/icons';
-import { List, Tooltip, Typography } from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
+import { List, Tooltip, Typography } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { mockUpload } from './_constants';
 import { logCaughtError } from './_logCaughtError';

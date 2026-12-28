@@ -1,4 +1,4 @@
-import { ConfigProvider, Empty, Segmented, Spin } from 'antd';
+import { ConfigProvider, Empty, Segmented, Spin } from '../../Primitives';
 import classNames from 'clsx';
 import DOMPurify from 'dompurify';
 import React, { useContext, useMemo, useState } from 'react';

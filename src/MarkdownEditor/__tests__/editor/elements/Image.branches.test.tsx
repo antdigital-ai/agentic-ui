@@ -6,7 +6,7 @@ import {
   render,
   screen,
 } from '@testing-library/react';
-import { Modal } from 'antd';
+import { Modal } from '../../../../Primitives';
 import React from 'react';
 import { Transforms } from 'slate';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -76,7 +76,7 @@ vi.mock('slate', async (importOriginal) => {
   };
 });
 
-vi.mock('antd', () => {
+vi.mock('../../../../Primitives', () => {
   const confirm = vi.fn();
   return {
     Image: (props: any) => <img {...props} />,
@@ -96,7 +96,7 @@ vi.mock('antd', () => {
   };
 });
 
-vi.mock('@ant-design/icons', () => ({
+vi.mock('../../../../Primitives/icons', () => ({
   BlockOutlined: () => <span data-testid="icon-block" />,
   DeleteFilled: () => <span data-testid="icon-delete" />,
   LoadingOutlined: () => <span data-testid="icon-loading" />,

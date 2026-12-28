@@ -12,8 +12,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Suggestion } from '../../../../../MarkdownInputField/Suggestion';
 import { TagPopup } from '../../../../editor/elements/TagPopup';
 
-vi.mock('antd', async () => {
-  const actual = await vi.importActual<typeof import('antd')>('antd');
+vi.mock('../../../../../Primitives', async () => {
+  const actual = await vi.importActual<typeof import('../../../../../Primitives')>('../../../../../Primitives');
   return {
     ...actual,
     Dropdown: ({ children, open, onOpenChange, menu, placement }: any) => (

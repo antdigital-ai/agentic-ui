@@ -1,6 +1,6 @@
 import { Workspace } from '@ant-design/agentic-ui';
 import type { FileTreeNode } from '@ant-design/agentic-ui/Workspace/types';
-import { Alert, Typography } from 'antd';
+import { Alert, Typography } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 /**

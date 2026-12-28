@@ -15,6 +15,22 @@ const genStyle: GenStyleFn<'AgenticLayout'> = (token) => {
       '*': {
         boxSizing: 'border-box',
       },
+      '&-stacked': {
+        flexDirection: 'column',
+        overflowY: 'auto',
+        [`> ${token.componentCls}-sidebar-wrapper-right`]: {
+          flexShrink: 0,
+          width: '100%',
+        },
+      },
+      '&&-stacked-left': {
+        [`> ${token.componentCls}-body`]: {
+          flexDirection: 'column',
+          overflowY: 'auto',
+        },
+        [`${token.componentCls}-main`]: { order: -1, minHeight: '100%' },
+        [`${token.componentCls}-sidebar-left`]: { minHeight: '100%' },
+      },
       // 主体内容区域
       [`${token.componentCls}-body`]: {
         display: 'flex',

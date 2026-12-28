@@ -11,6 +11,22 @@ group:
 
 ## Unreleased
 
+- Documentation and primitives
+  - 💄 Redesigned the homepage, navigation and demo area. Chart previews adapt to their content and page links stack on narrow screens.
+  - 🐞 Fixed layout and keyboard interactions for searchable selects, radio groups, attachments, chat actions and editor toolbars.
+
+- Charts
+  - 🐞 Grouped charts now wrap to fit their container. Use the keyboard to switch chart types or choose a column count that fits.
+  - 🆕 Use arrow keys to explore line, area, bar, histogram, box plot, funnel, radar and scatter charts. Press Home or End to jump to the first or last point and Escape to dismiss the tooltip.
+  - 💄 Improved toolbar, statistic and legend layout on narrow screens, increased dark theme contrast and kept scatter and radar tooltips inside the viewport.
+
+- Primitives / AgenticLayout
+  - 🐞 Fixed undersized switch thumbs, wrapping workspace tabs and sidebars squeezing the conversation in narrow containers.
+
+- Primitives / ToolUseBar
+  - 📦 Removed Ant Design, its icons, style engine and rc dependencies. Use the built-in `ConfigProvider` and optionally import `@ant-design/agentic-ui/palette.css`.
+  - 🆕 Added `mapAIToolParts` with custom titles, status, input and output rendering and per-request approval callbacks.
+
 - Bubble / ToolUseBar
   - ⚡️ Reuse unchanged rows when a tool updates in an expanded group. Edit groups show total additions and deletions when available. Mixed groups without a purpose show the call count instead of the first tool's type.
   - 📖 Switch between detailed, balanced and compact views for six tool combinations in the conversation flow gallery.

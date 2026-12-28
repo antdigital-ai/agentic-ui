@@ -116,7 +116,7 @@ export default () => (
 
 ```tsx pure
 import { MarkdownEditor } from '@ant-design/agentic-ui';
-import { Button } from 'antd';
+import { Button } from '@ant-design/agentic-ui/Primitives';
 
 export default () => {
   return (

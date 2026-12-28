@@ -11,7 +11,7 @@ import {
   ResizeImage,
 } from '../../../editor/elements/Image';
 
-vi.mock('antd', () => {
+vi.mock('../../../../Primitives', () => {
   const confirm = vi.fn();
   return {
     Image: (props: any) => <img data-testid="antd-img" {...props} />,
@@ -27,7 +27,7 @@ vi.mock('antd', () => {
   };
 });
 
-vi.mock('@ant-design/icons', () => ({
+vi.mock('../../../../Primitives/icons', () => ({
   BlockOutlined: () => <span />,
   DeleteFilled: () => <span />,
   LoadingOutlined: () => <span />,

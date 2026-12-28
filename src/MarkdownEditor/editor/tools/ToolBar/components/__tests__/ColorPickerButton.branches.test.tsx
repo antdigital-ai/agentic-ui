@@ -3,8 +3,8 @@ import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { ColorPickerButton } from '../ColorPickerButton';
 
-vi.mock('antd', async () => {
-  const actual = await vi.importActual<any>('antd');
+vi.mock('../../../../../../Primitives', async () => {
+  const actual = await vi.importActual<any>('../../../../../../Primitives');
   return {
     ...actual,
     ColorPicker: ({ onChange }: any) => (

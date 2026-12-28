@@ -1,4 +1,4 @@
-import { Tooltip } from 'antd';
+import { Tooltip } from '../Primitives';
 import React, { useMemo } from 'react';
 import type { MarkdownEditorProps } from '../MarkdownEditor/types';
 import { FlowIcon } from './FlowIcon';

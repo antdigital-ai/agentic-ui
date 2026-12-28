@@ -1,5 +1,5 @@
-import { FullscreenOutlined } from '@ant-design/icons';
-import { Drawer, Modal } from 'antd';
+import { FullscreenOutlined } from '../../Primitives/icons';
+import { Drawer, Modal } from '../../Primitives';
 import classNames from 'clsx';
 import React, { useContext, useState } from 'react';
 import { ActionIconBox } from '../../Components/ActionIconBox';

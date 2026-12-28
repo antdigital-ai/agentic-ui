@@ -1,6 +1,6 @@
 import { LayoutHeader } from '@ant-design/agentic-ui';
 import { CircleHelp, Notify, Settings } from '@sofa-design/icons';
-import { Button, Card, Input, Space, Switch, Tag, message } from 'antd';
+import { Button, Card, Input, Space, Switch, Tag, message } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const STAGE_STYLE: React.CSSProperties = {

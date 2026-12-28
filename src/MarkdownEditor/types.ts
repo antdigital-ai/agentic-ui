@@ -1,5 +1,5 @@
 import type { Ace } from 'ace-builds';
-import { AnchorProps, ImageProps } from 'antd';
+import { AnchorProps, ImageProps } from '../Primitives';
 import React from 'react';
 import { BaseEditor, Editor, Selection } from 'slate';
 import { HistoryEditor } from 'slate-history';

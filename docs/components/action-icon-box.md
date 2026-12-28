@@ -14,7 +14,7 @@ group:
 
 ```tsx
 import { ActionIconBox } from '@ant-design/agentic-ui';
-import { SaveOutlined, DeleteOutlined } from '@ant-design/icons';
+import { SaveOutlined, DeleteOutlined } from '@ant-design/agentic-ui/Primitives';
 
 export default () => (
   <div style={{ display: 'flex', gap: 16 }}>

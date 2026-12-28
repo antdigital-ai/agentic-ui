@@ -17,7 +17,7 @@ const genStyle: GenStyleFn<'DonutChart'> = (token) => {
         display: 'grid',
         gap: 16,
         gridTemplateColumns:
-          'repeat(auto-fit, minmax(var(--donut-item-min-width, 200px), 1fr))',
+          'repeat(auto-fit, minmax(min(100%,var(--donut-item-min-width, 200px)), 1fr))',
         [`@media (max-width: 480px)`]: {
           gap: 8,
         },
@@ -42,6 +42,9 @@ const genStyle: GenStyleFn<'DonutChart'> = (token) => {
       },
 
       '&-row': {
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        rowGap: 12,
         display: 'flex',
         alignItems: 'center',
         flexDirection: 'row',
@@ -53,6 +56,7 @@ const genStyle: GenStyleFn<'DonutChart'> = (token) => {
       },
 
       '&-chart': {
+        maxWidth: '100%',
         width: 'var(--donut-chart-width, 200px)',
         height: 'var(--donut-chart-height, 200px)',
         overflow: 'visible',
@@ -71,6 +75,8 @@ const genStyle: GenStyleFn<'DonutChart'> = (token) => {
       },
 
       '&-legend': {
+        maxWidth: 'calc(100% - 12px)',
+        minWidth: 0,
         marginLeft: 12,
         [`@media (max-width: 768px)`]: {
           marginLeft: 0,

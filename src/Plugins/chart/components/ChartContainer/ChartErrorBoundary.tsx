@@ -1,4 +1,4 @@
-import { Button, Result } from 'antd';
+import { Button, Result } from '../../../../Primitives';
 import React, { ErrorInfo, ReactNode } from 'react';
 import { I18nContext } from '../../../../I18n';
 

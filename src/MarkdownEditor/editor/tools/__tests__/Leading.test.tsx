@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../../Primitives';
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Elements } from '../../../BaseMarkdownEditor';

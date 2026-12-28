@@ -1,5 +1,5 @@
-import { EyeOutlined, LoadingOutlined } from '@ant-design/icons';
-import { Skeleton } from 'antd';
+import { EyeOutlined, LoadingOutlined } from '../../../../Primitives/icons';
+import { Skeleton } from '../../../../Primitives';
 import React, { useEffect, useState } from 'react';
 import {
   shouldRenderUrlAsPlainText,

@@ -27,8 +27,8 @@ vi.mock('slate-react', () => ({
   useSlateStatic: () => ({}),
 }));
 
-vi.mock('antd', async (importOriginal) => {
-  const antd = await importOriginal<typeof import('antd')>();
+vi.mock('../../../../../Primitives', async (importOriginal) => {
+  const antd = await importOriginal<typeof import('../../../../../Primitives')>();
   return {
     ...antd,
     Popover: ({ children, content, open }: any) => (

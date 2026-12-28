@@ -1,5 +1,5 @@
 import { Search } from '@sofa-design/icons';
-import { Input, type InputRef } from 'antd';
+import { Input, type InputRef } from '../../../Primitives';
 import classNames from 'clsx';
 import React, { type FC, useRef } from 'react';
 

@@ -1,7 +1,7 @@
 import { FileFolders } from '@sofa-design/icons';
-import { ConfigProvider, Empty, Tree, Typography } from 'antd';
-import type { DataNode, EventDataNode, TreeProps } from 'antd/es/tree';
-import type { AntdTreeNodeAttribute } from 'antd/es/tree/Tree';
+import { ConfigProvider, Empty, Tree, Typography } from '../../../Primitives';
+import type { DataNode, EventDataNode, TreeProps } from '../../../Primitives';
+import type { TreeNodeAttribute } from '../../../Primitives';
 import classNames from 'clsx';
 import React, {
   type FC,
@@ -382,7 +382,7 @@ const FileTreeComponent: FC<FileTreeProps> = ({
   );
 
   const handleTreeIcon: TreeProps['icon'] = useRefFunction(
-    (iconProps: AntdTreeNodeAttribute) => {
+    (iconProps: TreeNodeAttribute) => {
       const k = String(iconProps.eventKey);
       const n = nodeMap.get(k);
 

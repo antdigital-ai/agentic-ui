@@ -3,7 +3,7 @@
  * arm1（summary 残留）通常是左侧已定义 —— 显式传入自定义 iconPrefixCls。
  */
 import { renderHook } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../Primitives';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { useStyle } from '../../AnswerAlert/style';

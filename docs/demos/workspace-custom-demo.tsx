@@ -1,5 +1,5 @@
 import { Workspace } from '@ant-design/agentic-ui';
-import { Button, Progress, Statistic, Table, Tag, theme } from 'antd';
+import { Button, Progress, Statistic, Table, Tag, theme } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   CartesianGrid,

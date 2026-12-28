@@ -1,4 +1,4 @@
-import { Keyframes } from '@ant-design/cssinjs';
+import { Keyframes } from '../../Primitives/css';
 import {
   genStyleHooks,
   resetComponent,

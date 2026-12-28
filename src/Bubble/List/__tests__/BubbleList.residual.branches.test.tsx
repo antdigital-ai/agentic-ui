@@ -24,8 +24,8 @@ vi.mock('../style', () => ({
   useStyle: () => ({ wrapSSR: (n: any) => n, hashId: 'h' }),
 }));
 
-vi.mock('antd', async (importOriginal) => {
-  const antd = await importOriginal<typeof import('antd')>();
+vi.mock('../../../Primitives', async (importOriginal) => {
+  const antd = await importOriginal<typeof import('../../../Primitives')>();
   return {
     ...antd,
     ConfigProvider: {

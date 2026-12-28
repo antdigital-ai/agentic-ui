@@ -1,4 +1,4 @@
-import { ExportOutlined } from '@ant-design/icons';
+import { ExportOutlined } from '../../../../Primitives/icons';
 import React, { useMemo } from 'react';
 import { Node } from 'slate';
 import { debugInfo } from '../../../../Utils/debugUtils';

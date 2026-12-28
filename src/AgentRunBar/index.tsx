@@ -1,9 +1,9 @@
-import { PlusOutlined } from '@ant-design/icons';
-import { Button, ConfigProvider, Tooltip, Typography } from 'antd';
 import classNames from 'clsx';
 import { motion } from 'framer-motion';
 import React, { memo, useContext, useMemo } from 'react';
 import { I18nContext } from '../I18n';
+import { Button, ConfigProvider, Tooltip, Typography } from '../Primitives';
+import { PlusOutlined } from '../Primitives/icons';
 import {
   PauseIcon,
   PlayIcon,
@@ -628,6 +628,10 @@ const AgentRunBarComponent: React.FC<AgentRunBarProps> = (rest) => {
         <div className={classNames(`${baseCls}-left-content`, hashId)}>
           {title && (
             <Typography.Title
+              level={5}
+              style={{
+                font: 'var(--font-text-h6-base, 600 14px/20px sans-serif)',
+              }}
               className={classNames(`${baseCls}-left-main-text`, hashId)}
               ellipsis={{ tooltip: title, rows: description ? 1 : 2 }}
             >
@@ -636,6 +640,10 @@ const AgentRunBarComponent: React.FC<AgentRunBarProps> = (rest) => {
           )}
           {variant !== 'simple' && description && (
             <Typography.Text
+              style={{
+                font: 'var(--font-text-body-sm, 12px/18px sans-serif)',
+                color: 'inherit',
+              }}
               className={classNames(`${baseCls}-left-text`, hashId)}
               ellipsis={{ tooltip: description }}
             >

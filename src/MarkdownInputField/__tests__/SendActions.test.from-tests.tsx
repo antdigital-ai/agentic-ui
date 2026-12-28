@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SendActions } from '../src/MarkdownInputField/SendActions';
 
 // Mock RcResizeObserver
-vi.mock('rc-resize-observer', () => ({
+vi.mock('../../Primitives/ResizeObserver', () => ({
   default: ({ children }: any) => children,
 }));
 

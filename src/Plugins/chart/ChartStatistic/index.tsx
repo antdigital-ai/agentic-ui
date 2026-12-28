@@ -1,5 +1,5 @@
-import { QuestionCircleOutlined } from '@ant-design/icons';
-import { ConfigProvider, Tooltip } from 'antd';
+import { QuestionCircleOutlined } from '../../../Primitives/icons';
+import { ConfigProvider, Tooltip } from '../../../Primitives';
 import clsx from 'clsx';
 import React, { useContext } from 'react';
 import { useAdaptiveTooltipProps } from '../../../Hooks/useAdaptiveTooltipProps';

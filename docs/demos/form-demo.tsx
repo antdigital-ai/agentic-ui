@@ -1,5 +1,5 @@
 import { LowCodeSchema, SchemaForm } from '@ant-design/agentic-ui';
-import { Card, Space } from 'antd';
+import { Card, Space } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const sampleSchema: LowCodeSchema = {

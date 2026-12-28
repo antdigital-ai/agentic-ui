@@ -1,5 +1,5 @@
 import { MarkdownEditor, MarkdownEditorInstance } from '@ant-design/agentic-ui';
-import { Button } from 'antd';
+import { Button } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useRef } from 'react';
 
 export default () => {

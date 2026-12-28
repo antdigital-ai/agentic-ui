@@ -1,5 +1,5 @@
 import { ToolUseBar } from '@ant-design/agentic-ui';
-import { Button } from 'antd';
+import { Button } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useState } from 'react';
 
 const ToolUseBarAdvancedDemo = () => {

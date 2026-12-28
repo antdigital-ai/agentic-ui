@@ -15,7 +15,7 @@ vi.mock('slate-react', () => ({
 }));
 
 // Mock Ant Design components
-vi.mock('antd', () => ({
+vi.mock('../../../../../Primitives', () => ({
   ConfigProvider: {
     ConfigContext: {
       Consumer: ({ children }: any) =>

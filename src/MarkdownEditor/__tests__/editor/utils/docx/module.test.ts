@@ -4,7 +4,7 @@ import {
   TEXT_TAGS,
 } from '../../../../editor/utils/docx/module';
 
-vi.mock('antd', () => ({
+vi.mock('../../../../../Primitives', () => ({
   message: {
     error: vi.fn(),
   },

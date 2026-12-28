@@ -1,7 +1,7 @@
-import { LoadingOutlined } from '@ant-design/icons';
-import { Checkbox, ConfigProvider, Dropdown, Space } from 'antd';
+import { LoadingOutlined } from '../../../../Primitives/icons';
+import { Checkbox, ConfigProvider, Dropdown, Space } from '../../../../Primitives';
 import classNames from 'clsx';
-import { useMergedState } from 'rc-util';
+import { useMergedState } from '../../../../Primitives/state';
 import React, { useContext, useEffect, useMemo, useRef } from 'react';
 import { ElementProps, ListItemNode } from '../../../el';
 import { useMEditor } from '../../../hooks/editor';

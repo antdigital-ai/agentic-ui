@@ -3,8 +3,8 @@ import {
   History,
   HistoryDataType,
 } from '@ant-design/agentic-ui';
-import { MoreOutlined } from '@ant-design/icons';
-import { Dropdown, message } from 'antd';
+import { MoreOutlined } from '@ant-design/agentic-ui/Primitives';
+import { Dropdown, message } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 const TaskHistoryDemo = () => {
   const [currentSessionId, setCurrentSessionId] = useState('session-1');

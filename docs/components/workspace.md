@@ -237,7 +237,7 @@ Workspace 按实际标题和标签栏高度分配内容空间。嵌入固定高�
 
 | 属性           | 说明                                                            | 类型                                                                | 默认值 | 版本 |
 | -------------- | --------------------------------------------------------------- | ------------------------------------------------------------------- | ------ | ---- |
-| blockNode      | 是否整行可点选（antd `blockNode`）                              | `boolean`                                                           | `true` | -    |
+| blockNode      | 是否整行可点选（本库 `blockNode`）                              | `boolean`                                                           | `true` | -    |
 | className      | 自定义类名                                                      | `string`                                                            | -      | -    |
 | emptyRender    | 无数据时自定义空状态                                            | `ReactNode \| () => ReactNode`                                      | -      | -    |
 | filterKeyword  | 名称筛选；无匹配时未展开与已展开分支使用不同提示（见 i18n）     | `string`                                                            | -      | -    |
@@ -248,7 +248,7 @@ Workspace 按实际标题和标签栏高度分配内容空间。嵌入固定高�
 | onPreview      | 预览回调，语义同 `Workspace.File` 的 `onPreview`                | 同 `Workspace.File` 的 `onPreview`                                  | -      | -    |
 | onSelect       | 选中节点（点击标题）时回调                                      | `(node: FileTreeNode) => void`                                      | -      | -    |
 | onShare        | 分享回调，语义同 `Workspace.File` 的 `onShare`                  | 同 `Workspace.File` 的 `onShare`                                    | -      | -    |
-| showLine       | 是否显示连接线，透传 antd Tree                                  | `boolean`                                                           | `true` | -    |
+| showLine       | 是否显示连接线，透传本库 Tree                                  | `boolean`                                                           | `true` | -    |
 | style          | 自定义样式                                                      | `React.CSSProperties`                                               | -      | -    |
 | tab            | 标签页配置                                                      | `TabConfiguration`                                                  | -      | -    |
 | treeData       | 根级树数据，目录懒加载时 `isLeaf: false` 且子级先为空或省略     | `FileTreeNode[]`                                                    | -      | -    |
@@ -263,7 +263,7 @@ Workspace 按实际标题和标签栏高度分配内容空间。嵌入固定高�
 | icon     | 节点图标（可选）                                                          | `ReactNode`      | -      | -    |
 | id       | 业务 id（可选）                                                           | `string`         | -      | -    |
 | isLeaf   | 文件为 `true`；懒加载目录**必须** `false`。未传且无子项时按文件处理       | `boolean`        | -      | -    |
-| key      | 树节点 key（与 antd Tree 一致，建议稳定且可作为接口路径/参数）            | `string`         | -      | -    |
+| key      | 树节点 key（建议稳定且可作为接口路径/参数）            | `string`         | -      | -    |
 | name     | 展示名称                                                                  | `string`         | -      | -    |
 
 #### FileActionRef

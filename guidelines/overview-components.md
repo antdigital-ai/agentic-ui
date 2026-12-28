@@ -1,6 +1,6 @@
 ## Components
 
-Always prefer components from `@ant-design/agentic-ui` if they are available. This library is built on top of Ant Design (`antd`), so standard Ant Design components can also be used when no specific agentic component exists.
+Always prefer components from `@ant-design/agentic-ui` if they are available. For basic controls use `@ant-design/agentic-ui/Primitives`.
 
 Here are the guidelines files for the core Agentic UI components:
 
@@ -21,8 +21,8 @@ Here are the guidelines files for the core Agentic UI components:
 ## General Component Usage and Best Practices
 
 ### Styling
-- The project uses `@ant-design/cssinjs` and `antd` tokens.
-- Avoid inline styles. Use `createStyles` or `style.ts` files.
+- Use the built-in `ConfigProvider` to set global and component tokens.
+- Avoid inline styles. Define styles with `genStyleHooks` in `style.ts`.
 
 ### Common Patterns
 - **Bubbles**: Used for the main conversation flow.

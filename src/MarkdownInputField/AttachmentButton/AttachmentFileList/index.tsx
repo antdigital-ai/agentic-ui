@@ -1,5 +1,5 @@
 import { X } from '@sofa-design/icons';
-import { ConfigProvider, Image } from 'antd';
+import { ConfigProvider, Image } from '../../../Primitives';
 import classNames from 'clsx';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { ActionIconBox } from '../../../Components/ActionIconBox';

@@ -15,7 +15,7 @@ export async function gotoDumiDemo(page: Page, demoPath: string): Promise<void> 
 
   const demoShell = page
     .locator(
-      'iframe, [data-testid="markdown-input-field"], .ant-agentic-md-editor-content[contenteditable="true"]',
+      'iframe, [data-testid="ToolUse"], [data-testid="markdown-input-field"], .ant-agentic-md-editor-content[contenteditable="true"]',
     )
     .first();
 

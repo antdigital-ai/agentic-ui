@@ -34,7 +34,7 @@ group:
   技术栈说明：
   - 前端框架：React 18 + TypeScript
   - 编辑器核心：Slate.js
-  - UI组件库：Ant Design
+  - 基础控件：Agentic UI Primitives
   - 样式方案：CSS-in-JS
   - 构建工具：Vite
   - 测试框架：Jest + Testing Library
@@ -47,7 +47,7 @@ group:
 | **React**      | 18.x  | 前端框架   | 使用最新的React特性，包括Hooks、Suspense等 |
 | **TypeScript** | 5.x   | 类型系统   | 提供完整的类型安全，提高代码质量           |
 | **Slate.js**   | 0.94+ | 编辑器核心 | 可定制的富文本编辑器框架                   |
-| **Ant Design** | 5/6   | UI组件库   | 支持 5.29.3 及以上、低于 7 的版本          |
+| **Primitives** | 内置 | React 基础控件 | 无额外 UI 框架依赖 |
 
 ## 与 Ant Design X 的定位差异
 
@@ -58,7 +58,7 @@ group:
 - 已经使用本库的 Workspace、MarkdownEditor、ThoughtChain 等复合能力时，优先继续使用 Agentic UI。
 - 只需要轻量聊天组件、并希望紧跟 Ant Design 官方组件体系时，可优先评估 Ant Design X。
 
-两者可以在同一业务中按页面使用，但应统一宿主 `antd` 版本和主题配置，避免重复实现同一种聊天交互。
+两者的主题和组件上下文独立，接入本库无需安装 Ant Design。
 
 ### 开发工具
 

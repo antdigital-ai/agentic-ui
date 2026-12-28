@@ -1,6 +1,6 @@
-import { ExportOutlined, RightOutlined } from '@ant-design/icons';
+import { ExportOutlined, RightOutlined } from '../../Primitives/icons';
 
-import { ConfigProvider, Descriptions, Drawer, Popover } from 'antd';
+import { ConfigProvider, Descriptions, Drawer, Popover } from '../../Primitives';
 import classNames from 'clsx';
 import dayjs from 'dayjs';
 import React, { useContext, useMemo } from 'react';

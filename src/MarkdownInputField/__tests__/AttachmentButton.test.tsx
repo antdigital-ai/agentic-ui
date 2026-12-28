@@ -6,8 +6,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AttachmentButton, upLoadFileToServer } from '../AttachmentButton';
 
 // Mock antd message
-vi.mock('antd', async () => {
-  const actual = await vi.importActual('antd');
+vi.mock('../../Primitives', async () => {
+  const actual = await vi.importActual('../../Primitives');
   return {
     ...actual,
     message: {

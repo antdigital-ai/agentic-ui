@@ -126,7 +126,7 @@ export default () => {
 
 ```tsx pure
 import { FileMapView, AttachmentFile } from '@ant-design/agentic-ui';
-import { message } from 'antd';
+import { message } from '@ant-design/agentic-ui/Primitives';
 
 const fileMap = new Map<string, AttachmentFile>();
 
@@ -166,11 +166,11 @@ export default () => {
 
 ### 自定义图片预览（onPreview）
 
-传入 `onPreview` 后，点击图片缩略图不再打开 antd 内置灯箱，而是执行自定义逻辑（如打开自己的图片查看器）：
+传入 `onPreview` 后，点击图片缩略图不再打开 内置灯箱，而是执行自定义逻辑（如打开自己的图片查看器）：
 
 ```tsx pure
 import { FileMapView, AttachmentFile } from '@ant-design/agentic-ui';
-import { message } from 'antd';
+import { message } from '@ant-design/agentic-ui/Primitives';
 
 export default () => {
   const handlePreview = (file: AttachmentFile) => {
@@ -189,7 +189,7 @@ export default () => {
 
 ```tsx pure
 import { FileMapView, AttachmentFile } from '@ant-design/agentic-ui';
-import { Button } from 'antd';
+import { Button } from '@ant-design/agentic-ui/Primitives';
 
 export default () => {
   const itemRender = (file: AttachmentFile, defaultDom: React.ReactNode) => (
@@ -213,7 +213,7 @@ export default () => {
 
 ```tsx pure
 import { FileMapView, AttachmentFile } from '@ant-design/agentic-ui';
-import { message } from 'antd';
+import { message } from '@ant-design/agentic-ui/Primitives';
 
 export default () => {
   const handlePreview = (file: AttachmentFile) => {
@@ -247,7 +247,7 @@ export default () => {
 
 ```tsx pure
 import { FileMapView, AttachmentFile } from '@ant-design/agentic-ui';
-import { message } from 'antd';
+import { message } from '@ant-design/agentic-ui/Primitives';
 
 export default () => {
   return (
@@ -303,14 +303,14 @@ export default () => <FileMapView fileMap={fileMap} />;
 
 ```tsx pure
 import { FileMapView, AttachmentFile } from '@ant-design/agentic-ui';
-import { Popover } from 'antd';
+import { Popover } from '@ant-design/agentic-ui/Primitives';
 import {
   CopyOutlined,
   DownloadOutlined,
   EditOutlined,
   ShareAltOutlined,
   DeleteOutlined,
-} from '@ant-design/icons';
+} from '@ant-design/agentic-ui/Primitives';
 
 export default () => {
   const renderMoreAction = (file: AttachmentFile) => (
@@ -409,7 +409,7 @@ export default () => {
 
 ```tsx pure
 import { FileMapView, AttachmentFile } from '@ant-design/agentic-ui';
-import { Button, Space } from 'antd';
+import { Button, Space } from '@ant-design/agentic-ui/Primitives';
 
 export default () => {
   const customSlot = (file: AttachmentFile) => (
@@ -471,7 +471,7 @@ export default () => {
 
 ```tsx pure
 import { Bubble, MessageBubbleData, AttachmentFile } from '@ant-design/agentic-ui';
-import { message } from 'antd';
+import { message } from '@ant-design/agentic-ui/Primitives';
 
 const mockFileMessage: MessageBubbleData = {
   id: '1',
@@ -581,7 +581,7 @@ const handleViewAll = async (files: AttachmentFile[]) => {
 ```tsx pure
 import { FileMapView, AttachmentFile } from '@ant-design/agentic-ui';
 import { useState } from 'react';
-import { Button, message } from 'antd';
+import { Button, message } from '@ant-design/agentic-ui/Primitives';
 
 export default () => {
   const [fileMap, setFileMap] = useState(new Map<string, AttachmentFile>());
@@ -679,7 +679,7 @@ export default () => {
 
 ```tsx pure
 import { FileMapView, AttachmentFile } from '@ant-design/agentic-ui';
-import { Spin, Alert } from 'antd';
+import { Spin, Alert } from '@ant-design/agentic-ui/Primitives';
 import { useState, useEffect } from 'react';
 
 export default () => {
@@ -779,7 +779,7 @@ const filteredMap = new Map(
 FileMapView 是纯展示组件,不包含上传功能。可以配合 Upload 组件使用:
 
 ```tsx pure
-import { Upload } from 'antd';
+import { Upload } from '@ant-design/agentic-ui/Primitives';
 import { FileMapView, AttachmentFile } from '@ant-design/agentic-ui';
 
 const [fileMap, setFileMap] = useState(new Map());

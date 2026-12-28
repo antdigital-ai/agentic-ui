@@ -3,8 +3,8 @@ import {
   FileImageOutlined,
   FileTextFilled,
   VideoCameraOutlined,
-} from '@ant-design/icons';
-import { Popover, Tooltip } from 'antd';
+} from '../../Primitives/icons';
+import { Popover, Tooltip } from '../../Primitives';
 import React, { useContext, useMemo } from 'react';
 import type { LocalKeys } from '../../I18n';
 import { compileTemplate, I18nContext } from '../../I18n';

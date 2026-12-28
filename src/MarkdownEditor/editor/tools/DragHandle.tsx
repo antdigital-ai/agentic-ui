@@ -1,5 +1,5 @@
-import { HolderOutlined } from '@ant-design/icons';
-import { Tooltip } from 'antd';
+import { HolderOutlined } from '../../../Primitives/icons';
+import { Tooltip } from '../../../Primitives';
 import React, { CSSProperties, useContext } from 'react';
 import { I18nContext } from '../../../I18n';
 import { useEditorStore } from '../store';

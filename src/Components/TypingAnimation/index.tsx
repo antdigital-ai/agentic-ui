@@ -1,4 +1,4 @@
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../Primitives';
 import classNames from 'clsx';
 import { isString } from 'lodash-es';
 import React, {

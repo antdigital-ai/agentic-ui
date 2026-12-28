@@ -4,7 +4,7 @@ import {
   OpenAIChatMessage,
   useOpenAIMessageBubbleData,
 } from '@ant-design/agentic-ui';
-import { Button, Space } from 'antd';
+import { Button, Space } from '@ant-design/agentic-ui/Primitives';
 import React, { useCallback, useRef, useState } from 'react';
 import { BubbleDemoCard } from './BubbleDemoCard';
 

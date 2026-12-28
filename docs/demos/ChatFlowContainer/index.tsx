@@ -10,7 +10,7 @@ import {
   TASK_STATUS,
   TaskRunning,
 } from '@ant-design/agentic-ui';
-import { Flex } from 'antd';
+import { Flex } from '@ant-design/agentic-ui/Primitives';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   assistantMeta,
@@ -22,6 +22,7 @@ import {
   userMeta,
 } from './data';
 import './style.css';
+import { useSidebar } from './useSidebar';
 
 interface StandaloneHistoryDemoProps {
   currentSessionId: string;
@@ -113,7 +114,7 @@ const StandaloneHistoryDemo = React.memo(
  * - 左右侧边栏的折叠功能
  */
 const ChatLayoutDemo: React.FC = () => {
-  const [leftCollapsed, setLeftCollapsed] = useState(false);
+  const [leftCollapsed, setLeftCollapsed] = useSidebar();
   const [currentSessionId, setCurrentSessionId] = useState('session-2');
   const [bubbleList, setBubbleList] = useState<MessageBubbleData[]>(
     createCompletedMessages,
@@ -136,9 +137,6 @@ const ChatLayoutDemo: React.FC = () => {
 
   // 组件卸载时清理定时器，防止内存泄漏
   useEffect(() => {
-    if (window.matchMedia('(max-width: 640px)').matches) {
-      setLeftCollapsed(true);
-    }
     return () => {
       if (retryTimerRef.current) {
         clearInterval(retryTimerRef.current);
@@ -221,6 +219,13 @@ const ChatLayoutDemo: React.FC = () => {
         <div
           className={`chat-flow-demo__sidebar ${leftCollapsed ? 'collapsed' : ''}`}
         >
+          <button
+            className="chat-flow-demo__dismiss"
+            type="button"
+            onClick={handleLeftCollapse}
+          >
+            收起历史记录
+          </button>
           <div className="chat-flow-demo__sidebar-content">
             <StandaloneHistoryDemo
               currentSessionId={currentSessionId}

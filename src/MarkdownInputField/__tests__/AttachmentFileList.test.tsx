@@ -21,7 +21,7 @@ vi.mock('../../icons/LoadingIcon', () => ({
 }));
 
 // Mock antd Image to expose preview close callback for coverage
-vi.mock('antd', async (importOriginal) => {
+vi.mock('../../Primitives', async (importOriginal) => {
   const mod = (await importOriginal()) as Record<string, unknown>;
   return {
     ...mod,

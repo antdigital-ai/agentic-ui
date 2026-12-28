@@ -1,5 +1,5 @@
 import { Mic } from '@sofa-design/icons';
-import { ConfigProvider, Tooltip } from 'antd';
+import { ConfigProvider, Tooltip } from '../../Primitives';
 import classNames from 'clsx';
 import React, { useContext } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';

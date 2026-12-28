@@ -1,4 +1,3 @@
-import { ConfigProvider } from 'antd';
 import classNames from 'clsx';
 import React, {
   memo,
@@ -13,6 +12,7 @@ import {
   type LayoutHeaderConfig,
 } from '../Components/LayoutHeader';
 import { useRefFunction } from '../Hooks/useRefFunction';
+import { ConfigProvider } from '../Primitives';
 import { useAgenticLayoutStyle } from './style';
 
 export interface AgenticLayoutProps {
@@ -161,8 +161,43 @@ const AgenticLayoutComponent: React.FC<AgenticLayoutProps> = ({
   const resizeStartX = useRef<number>(0);
   const resizeStartWidth = useRef<number>(rightWidth);
 
-  // 计算最大宽度（浏览器窗口的70%）
-  const getMaxRightWidth = useRefFunction(() => computeMaxRightWidth());
+  // 预览经常嵌入比视口更窄的容器。侧栏放不下时把它移到对话下方。
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [containerWidth, setContainerWidth] = useState(0);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const measure = () => setContainerWidth(root.clientWidth);
+    measure();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', measure);
+      return () => window.removeEventListener('resize', measure);
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+  const available = containerWidth || Infinity;
+  const leftSize = left && !leftCollapsed ? leftWidth : 0;
+  const stackLeft = available < MIN_CENTER_WIDTH + leftSize + 2;
+  // 留出主体边框和拖拽手柄的宽度。
+  const rightSpace = available - MIN_CENTER_WIDTH - leftSize - 10;
+  const stackRight =
+    !!right &&
+    !rightCollapsed &&
+    rightSpace < Math.min(MIN_RIGHT_WIDTH, currentRightWidth);
+  const sidebarWidth = rightCollapsed
+    ? 0
+    : stackRight
+      ? '100%'
+      : Math.min(currentRightWidth, rightSpace);
+  const historyWidth = leftCollapsed ? 0 : stackLeft ? '100%' : leftWidth;
+  const getMaxRightWidth = useRefFunction(() =>
+    Math.min(
+      computeMaxRightWidth(),
+      stackRight || !right || rightCollapsed ? Infinity : rightSpace,
+    ),
+  );
 
   // 当 rightWidth prop 变化时同步状态，并在同一时刻 clamp 防止越界。
   // 同样走 maxOnly：尊重外部 prop，不强制套用 MIN_RIGHT_WIDTH。
@@ -175,7 +210,7 @@ const AgenticLayoutComponent: React.FC<AgenticLayoutProps> = ({
   // 监听窗口大小变化，确保右侧边栏宽度不超过最大限制
   useEffect(() => {
     const handleWindowResize = () => {
-      const maxWidth = getMaxRightWidth();
+      const maxWidth = computeMaxRightWidth();
       if (currentRightWidthRef.current > maxWidth) {
         setCurrentRightWidth(maxWidth);
       }
@@ -185,7 +220,7 @@ const AgenticLayoutComponent: React.FC<AgenticLayoutProps> = ({
     return () => {
       window.removeEventListener('resize', handleWindowResize);
     };
-  }, [getMaxRightWidth]);
+  }, []);
 
   // 持有最近一次注册到 document 的 listener 引用，用于卸载时清理。
   // 不放入依赖数组，避免拖拽过程中 callback 引用变化引发 effect 反复 re-bind。
@@ -202,7 +237,7 @@ const AgenticLayoutComponent: React.FC<AgenticLayoutProps> = ({
     e.stopPropagation();
     isResizingRef.current = true;
     resizeStartX.current = e.clientX;
-    resizeStartWidth.current = currentRightWidth;
+    resizeStartWidth.current = Math.min(currentRightWidth, getMaxRightWidth());
 
     const onMove = (event: MouseEvent) => {
       if (!isResizingRef.current) return;
@@ -274,10 +309,10 @@ const AgenticLayoutComponent: React.FC<AgenticLayoutProps> = ({
       let next: number | null = null;
       switch (e.key) {
         case 'ArrowLeft':
-          next = currentRightWidth + (isRTL ? -step : step);
+          next = Math.min(currentRightWidth, maxWidth) + (isRTL ? -step : step);
           break;
         case 'ArrowRight':
-          next = currentRightWidth + (isRTL ? step : -step);
+          next = Math.min(currentRightWidth, maxWidth) + (isRTL ? step : -step);
           break;
         case 'Home':
           next = MIN_RIGHT_WIDTH;
@@ -316,19 +351,23 @@ const AgenticLayoutComponent: React.FC<AgenticLayoutProps> = ({
   }, []);
 
   // 拖拽手柄当前可达的最大宽度，用于 aria-valuemax 和键盘交互边界。
-  const ariaValueMax = Math.round(getMaxRightWidth());
-  const ariaValueNow = Math.round(currentRightWidth);
+  const ariaValueMax = Math.round(Math.min(computeMaxRightWidth(), rightSpace));
+  const ariaValueNow = Math.round(Math.min(currentRightWidth, ariaValueMax));
 
   return (
     <div
-      className={classNames(prefixCls, className, hashId)}
+      ref={rootRef}
+      className={classNames(prefixCls, className, hashId, {
+        [`${prefixCls}-stacked`]: stackRight,
+        [`${prefixCls}-stacked-left`]: stackLeft && !!leftSize,
+      })}
       data-testid={AGENTIC_LAYOUT_TEST_ID}
       style={style}
     >
       {/* 主体内容区域 */}
       <div
         className={classNames(`${prefixCls}-body`, hashId)}
-        style={{ display: 'flex', flex: 1 }}
+        style={{ display: 'flex', flex: stackRight ? '0 0 100%' : 1 }}
       >
         {/* 左侧边栏 */}
         {left && (
@@ -343,9 +382,9 @@ const AgenticLayoutComponent: React.FC<AgenticLayoutProps> = ({
             )}
             // 宽度与 padding 完全由 inline style 控制，确保折叠态不依赖 !important。
             style={{
-              width: leftCollapsed ? 0 : leftWidth,
-              minWidth: leftCollapsed ? 0 : leftWidth,
-              maxWidth: leftCollapsed ? 0 : leftWidth,
+              width: historyWidth,
+              minWidth: historyWidth,
+              maxWidth: historyWidth,
               padding: leftCollapsed ? 0 : SIDEBAR_LEFT_PADDING,
               border: leftCollapsed ? 'none' : undefined,
             }}
@@ -362,7 +401,7 @@ const AgenticLayoutComponent: React.FC<AgenticLayoutProps> = ({
           style={{
             flex: 1,
             // 用专属常量防止与右栏最小宽度耦合误读。
-            minWidth: MIN_CENTER_WIDTH,
+            minWidth: stackLeft ? 0 : MIN_CENTER_WIDTH,
           }}
         >
           {header && (
@@ -388,7 +427,7 @@ const AgenticLayoutComponent: React.FC<AgenticLayoutProps> = ({
           }}
         >
           {/* 拖拽手柄：role="separator" 为 ARIA 推荐的可调分隔条语义 */}
-          {!rightCollapsed && (
+          {!rightCollapsed && !stackRight && (
             <div
               className={classNames(
                 `${prefixCls}-resize-handle`,
@@ -398,7 +437,7 @@ const AgenticLayoutComponent: React.FC<AgenticLayoutProps> = ({
               role="separator"
               aria-orientation="vertical"
               aria-label="Resize right sidebar"
-              aria-valuemin={MIN_RIGHT_WIDTH}
+              aria-valuemin={Math.min(MIN_RIGHT_WIDTH, ariaValueNow)}
               aria-valuemax={ariaValueMax}
               aria-valuenow={ariaValueNow}
               tabIndex={0}
@@ -417,9 +456,9 @@ const AgenticLayoutComponent: React.FC<AgenticLayoutProps> = ({
             )}
             // 宽度由 inline style 单一来源控制，避免与 class 打架。
             style={{
-              width: rightCollapsed ? 0 : currentRightWidth,
-              minWidth: rightCollapsed ? 0 : currentRightWidth,
-              maxWidth: rightCollapsed ? 0 : currentRightWidth,
+              width: sidebarWidth,
+              minWidth: sidebarWidth,
+              maxWidth: sidebarWidth,
               padding: rightCollapsed ? 0 : undefined,
               opacity: rightCollapsed ? 0 : undefined,
               overflow: rightCollapsed ? 'hidden' : undefined,

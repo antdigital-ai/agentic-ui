@@ -5,8 +5,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { BubbleConfigContext } from '../BubbleConfigProvide';
 import { MarkdownPreview } from '../MessagesContent/MarkdownPreview';
 
-vi.mock('antd', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('antd')>();
+vi.mock('../../Primitives', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../Primitives')>();
   return {
     ...actual,
     Popover: ({ children, content }: any) =>

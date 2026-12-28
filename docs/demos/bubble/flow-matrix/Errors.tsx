@@ -5,7 +5,7 @@ import {
   ToolUseBar,
   type FlowNoticeProps,
 } from '@ant-design/agentic-ui';
-import { Flex } from 'antd';
+import { Flex } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 import type { ExampleProps } from './catalog';
 import { modelCases } from './modelCases';

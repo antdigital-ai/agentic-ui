@@ -1,5 +1,5 @@
 import * as SofaIcons from '@sofa-design/icons';
-import { Input, Typography } from 'antd';
+import { Input, Typography } from '@ant-design/agentic-ui/Primitives';
 import React, { useMemo, useState } from 'react';
 
 type SofaIconEntry = [string, React.ElementType];

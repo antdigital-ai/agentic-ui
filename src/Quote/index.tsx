@@ -1,5 +1,5 @@
 import { CloseCircleFill, CornerLeftUp, QuoteBefore } from '@sofa-design/icons';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../Primitives';
 import classNames from 'clsx';
 import React, { useContext, useMemo } from 'react';
 import { useRefFunction } from '../Hooks/useRefFunction';

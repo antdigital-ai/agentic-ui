@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../Primitives';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { TextStyleTag } from '../editor/components/fntTag';

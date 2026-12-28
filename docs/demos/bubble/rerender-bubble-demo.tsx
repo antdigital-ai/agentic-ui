@@ -9,8 +9,8 @@ import {
   PauseCircleOutlined,
   PlayCircleOutlined,
   ReloadOutlined,
-} from '@ant-design/icons';
-import { Button, InputNumber, Radio, Space, Switch } from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
+import { Button, InputNumber, Radio, Space, Switch } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { newEnergyFundContent } from '../shared/newEnergyFundContent';
 import { RERENDER_CARD_APPENDIX } from '../shared/rerenderCardAppendix';
@@ -251,7 +251,7 @@ const RerenderBubbleDemo = () => {
           <span>速度：</span>
           <Radio.Group
             value={speed}
-            onChange={(e) => setSpeed(e.target.value)}
+            onChange={(e) => setSpeed(e.target.value as SpeedType)}
             buttonStyle="solid"
           >
             <Radio.Button value="block">逐块</Radio.Button>

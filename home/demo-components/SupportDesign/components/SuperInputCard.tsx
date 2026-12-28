@@ -5,8 +5,8 @@ import {
   CreateRecognizer,
   MarkdownInputField,
 } from '@ant-design/agentic-ui';
-import { AimOutlined, GlobalOutlined } from '@ant-design/icons';
-import { Button } from 'antd';
+import { AimOutlined, GlobalOutlined } from '../../../../src/Primitives/icons';
+import { Button } from '../../../../src/Primitives';
 import React from 'react';
 import { useSiteI18n } from '../../../i18n';
 import ChartIcon from '../../../icons/chart.svg';

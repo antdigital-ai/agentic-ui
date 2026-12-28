@@ -171,6 +171,7 @@ const genStyle: GenStyleFn<'ChatLayout'> = (token) => {
       },
 
       '&-footer': {
+        '> *': { maxWidth: '100%', minWidth: 0 },
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',

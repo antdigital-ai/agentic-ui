@@ -11,7 +11,7 @@ export default function Home() {
         display: 'flex',
         flexDirection: 'column',
         gap: '24px',
-        padding: 64,
+        padding: 'clamp(12px, 5vw, 64px)',
         fontSize: 14,
       }}
     >

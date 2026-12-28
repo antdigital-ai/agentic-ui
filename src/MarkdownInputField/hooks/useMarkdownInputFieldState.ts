@@ -1,4 +1,4 @@
-import { useMergedState } from 'rc-util';
+import { useMergedState } from '../../Primitives/state';
 import React from 'react';
 import { useRefFunction } from '../../Hooks/useRefFunction';
 import type { AttachmentFile } from '../AttachmentButton/types';

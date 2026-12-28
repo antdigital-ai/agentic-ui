@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../Primitives';
 import React, { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import TopOperatingArea from '../TopOperatingArea';

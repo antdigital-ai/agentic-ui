@@ -8,7 +8,7 @@ import {
   type FlowNoticeProps,
   type ToolCall,
 } from '@ant-design/agentic-ui';
-import { Button, Flex, Select, Tabs } from 'antd';
+import { Button, Flex, Select, Tabs } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 import { FlowIcon } from '../../../src/ConversationFlow/FlowIcon';
 

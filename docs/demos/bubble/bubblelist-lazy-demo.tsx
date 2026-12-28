@@ -7,7 +7,7 @@ import {
   BubbleMetaData,
   MessageBubbleData,
 } from '@ant-design/agentic-ui';
-import { Space, Statistic, Switch } from 'antd';
+import { Space, Statistic, Switch } from '@ant-design/agentic-ui/Primitives';
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { BubbleDemoCard } from './BubbleDemoCard';
 

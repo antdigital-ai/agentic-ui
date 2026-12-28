@@ -2,7 +2,7 @@
  * Td：错误 element type 抛错分支。
  */
 import { render } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../../../../Primitives';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { Td } from '../index';

@@ -208,10 +208,10 @@ graph TD
 
 ### Embedded Components
 
-You can use React components (MDX) directly in Markdown, such as Ant Design components.
+You can use React components (MDX) directly in Markdown, such as the built-in Card.
 
 ```markdown
-import { Card } from 'antd';
+import { Card } from '@ant-design/agentic-ui/Primitives';
 
 <Card title="Card Title">
   Card Content

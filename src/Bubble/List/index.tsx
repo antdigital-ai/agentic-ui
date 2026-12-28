@@ -1,4 +1,4 @@
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../Primitives';
 import clsx from 'clsx';
 import { nanoid } from 'nanoid';
 import React, {

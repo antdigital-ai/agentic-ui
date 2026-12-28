@@ -4,9 +4,9 @@ import {
   PanelLeftFillFold,
   SquareArrowOutUpRight,
 } from '@sofa-design/icons';
-import { Button, ConfigProvider } from 'antd';
+import { Button, ConfigProvider } from '../../Primitives';
 import classNames from 'clsx';
-import { useMergedState } from 'rc-util';
+import { useMergedState } from '../../Primitives/state';
 import React, { useContext } from 'react';
 import { I18nContext } from '../../I18n';
 import { ActionIconBox } from '../ActionIconBox';

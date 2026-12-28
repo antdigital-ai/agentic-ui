@@ -34,7 +34,7 @@ AILabel 是一个用于明确标识 AI 生成内容的组件，在原有**非 AI
 
 ```tsx
 import { AILabel } from '@ant-design/agentic-ui';
-import { Space } from 'antd';
+import { Space } from '@ant-design/agentic-ui/Primitives';
 
 export default () => {
   return (
@@ -127,7 +127,7 @@ export default () => {
 
 ### tooltip 参数
 
-配置 Tooltip 提示框的属性，支持所有 Ant Design Tooltip 组件的属性。常用配置：
+配置 Tooltip 提示框的属性，支持本库 TooltipProps 中的属性。常用配置：
 
 - `title`: 提示内容
 - `placement`: 提示框位置

@@ -4,7 +4,7 @@ import {
   MarkdownEditorInstance,
   parserMarkdownToSlateNode,
 } from '@ant-design/agentic-ui';
-import { Button, Space } from 'antd';
+import { Button, Space } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef } from 'react';
 import { useDemoReplay } from './shared/useDemoReplay';
 

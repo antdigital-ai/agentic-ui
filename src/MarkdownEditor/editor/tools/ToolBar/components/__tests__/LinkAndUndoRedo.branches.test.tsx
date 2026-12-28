@@ -7,8 +7,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { LinkButton } from '../LinkButton';
 import { UndoRedoButtons } from '../UndoRedoButtons';
 
-vi.mock('antd', async () => {
-  const actual = await vi.importActual<any>('antd');
+vi.mock('../../../../../../Primitives', async () => {
+  const actual = await vi.importActual<any>('../../../../../../Primitives');
   return {
     ...actual,
     Tooltip: ({ title, children }: any) => (

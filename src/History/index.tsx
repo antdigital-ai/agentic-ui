@@ -1,5 +1,5 @@
-import { HistoryOutlined } from '@ant-design/icons';
-import { ConfigProvider, Popover } from 'antd';
+import { HistoryOutlined } from '../Primitives/icons';
+import { ConfigProvider, Popover } from '../Primitives';
 import classNames from 'clsx';
 import React, { memo, useContext, useMemo, useRef } from 'react';
 import { ActionIconBox } from '../Components/ActionIconBox';

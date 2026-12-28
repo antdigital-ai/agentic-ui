@@ -1,4 +1,4 @@
-import { HookAPI } from 'antd/es/modal/useModal';
+import { HookAPI } from '../../../Primitives';
 import { Subject } from 'rxjs';
 
 type ModalEvent<K extends keyof HookAPI> = {

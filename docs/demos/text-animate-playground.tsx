@@ -8,7 +8,7 @@ import {
   Space,
   Switch,
   Tag,
-} from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const ANIMATIONS = [

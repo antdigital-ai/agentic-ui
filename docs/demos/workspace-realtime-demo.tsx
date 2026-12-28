@@ -3,8 +3,8 @@ import {
   CopyOutlined,
   DownloadOutlined,
   ReloadOutlined,
-} from '@ant-design/icons';
-import { Button, message, Space, theme } from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
+import { Button, message, Space, theme } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useState } from 'react';
 
 export const shellCommands = [

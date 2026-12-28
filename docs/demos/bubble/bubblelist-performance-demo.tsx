@@ -3,7 +3,7 @@ import {
   BubbleMetaData,
   MessageBubbleData,
 } from '@ant-design/agentic-ui';
-import { Button, InputNumber, message } from 'antd';
+import { Button, InputNumber, message } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 
 // 创建模拟消息

@@ -3,11 +3,13 @@ import {
   CheckOutlined,
   CopyOutlined,
   DeleteOutlined,
+  Divider,
   DownloadOutlined,
   EditOutlined,
+  message,
+  Popover,
   ShareAltOutlined,
-} from '@ant-design/icons';
-import { Divider, message, Popover } from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
 import React from 'react';
 
 // 创建模拟文件的辅助函数
@@ -361,7 +363,7 @@ export default () => {
         <FileMapView
           fileMap={mixedFileMap}
           style={{
-            maxWidth: 600,
+            maxWidth: 'min(600px, 100%)',
           }}
           className="custom-file-view"
         />

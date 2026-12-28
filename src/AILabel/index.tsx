@@ -1,4 +1,4 @@
-import { ConfigProvider, Tooltip, TooltipProps } from 'antd';
+import { ConfigProvider, Tooltip, TooltipProps } from '../Primitives';
 import classNames from 'clsx';
 import React, { memo, useContext, useMemo, useState } from 'react';
 import { useRefFunction } from '../Hooks/useRefFunction';

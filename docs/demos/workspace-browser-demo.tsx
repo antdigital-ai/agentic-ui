@@ -3,7 +3,7 @@ import {
   type BrowserItem,
   type BrowserSuggestion,
 } from '@ant-design/agentic-ui';
-import { Tag, theme } from 'antd';
+import { Tag, theme } from '@ant-design/agentic-ui/Primitives';
 import React from 'react';
 
 const suggestions: BrowserSuggestion[] = [

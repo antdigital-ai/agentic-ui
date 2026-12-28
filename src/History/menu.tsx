@@ -1,4 +1,4 @@
-import { ConfigProvider, Spin } from 'antd';
+import { ConfigProvider, Spin } from '../Primitives';
 import classNames from 'clsx';
 import React, { useContext } from 'react';
 import { useRefFunction } from '../Hooks/useRefFunction';

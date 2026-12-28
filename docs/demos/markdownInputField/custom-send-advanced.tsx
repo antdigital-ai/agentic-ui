@@ -7,8 +7,8 @@ import {
   HeartOutlined,
   SendOutlined,
   SettingOutlined,
-} from '@ant-design/icons';
-import { Button, Divider, Space, Tooltip } from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
+import { Button, Divider, Space, Tooltip } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const useSendHandler = () => {

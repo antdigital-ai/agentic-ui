@@ -18,7 +18,7 @@ group:
 | --- | --- |
 | [开发指南与最佳实践](/development/development-guide) | 开发流程、最佳实践、性能优化与常见问题 |
 | [组件开发指南](/development/component-development-guide) | 新建组件的目录结构与规范 |
-| [CSS-in-JS 方案指南](/development/css-in-js-guide) | @ant-design/cssinjs 样式方案 |
+| [CSS-in-JS 方案指南](/development/css-in-js-guide) | 本地样式注册与主题配置 |
 | [项目技术栈与架构说明](/development/project-overview) | 项目整体架构与技术选型 |
 | [Pull Request 提交指南](/development/pull-request-guide) | 从分支创建到合并的完整流程 |
 | [发布测试版本指南](/development/release-guide) | 版本管理与发布流程 |

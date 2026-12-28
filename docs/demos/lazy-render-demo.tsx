@@ -3,7 +3,7 @@
  * description: 展示 BaseMarkdownEditor 的懒加载功能，适用于长文档场景
  */
 import { BaseMarkdownEditor } from '@ant-design/agentic-ui';
-import { Switch } from 'antd';
+import { Switch } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useRef, useState } from 'react';
 
 // 生成长文档内容

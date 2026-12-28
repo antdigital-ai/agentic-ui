@@ -1,5 +1,5 @@
 import { Bubble, MarkdownInputField } from '@ant-design/agentic-ui';
-import { Button, Flex } from 'antd';
+import { Button, Flex } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useState } from 'react';
 import { tool } from './samples';
 

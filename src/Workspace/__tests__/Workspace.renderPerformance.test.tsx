@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import type { SegmentedProps } from 'antd';
+import type { SegmentedProps } from '../../Primitives';
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import Workspace from '..';
@@ -9,8 +9,8 @@ import type { FileNode } from '../types';
 
 const { renderNavigation } = vi.hoisted(() => ({ renderNavigation: vi.fn() }));
 
-vi.mock('antd', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('antd')>();
+vi.mock('../../Primitives', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../Primitives')>();
   return {
     ...actual,
     Segmented: (props: SegmentedProps) => {

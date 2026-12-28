@@ -1,5 +1,5 @@
 import { Plus } from '@sofa-design/icons';
-import { Divider, Dropdown } from 'antd';
+import { Divider, Dropdown } from '../../../../Primitives';
 import classNames from 'clsx';
 import React, { useContext, useMemo } from 'react';
 import { I18nContext } from '../../../../I18n';

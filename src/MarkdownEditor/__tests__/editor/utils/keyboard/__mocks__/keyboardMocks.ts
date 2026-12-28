@@ -2,7 +2,7 @@ import { vi } from 'vitest';
 
 // Mock dependencies
 export const mockAntd = () => {
-  vi.mock('antd', () => ({
+  vi.mock('../../../../../../Primitives', () => ({
     message: {
       error: vi.fn(),
       success: vi.fn(),

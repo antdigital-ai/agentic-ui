@@ -1,4 +1,4 @@
-import { theme } from 'antd';
+import { theme } from '../../Primitives';
 import React from 'react';
 import { AnswerAlert } from '../../AnswerAlert';
 import { useLocale } from '../../I18n';

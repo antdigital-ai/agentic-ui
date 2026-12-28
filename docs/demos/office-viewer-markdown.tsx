@@ -10,7 +10,7 @@ import {
   FilePptOutlined,
   FileWordOutlined,
   ZoomInOutlined,
-} from '@ant-design/icons';
+} from '@ant-design/agentic-ui/Primitives';
 import {
   Alert,
   Button,
@@ -21,7 +21,7 @@ import {
   Space,
   Tag,
   Typography,
-} from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { OFFICE_SAMPLES } from './office-viewer-samples';
 

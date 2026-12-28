@@ -1,6 +1,6 @@
 import { Workspace } from '@ant-design/agentic-ui';
 import type { FileNode } from '@ant-design/agentic-ui/Workspace/types';
-import { Input, Popover, message } from 'antd';
+import { Input, Popover, message } from '@ant-design/agentic-ui/Primitives';
 import React, { useMemo, useRef, useState } from 'react';
 
 const WorkspaceFileShareDemo: React.FC = () => {

@@ -1,4 +1,4 @@
-import { ConfigProvider, theme as antdTheme } from 'antd';
+import { ConfigProvider, theme as antdTheme } from '../../../../Primitives';
 import classNames from 'clsx';
 import React from 'react';
 import { useDetectTheme } from '../../hooks';

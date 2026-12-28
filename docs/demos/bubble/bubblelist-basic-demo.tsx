@@ -3,8 +3,8 @@ import {
   BubbleMetaData,
   MessageBubbleData,
 } from '@ant-design/agentic-ui';
-import { PlusOutlined } from '@ant-design/icons';
-import { Button, message } from 'antd';
+import { PlusOutlined } from '@ant-design/agentic-ui/Primitives';
+import { Button, message } from '@ant-design/agentic-ui/Primitives';
 import React, { useCallback, useRef, useState } from 'react';
 import { BubbleDemoCard } from './BubbleDemoCard';
 

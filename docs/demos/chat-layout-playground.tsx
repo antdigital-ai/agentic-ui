@@ -14,7 +14,7 @@ import {
   Switch,
   Tag,
   message,
-} from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
 import React, { useMemo, useRef, useState } from 'react';
 
 const generateMessages = (count: number) =>

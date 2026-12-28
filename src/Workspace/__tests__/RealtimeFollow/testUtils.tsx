@@ -3,7 +3,7 @@
  * 消除 mockLocale、TestWrapper 等重复定义
  */
 
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../Primitives';
 import React from 'react';
 import { I18nContext } from '../../../src/I18n';
 

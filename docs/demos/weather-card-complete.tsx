@@ -162,12 +162,18 @@ const WeatherCardComplete: React.FC = () => {
   };
 
   return (
-    <div style={{ display: 'flex', gap: '20px' }}>
-      <div style={{ flex: 1 }}>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+        gap: 20,
+      }}
+    >
+      <div style={{ minWidth: 0, overflowX: 'auto' }}>
         <h2>编辑表单</h2>
         <SchemaForm schema={schema} onValuesChange={handleValuesChange} />
       </div>
-      <div style={{ flex: 1 }}>
+      <div style={{ minWidth: 0, overflowX: 'auto' }}>
         <div>
           <h2>预览效果</h2>
           <SchemaRenderer schema={schema} values={formValues} />

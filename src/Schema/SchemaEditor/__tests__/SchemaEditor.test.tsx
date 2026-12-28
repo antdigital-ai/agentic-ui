@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { message } from 'antd';
+import { message } from '../../../Primitives';
 import React, { createRef } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SchemaEditor, SchemaEditorRef } from '..';
@@ -51,8 +51,8 @@ vi.mock('../../validator', () => ({
 }));
 
 // Mock antd message
-vi.mock('antd', async () => {
-  const actual = await vi.importActual('antd');
+vi.mock('../../../Primitives', async () => {
+  const actual = await vi.importActual('../../../Primitives');
   return {
     ...actual,
     message: {

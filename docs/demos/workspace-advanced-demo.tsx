@@ -1,5 +1,5 @@
 import { Workspace, type FileProps } from '@ant-design/agentic-ui';
-import { Button, Empty, Input, Switch, Tag, theme } from 'antd';
+import { Button, Empty, Input, Switch, Tag, theme } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useRef, useState } from 'react';
 
 const shellLines = [

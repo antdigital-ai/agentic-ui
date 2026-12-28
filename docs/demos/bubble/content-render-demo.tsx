@@ -1,7 +1,13 @@
 import type { BubbleProps, MessageBubbleData } from '@ant-design/agentic-ui';
 import { Bubble } from '@ant-design/agentic-ui';
-import { LoadingOutlined } from '@ant-design/icons';
-import { Button, Progress, Space, Spin, Tag } from 'antd';
+import {
+  Button,
+  LoadingOutlined,
+  Progress,
+  Space,
+  Spin,
+  Tag,
+} from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 import { BubbleDemoCard } from './BubbleDemoCard';
 
@@ -376,7 +382,7 @@ const Row = React.memo(({ title }: { title: string }) => <div>{title}</div>);
       <div style={{ padding: 24, paddingBottom: 16 }}>
         <div style={{ marginBottom: 16 }}>
           <span style={{ marginRight: 12, fontWeight: 500 }}>内容样式：</span>
-          <Space>
+          <Space wrap>
             <Button
               type={contentStyle === 'default' ? 'primary' : 'default'}
               onClick={() => setContentStyle('default')}

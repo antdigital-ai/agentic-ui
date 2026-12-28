@@ -1,4 +1,4 @@
-import { Keyframes } from '@ant-design/cssinjs';
+import { useCallback } from 'react';
 import {
   INPUT_FIELD_EDITOR_CONTENT_PADDING_MOBILE_CSS_VAR,
   MOBILE_INPUT_FIELD_EDITOR_CONTENT_PADDING_DEFAULT,
@@ -10,6 +10,7 @@ import {
   resetComponent,
   useEditorStyleRegister,
 } from '../Hooks/useStyle';
+import { Keyframes } from '../Primitives/css';
 
 // MarkdownInputField 样式常量
 // Glow border effect constants - 辉光边框效果常量
@@ -435,13 +436,19 @@ const genStyle: GenerateStyle<
  * @returns
  */
 export function useStyle(prefixCls?: string, disableHoverAnimation?: boolean) {
-  return useEditorStyleRegister('MarkdownInputField', (token) => {
-    const proChatToken = {
-      ...token,
-      componentCls: `.${prefixCls}`,
-      disableHoverAnimation,
-    };
+  return useEditorStyleRegister(
+    'MarkdownInputField',
+    useCallback(
+      (token: ChatTokenType) => {
+        const proChatToken = {
+          ...token,
+          componentCls: `.${prefixCls}`,
+          disableHoverAnimation,
+        };
 
-    return [resetComponent(proChatToken), genStyle(proChatToken)];
-  });
+        return [resetComponent(proChatToken), genStyle(proChatToken)];
+      },
+      [prefixCls, disableHoverAnimation],
+    ),
+  );
 }

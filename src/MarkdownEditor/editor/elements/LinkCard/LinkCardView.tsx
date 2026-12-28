@@ -1,4 +1,4 @@
-import { ConfigProvider, Skeleton } from 'antd';
+import { ConfigProvider, Skeleton } from '../../../../Primitives';
 import React, { useContext, useEffect, useState } from 'react';
 import { ElementProps, LinkCardNode } from '../../../el';
 import { LinkCardContent } from './LinkCardContent';

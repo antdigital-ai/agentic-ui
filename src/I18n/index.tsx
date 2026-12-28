@@ -1,4 +1,4 @@
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../Primitives';
 import React, { useContext, useEffect, useMemo, useState } from 'react';
 
 import { useRefFunction } from '../Hooks/useRefFunction';
@@ -13,7 +13,7 @@ export type LocalKeys = typeof cnLabels;
  *
  * 检测用户的语言偏好，支持多种检测方式：
  * 1. 浏览器语言设置
- * 2. Ant Design ConfigProvider 的 locale
+ * 2. Agentic UI ConfigProvider 的 locale
  * 3. localStorage 中保存的用户选择
  * 4. 默认语言
  */
@@ -135,7 +135,7 @@ export function useMergedLocale(override?: Partial<LocalKeys>): LocalKeys {
  * - 响应式语言切换
  * - 提供模板字符串编译功能
  * - 支持 localStorage 持久化语言选择
- * - 支持 Ant Design ConfigProvider 同步
+ * - 支持 Agentic UI ConfigProvider 同步
  */
 export const I18nProvide: React.FC<{
   children: React.ReactNode;
@@ -144,7 +144,7 @@ export const I18nProvide: React.FC<{
   autoDetect?: boolean;
 }> = (props) => {
   const { autoDetect = true, defaultLanguage = 'zh-CN' } = props;
-  const antdContext = useContext(ConfigProvider.ConfigContext);
+  const configContext = useContext(ConfigProvider.ConfigContext);
 
   // 初始化语言状态
   const [language, setLanguageState] = useState<'zh-CN' | 'en-US'>(() => {
@@ -161,15 +161,15 @@ export const I18nProvide: React.FC<{
     return getLocaleByLanguage(language);
   }, [language]);
 
-  // 监听 Ant Design ConfigProvider 的 locale 变化
+  // 监听 Agentic UI ConfigProvider 的 locale 变化
   useEffect(() => {
-    if (!autoDetect || !antdContext?.locale) {
+    if (!autoDetect || !configContext?.locale) {
       return;
     }
 
-    const antdLocale = antdContext.locale.locale;
-    if (antdLocale) {
-      const newLanguage = antdLocale.toLowerCase().includes('zh')
+    const providerLocale = configContext.locale.locale;
+    if (providerLocale) {
+      const newLanguage = providerLocale.toLowerCase().includes('zh')
         ? 'zh-CN'
         : 'en-US';
       if (newLanguage !== language) {
@@ -177,7 +177,7 @@ export const I18nProvide: React.FC<{
         saveUserLanguage(newLanguage);
       }
     }
-  }, [antdContext?.locale?.locale, autoDetect, language]);
+  }, [configContext?.locale?.locale, autoDetect, language]);
 
   // 语言切换处理函数
   const setLanguage = useRefFunction((newLanguage: 'zh-CN' | 'en-US') => {

@@ -3,14 +3,14 @@
  */
 import '@testing-library/jest-dom';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../Primitives';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { I18nProvide } from '../../../I18n';
 import { FileComponent } from '../../File/FileComponent';
 
-vi.mock('antd', async () => {
-  const actual = await vi.importActual('antd');
+vi.mock('../../../Primitives', async () => {
+  const actual = await vi.importActual('../../../Primitives');
   return {
     ...(actual as any),
     message: { success: vi.fn(), error: vi.fn() },

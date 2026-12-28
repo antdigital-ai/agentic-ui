@@ -1,4 +1,4 @@
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../../Primitives';
 import classNames from 'clsx';
 import React, { CSSProperties, useContext, useMemo, useState } from 'react';
 import type { RenderLeafProps } from 'slate-react';

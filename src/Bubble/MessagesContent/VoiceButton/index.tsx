@@ -1,5 +1,5 @@
 import { ChevronDown, Pause } from '@sofa-design/icons';
-import { ConfigProvider, Dropdown, Flex, Tooltip } from 'antd';
+import { ConfigProvider, Dropdown, Flex, Tooltip } from '../../../Primitives';
 import classNames from 'clsx';
 import React, { useMemo, useState } from 'react';
 import { PlayLottie } from '../../../Components/lotties/bubble-actions/Play';

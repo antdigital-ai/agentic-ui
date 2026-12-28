@@ -10,8 +10,8 @@ import {
   DownloadOutlined,
   EditOutlined,
   ShareAltOutlined,
-} from '@ant-design/icons';
-import { message, Popover } from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
+import { message, Popover } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 import { BubbleDemoCard } from './BubbleDemoCard';
 

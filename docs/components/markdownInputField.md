@@ -23,8 +23,8 @@ group:
 <code src="../demos/markdownInputField/basic.tsx" background="var(--main-bg-color)" iframe="640"></code>
 
 ```tsx
-import { Button, message } from 'antd';
-import { AimOutlined, GlobalOutlined, EditOutlined } from '@ant-design/icons';
+import { Button, message } from '@ant-design/agentic-ui/Primitives';
+import { AimOutlined, GlobalOutlined, EditOutlined } from '@ant-design/agentic-ui/Primitives';
 import { Sparkles, ChevronDown } from '@sofa-design/icons';
 import {
   ActionItemBox,
@@ -405,7 +405,7 @@ export default () => {
 
 ```tsx
 import { MarkdownInputField } from '@ant-design/agentic-ui';
-import { Button } from 'antd';
+import { Button } from '@ant-design/agentic-ui/Primitives';
 import { ChevronDown } from '@sofa-design/icons';
 
 const App = () => {
@@ -494,8 +494,8 @@ export default App;
 ### 小屏幕
 
 ```tsx
-import { Button, message } from 'antd';
-import { AimOutlined, GlobalOutlined, EditOutlined } from '@ant-design/icons';
+import { Button, message } from '@ant-design/agentic-ui/Primitives';
+import { AimOutlined, GlobalOutlined, EditOutlined } from '@ant-design/agentic-ui/Primitives';
 import { Sparkles, ChevronDown } from '@sofa-design/icons';
 import {
   ActionItemBox,
@@ -686,7 +686,7 @@ export default () => {
 ### 启用语音输入按钮（支持句级回调）
 
 ```tsx
-import { Button } from 'antd';
+import { Button } from '@ant-design/agentic-ui/Primitives';
 import {
   MarkdownInputField,
   type CreateRecognizer,
@@ -918,7 +918,7 @@ export default () => {
 - `operationBtnRender` - 自定义操作按钮渲染函数，用于在便捷操作区中添加自定义按钮
 
 ````tsx
-import { Button } from 'antd';
+import { Button } from '@ant-design/agentic-ui/Primitives';
 import {
   MarkdownInputField,
   CreateRecognizer,
@@ -1039,7 +1039,7 @@ export default () => {
 ### 启用附件功能
 
 ```tsx
-import { Button } from 'antd';
+import { Button } from '@ant-design/agentic-ui/Primitives';
 import { MarkdownInputField } from '@ant-design/agentic-ui';
 import { ChevronDown } from '@sofa-design/icons';
 export default () => {
@@ -1234,10 +1234,10 @@ uploadWithResponse?: (
 
 ### 自定义操作按钮
 
-普通操作按钮可直接使用 Ant Design 的 `Button`，通过 `toolsRender`、`actionsRender` 和 `quickActionRender` 接入输入框。
+普通操作按钮可直接使用 本库的 `Button`，通过 `toolsRender`、`actionsRender` 和 `quickActionRender` 接入输入框。
 
 ```tsx
-import { Button } from 'antd';
+import { Button } from '@ant-design/agentic-ui/Primitives';
 import { MarkdownInputField } from '@ant-design/agentic-ui';
 import { ChevronDown } from '@sofa-design/icons';
 export default () => {
@@ -1326,7 +1326,7 @@ export default () => {
 ### 获取编辑器实例
 
 ```tsx
-import { Button } from 'antd';
+import { Button } from '@ant-design/agentic-ui/Primitives';
 import { MarkdownInputField } from '@ant-design/agentic-ui';
 import { ChevronDown } from '@sofa-design/icons';
 
@@ -1384,7 +1384,7 @@ export default App;
 ### 焦点事件处理
 
 ```tsx
-import { Button } from 'antd';
+import { Button } from '@ant-design/agentic-ui/Primitives';
 import { MarkdownInputField } from '@ant-design/agentic-ui';
 import { ChevronDown } from '@sofa-design/icons';
 export default () => {
@@ -1534,8 +1534,8 @@ export default () => {
 ### 技能模式
 
 ```tsx
-import { Tag, Button, Space, Switch, Divider } from 'antd';
-import { ExperimentOutlined, SettingOutlined } from '@ant-design/icons';
+import { Tag, Button, Space, Switch, Divider } from '@ant-design/agentic-ui/Primitives';
+import { ExperimentOutlined, SettingOutlined } from '@ant-design/agentic-ui/Primitives';
 import { MarkdownInputField } from '@ant-design/agentic-ui';
 
 export default () => {

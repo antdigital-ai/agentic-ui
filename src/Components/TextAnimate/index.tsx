@@ -1,7 +1,7 @@
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../Primitives';
 import classNames from 'clsx';
 import { isNumber, isObject, isString } from 'lodash-es';
-import toArray from 'rc-util/lib/Children/toArray';
+import toArray from '../../Primitives/toArray';
 import React, {
   ElementType,
   memo,

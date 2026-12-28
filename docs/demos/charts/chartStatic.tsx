@@ -1,6 +1,6 @@
 import { ChartStatistic } from '@ant-design/agentic-ui';
-import { InfoCircleFilled } from '@ant-design/icons';
-import { Card, Divider } from 'antd';
+import { InfoCircleFilled } from '@ant-design/agentic-ui/Primitives';
+import { Card, Divider } from '@ant-design/agentic-ui/Primitives';
 import React from 'react';
 
 const ChartStatisticDemo: React.FC = () => {

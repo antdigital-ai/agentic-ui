@@ -1,5 +1,5 @@
 import { Star, StarFill, Trash2 } from '@sofa-design/icons';
-import { Popconfirm, Space } from 'antd';
+import { Popconfirm, Space } from '../../Primitives';
 import React, { useContext, useState } from 'react';
 import { ActionIconBox } from '../../Components/ActionIconBox';
 import { I18nContext } from '../../I18n';

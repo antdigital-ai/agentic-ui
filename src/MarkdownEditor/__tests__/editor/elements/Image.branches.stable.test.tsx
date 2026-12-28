@@ -19,7 +19,7 @@ const mocks = vi.hoisted(() => ({
   removeNodesSpy: vi.fn(),
 }));
 
-vi.mock('@ant-design/icons', () => ({
+vi.mock('../../../../Primitives/icons', () => ({
   BlockOutlined: () => <span data-testid="block-icon" />,
   DeleteFilled: () => <span data-testid="delete-icon" />,
   LoadingOutlined: () => <span data-testid="loading-icon" />,
@@ -62,7 +62,7 @@ vi.mock('slate-react', async (importOriginal) => {
   };
 });
 
-vi.mock('antd', () => ({
+vi.mock('../../../../Primitives', () => ({
   Image: (props: any) => (
     <img
       data-testid="antd-image"

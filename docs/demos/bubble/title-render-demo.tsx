@@ -1,13 +1,17 @@
 import type { BubbleProps } from '@ant-design/agentic-ui';
 import { Bubble } from '@ant-design/agentic-ui';
 import {
+  Avatar,
+  Badge,
+  Button,
   CheckCircleOutlined,
   ClockCircleOutlined,
   ExclamationCircleOutlined,
   RobotOutlined,
+  Space,
+  Tag,
   UserOutlined,
-} from '@ant-design/icons';
-import { Avatar, Badge, Button, Space, Tag } from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 import {
   createAssistantMessage,
@@ -252,7 +256,7 @@ export default () => {
         <h3>titleRender 自定义标题渲染</h3>
         <div style={{ marginBottom: 16 }}>
           <span style={{ marginRight: 12, fontWeight: 500 }}>标题样式：</span>
-          <Space>
+          <Space wrap>
             {(Object.keys(TITLE_STYLE_LABELS) as TitleStyle[]).map((key) => (
               <Button
                 key={key}

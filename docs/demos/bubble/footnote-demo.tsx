@@ -6,9 +6,9 @@ import {
   VisualList,
   VisualListItem,
 } from '@ant-design/agentic-ui';
-import { LinkOutlined } from '@ant-design/icons';
+import { LinkOutlined } from '@ant-design/agentic-ui/Primitives';
 import { ArrowUpRight } from '@sofa-design/icons';
-import { Popover } from 'antd';
+import { Popover } from '@ant-design/agentic-ui/Primitives';
 import React, { useMemo, useRef } from 'react';
 
 function isValidUrl(input: string) {

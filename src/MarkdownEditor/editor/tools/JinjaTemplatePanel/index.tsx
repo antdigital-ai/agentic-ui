@@ -1,6 +1,6 @@
-import { CloseOutlined } from '@ant-design/icons';
+import { CloseOutlined } from '../../../../Primitives/icons';
 import { Info } from '@sofa-design/icons';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../../Primitives';
 import classNames from 'clsx';
 import isHotkey from 'is-hotkey';
 import React, { useEffect, useMemo, useRef, useState } from 'react';

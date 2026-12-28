@@ -1,4 +1,4 @@
-import { Popover } from 'antd';
+import { Popover } from '../../Primitives';
 import React, { useContext, useLayoutEffect, useMemo, useRef } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useLocale } from '../../I18n';

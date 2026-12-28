@@ -1,4 +1,4 @@
-import { Avatar, theme, type AvatarProps } from 'antd';
+import { Avatar, theme, type AvatarProps } from '../../Primitives';
 
 import classNames from 'clsx';
 import React from 'react';

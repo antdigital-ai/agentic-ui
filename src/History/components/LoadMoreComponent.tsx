@@ -1,4 +1,4 @@
-import { EllipsisOutlined, LoadingOutlined } from '@ant-design/icons';
+import { EllipsisOutlined, LoadingOutlined } from '../../Primitives/icons';
 import React, { useContext, useState } from 'react';
 import { useRefFunction } from '../../Hooks/useRefFunction';
 import { I18nContext } from '../../I18n';

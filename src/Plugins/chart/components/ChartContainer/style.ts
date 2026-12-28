@@ -10,19 +10,28 @@ const genStyle: GenStyleFn<'ChartContainer'> = (token) => {
       flexDirection: 'column',
       // 响应式边框样式
       borderRadius: '6px',
+      'canvas:focus-visible': {
+        outline: '2px solid ' + token.colorPrimary,
+        outlineOffset: 2,
+        borderRadius: token.borderRadiusSM,
+      },
       padding: '12px',
-      minWidth: '300px',
+      minWidth: 'min(300px, 100%)',
 
       // 浅色主题边框
       '&&-light-theme': {
         border: '1px solid var(--color-gray-border-light)',
-        backgroundColor: 'var(--color-gray-bg-card-white)',
+        backgroundColor: 'var(--agentic-chart-light-bg, #fff)',
+        color: '#20242c',
+        colorScheme: 'light',
       },
 
       // 深色主题：略浅于纯黑页面底，与雷达等图表的「卡片」层次一致
       '&&-dark-theme': {
         border: '1px solid rgba(255, 255, 255, 0.08)',
-        backgroundColor: 'var(--color-gray-bg-page-dark)',
+        backgroundColor: 'var(--agentic-chart-dark-bg, #181c24)',
+        color: '#f1f5f9',
+        colorScheme: 'dark',
       },
 
       // 移动端适配
@@ -31,7 +40,7 @@ const genStyle: GenStyleFn<'ChartContainer'> = (token) => {
         padding: '12px',
         margin: '0 auto',
         maxWidth: '100%',
-        minWidth: '225px',
+        minWidth: 'min(225px, 100%)',
       },
 
       // 桌面端适配
@@ -39,7 +48,7 @@ const genStyle: GenStyleFn<'ChartContainer'> = (token) => {
         borderRadius: '8px',
         padding: '16px',
         margin: 'initial',
-        maxWidth: 'none',
+        maxWidth: '100%',
       },
 
       '&&-borderless': {
@@ -47,9 +56,8 @@ const genStyle: GenStyleFn<'ChartContainer'> = (token) => {
         padding: 0,
       },
 
-      // 错误边界容器样式（简化版，使用 antd Result 组件）
+      // 错误边界容器样式
       '&&-error-boundary': {
-        // antd Result 组件已经有完善的样式，这里只需要基础容器样式
         minHeight: '200px',
       },
 

@@ -4,10 +4,10 @@
  * @author Code Plugin Team
  */
 
-import { SearchOutlined } from '@ant-design/icons';
-import { AutoComplete, Button, Input, Popover } from 'antd';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { I18nContext } from '../../../I18n';
+import { AutoComplete, Button, Input, Popover } from '../../../Primitives';
+import { SearchOutlined } from '../../../Primitives/icons';
 import { langIconMap } from '../langIconMap';
 import { langOptions } from '../utils/langOptions';
 import { LoadImage } from './LoadImage';
@@ -137,7 +137,7 @@ export const LanguageSelector = (props: LanguageSelectorProps) => {
             style={{ width: 200 }}
             filterOption={(text, item) => {
               // 根据输入的文本过滤语言选项
-              return !!item?.value.includes(text);
+              return !!item?.value.toLowerCase().includes(text.toLowerCase());
             }}
             onSelect={(selectedLanguage) => {
               // 选择语言后执行回调并关闭弹层

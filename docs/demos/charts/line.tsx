@@ -1,5 +1,5 @@
 import { LineChart, LineChartDataItem } from '@ant-design/agentic-ui';
-import { Button } from 'antd';
+import { Button } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const DynamicLineChartExample: React.FC = () => {
@@ -499,10 +499,6 @@ const DynamicLineChartExample: React.FC = () => {
 
   return (
     <div style={{ padding: '12px' }}>
-      <h2 style={{ marginBottom: '20px', color: '#333' }}>
-        动态折线图使用示例
-      </h2>
-
       <div
         style={{
           marginBottom: '20px',
@@ -515,17 +511,9 @@ const DynamicLineChartExample: React.FC = () => {
           随机更新数据
         </Button>
 
-        <div
-          style={{
-            padding: '8px 12px',
-            backgroundColor: '#fff',
-            borderRadius: '4px',
-            fontSize: '12px',
-            color: '#666',
-          }}
-        >
-          💡 使用扁平化数据结构，包含 xtitle 和 ytitle 字段，支持内置二级筛选。
-        </div>
+        <span style={{ alignSelf: 'center', fontSize: 14 }}>
+          切换地区和指标，对比本周与上周的数据。
+        </span>
       </div>
 
       <div style={{ marginBottom: '20px' }}>
@@ -533,26 +521,25 @@ const DynamicLineChartExample: React.FC = () => {
           title="动态折线图使用示例"
           data={data}
           width="100%"
-          height={500}
+          height={360}
         />
       </div>
 
-      {/* 数据格式说明 */}
-      <div
+      <details
         style={{
           marginTop: '20px',
-          backgroundColor: '#f0f8ff',
+          backgroundColor: 'var(--color-gray-bg-page-light)',
           padding: '15px',
           borderRadius: '8px',
         }}
       >
-        <h4 style={{ marginTop: 0, color: '#333' }}>扁平化数据格式示例：</h4>
+        <summary style={{ cursor: 'pointer' }}>查看数据格式</summary>
         <pre
           style={{
-            backgroundColor: '#fff',
+            backgroundColor: 'var(--color-gray-bg-card-white)',
             padding: '10px',
             borderRadius: '4px',
-            fontSize: '11px',
+            fontSize: '13px',
             margin: 0,
             overflow: 'auto',
           }}
@@ -589,7 +576,7 @@ const DynamicLineChartExample: React.FC = () => {
   // ... 更多数据
 ]`}
         </pre>
-      </div>
+      </details>
     </div>
   );
 };

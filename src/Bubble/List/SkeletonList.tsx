@@ -1,4 +1,4 @@
-import { Flex, Skeleton } from 'antd';
+import { Flex, Skeleton } from '../../Primitives';
 import React, { memo } from 'react';
 
 const SkeletonList = memo(() => {

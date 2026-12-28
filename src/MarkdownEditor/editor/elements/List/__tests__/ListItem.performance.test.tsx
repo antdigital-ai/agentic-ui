@@ -17,8 +17,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { EditorStoreContext } from '../../../store';
 import { ListItem } from '../ListItem';
 
-vi.mock('antd', async (importOriginal) => {
-  const original = await importOriginal<typeof import('antd')>();
+vi.mock('../../../../../Primitives', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../../../../../Primitives')>();
   return {
     ...original,
     Dropdown: ({

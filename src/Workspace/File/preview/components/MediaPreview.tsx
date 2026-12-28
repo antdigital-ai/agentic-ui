@@ -1,4 +1,4 @@
-import { Image } from 'antd';
+import { Image } from '../../../../Primitives';
 import classNames from 'clsx';
 import React, { type FC } from 'react';
 import type { FileNode } from '../../../types';

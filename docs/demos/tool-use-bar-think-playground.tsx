@@ -3,7 +3,7 @@ import {
   type ToolUseBarThinkProps,
 } from '@ant-design/agentic-ui';
 import { Brain, Sparkles, Terminal } from '@sofa-design/icons';
-import { Button, Card, Divider, Input, Select, Space, Switch, Tag } from 'antd';
+import { Button, Card, Divider, Input, Select, Space, Switch, Tag } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useMemo, useState } from 'react';
 
 const SHORT_CONTENT = `（示例）正在分析问题：用户希望优化 React 项目首屏渲染时间。先看 bundle 体积，再看组件树。`;

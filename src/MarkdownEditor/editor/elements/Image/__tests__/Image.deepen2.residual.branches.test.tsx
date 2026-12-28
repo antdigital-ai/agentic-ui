@@ -13,7 +13,7 @@ const storeState: any = {
   readonly: true,
 };
 
-vi.mock('antd', () => ({
+vi.mock('../../../../../Primitives', () => ({
   Image: (props: any) => (
     <img
       data-testid="antd-img"

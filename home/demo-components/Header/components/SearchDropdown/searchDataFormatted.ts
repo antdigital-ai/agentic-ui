@@ -358,7 +358,7 @@ export const searchResults: SearchResultItem[] = [
     type: 'doc',
     title: 'CSS-in-JS 方案指南',
     description:
-      '方案简介：agentic-ui 项目采用 @ant-design/cssinjs 作为 CSS-in-JS 解决方案，提供类型安全、主题定制、动态样式等现代化样式管理能力。',
+      'Agentic UI 内置样式注册器和主题配置，支持自定义颜色、组件样式和前缀。',
     url: '/development/css-in-js-guide',
   },
   {

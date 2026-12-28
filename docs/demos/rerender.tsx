@@ -1,12 +1,15 @@
 /* eslint-disable @typescript-eslint/no-loop-func */
 import { MarkdownRenderer, useAutoScroll } from '@ant-design/agentic-ui';
 import {
+  Button,
   ClearOutlined,
+  Input,
   PauseCircleOutlined,
   PlayCircleOutlined,
+  Radio,
   ReloadOutlined,
-} from '@ant-design/icons';
-import { Button, Input, Radio, Space } from 'antd';
+  Space,
+} from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useRef, useState } from 'react';
 import { newEnergyFundContent } from './shared/newEnergyFundContent';
 import { RERENDER_CARD_APPENDIX } from './shared/rerenderCardAppendix';
@@ -204,11 +207,11 @@ export const RerenderMdDemo = () => {
           boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
         }}
       >
-        <Space>
+        <Space wrap>
           <span>速度：</span>
           <Radio.Group
             value={speed}
-            onChange={(e) => setSpeed(e.target.value)}
+            onChange={(e) => setSpeed(e.target.value as SpeedType)}
             buttonStyle="solid"
           >
             <Radio.Button value="block">逐块</Radio.Button>
@@ -236,15 +239,23 @@ export const RerenderMdDemo = () => {
           )}
         </Space>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'row', gap: 24 }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns:
+            'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+          gap: 24,
+        }}
+      >
         <Input.TextArea
           value={content}
           onChange={handleSourceChange}
           aria-label="Markdown 源码，可直接编辑"
           style={{
-            width: 'calc(50vw - 32px)',
+            width: '100%',
+            minWidth: 0,
             whiteSpace: 'pre-wrap',
-            minHeight: 'calc(100vh - 280px)',
+            height: 'clamp(160px, calc(100vw - 320px), 65vh)',
             backgroundColor: '#f0f0f0',
             padding: 16,
             borderRadius: 8,

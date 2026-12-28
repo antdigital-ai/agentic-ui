@@ -1,4 +1,4 @@
-import { ConfigProvider, Tooltip, theme as antdTheme } from 'antd';
+import { ConfigProvider, Tooltip, theme as antdTheme } from '../../Primitives';
 import classNames from 'clsx';
 import React, { useContext, useEffect, useMemo } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';

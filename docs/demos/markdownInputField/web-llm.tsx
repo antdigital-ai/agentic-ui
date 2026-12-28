@@ -5,7 +5,7 @@ import {
   MarkdownInputField,
 } from '@ant-design/agentic-ui';
 import type { MLCEngine } from '@mlc-ai/web-llm';
-import { Alert, Button, Card, Progress, Space, Typography } from 'antd';
+import { Alert, Button, Card, Progress, Space, Typography } from '@ant-design/agentic-ui/Primitives';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 const { Paragraph, Text, Title } = Typography;

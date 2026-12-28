@@ -1,5 +1,5 @@
 import { MarkdownInputField } from '@ant-design/agentic-ui';
-import { Typography } from 'antd';
+import { Typography } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 import { pageStyle } from './_constants';
 import { useDemoSend } from './useDemoSend';

@@ -6,6 +6,8 @@ const genStyle: GenStyleFn<'LayoutHeader'> = (token) => {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
+      flexWrap: 'wrap',
+      rowGap: 4,
       padding: '0 var(--padding-4x)',
       backgroundColor: 'var(--color-gray-bg-page-light)',
       minHeight: '48px',
@@ -19,6 +21,8 @@ const genStyle: GenStyleFn<'LayoutHeader'> = (token) => {
         display: 'flex',
         alignItems: 'center',
         gap: 'var(--margin-2x)',
+        maxWidth: '100%',
+        flexWrap: 'wrap',
 
         '&-title': {
           fontSize: 'var(--font-size-lg)',
@@ -26,6 +30,7 @@ const genStyle: GenStyleFn<'LayoutHeader'> = (token) => {
           color: 'var(--color-gray-text-default)',
           margin: 0,
           lineHeight: '1.4',
+          overflowWrap: 'anywhere',
         },
 
         '&-separator': {
@@ -40,6 +45,8 @@ const genStyle: GenStyleFn<'LayoutHeader'> = (token) => {
         display: 'flex',
         alignItems: 'center',
         gap: 'var(--margin-2x)',
+        maxWidth: '100%',
+        flexWrap: 'wrap',
       },
     },
   };

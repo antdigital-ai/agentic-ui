@@ -1,4 +1,4 @@
-import { CloseCircleFilled } from '@ant-design/icons';
+import { CloseCircleFilled } from '../Primitives/icons';
 import {
   ChevronsDownUp,
   ChevronsUpDown,
@@ -6,7 +6,7 @@ import {
   Loader,
   Sparkles,
 } from '@sofa-design/icons';
-import { ConfigProvider, Descriptions, Drawer, Typography } from 'antd';
+import { ConfigProvider, Descriptions, Drawer, Typography } from '../Primitives';
 import classNames from 'clsx';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';

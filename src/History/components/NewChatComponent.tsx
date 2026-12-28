@@ -1,5 +1,5 @@
 import { AiAgentManagement } from '@sofa-design/icons';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../Primitives';
 import React, { useContext, useState } from 'react';
 import { useRefFunction } from '../../Hooks/useRefFunction';
 import { I18nContext } from '../../I18n';

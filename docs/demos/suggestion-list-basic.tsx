@@ -3,7 +3,7 @@ import {
   MessageBubbleData,
   SuggestionList,
 } from '@ant-design/agentic-ui';
-import { message } from 'antd';
+import { message } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 import { BubbleDemoCard } from './bubble/BubbleDemoCard';
 
@@ -103,6 +103,8 @@ export default function SuggestionListBasicDemo() {
                   marginTop: 0,
                   marginLeft: 10,
                   width: 'fit-content',
+                  maxWidth: 'calc(100% - 10px)',
+                  overflowWrap: 'anywhere',
                 }}
               >
                 <SuggestionList
@@ -148,6 +150,8 @@ export default function SuggestionListBasicDemo() {
                 style={{
                   marginLeft: 10,
                   width: 'fit-content',
+                  maxWidth: 'calc(100% - 10px)',
+                  overflowWrap: 'anywhere',
                 }}
               >
                 <SuggestionList

@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { Modal } from 'antd';
+import { Modal } from '../../../../Primitives';
 import copy from 'copy-to-clipboard';
 import React from 'react';
 import { Transforms } from 'slate';
@@ -10,7 +10,7 @@ import { ReadonlyBaseBar } from '../../../../MarkdownEditor/editor/tools/ToolBar
 
 // Mock 依赖
 vi.mock('copy-to-clipboard');
-vi.mock('antd', () => ({
+vi.mock('../../../../Primitives', () => ({
   message: {
     success: vi.fn(),
   },

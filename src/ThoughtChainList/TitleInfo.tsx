@@ -5,7 +5,7 @@ import {
   TableProperties,
   Wrench,
 } from '@sofa-design/icons';
-import { Popover } from 'antd';
+import { Popover } from '../Primitives';
 import classNames from 'clsx';
 import React, { useContext, useMemo } from 'react';
 import { DocMeta } from '.';

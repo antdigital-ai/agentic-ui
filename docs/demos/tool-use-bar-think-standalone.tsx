@@ -55,7 +55,7 @@ const ToolUseBarThinkDemo = () => {
           display: 'flex',
           flexDirection: 'column',
           gap: '16px',
-          width: '100vw',
+          width: '100%',
         }}
       >
         {/* Loading 状态 */}

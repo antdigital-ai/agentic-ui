@@ -103,19 +103,25 @@ const genStyle: GenStyleFn<'VisualList'> = (token) => {
     },
     [`${token.componentCls}-container`]: {
       position: 'relative',
-      borderRadius: '200px',
-      height: 28,
+      borderRadius: 14,
+      boxSizing: 'border-box',
+      maxWidth: '100%',
+      minHeight: 28,
       display: 'flex',
       alignItems: 'center',
       gap: 6,
       width: 'max-content',
-      padding: '0 8px',
+      padding: '3px 8px',
       background: 'var(--color-gray-bg-card-white)',
       boxShadow: 'var(--shadow-control-base)',
     },
 
     // 描述文字样式
     [`${token.componentCls}-description`]: {
+      minWidth: 0,
+      flexShrink: 0,
+      maxWidth: '60%',
+      overflowWrap: 'anywhere',
       fontSize: '13px',
       fontWeight: 'normal',
       lineHeight: '22px',

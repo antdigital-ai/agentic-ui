@@ -85,8 +85,11 @@ test('相同正文 demo 空闲期间保留用户编辑，点击按钮才重置',
   await page.goto('/~demos/docs-demos-same-render');
   const editor = page.locator('[data-slate-editor]');
   await expect(editor).toBeVisible();
-  await editor.click();
-  await page.keyboard.press('ControlOrMeta+End');
+  // The midpoint can hit the embedded code editor instead of the Slate body.
+  await editor
+    .getByText('本文展示了现代代码编辑器的核心技术实现方案', { exact: false })
+    .click();
+  await page.keyboard.press('End');
   await page.keyboard.type('DEMO_PRESERVE_EDIT');
   await expect(editor).toContainText('DEMO_PRESERVE_EDIT');
   // Wait past the former 1 second reset interval.

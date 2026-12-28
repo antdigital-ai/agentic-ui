@@ -26,7 +26,7 @@ const customCodeBlockPlugin: MarkdownEditorPlugin = {
     },
   ],
   elements: {
-    'warning-code': ({ attributes, children, element }) => (
+    'warning-code': ({ attributes, children }) => (
       <div
         {...attributes}
         style={{
@@ -55,9 +55,8 @@ const customCodeBlockPlugin: MarkdownEditorPlugin = {
             whiteSpace: 'pre-wrap',
           }}
         >
-          {(element as any).value}
+          {children}
         </pre>
-        {children}
       </div>
     ),
   },
@@ -80,7 +79,7 @@ const customBlockquotePlugin: MarkdownEditorPlugin = {
       convert: (node: any) =>
         ({
           type: 'tip-blockquote',
-          children: node.children || [],
+          children: [{ text: node.children[0].children[0].value }],
         }) as any,
     },
   ],
@@ -89,7 +88,15 @@ const customBlockquotePlugin: MarkdownEditorPlugin = {
       match: (node: any) => node.type === 'tip-blockquote',
       convert: (node: any) => ({
         type: 'blockquote',
-        children: node.children || [],
+        children: [
+          {
+            type: 'paragraph',
+            children: node.children.map((child: { text: string }) => ({
+              type: 'text',
+              value: child.text,
+            })),
+          },
+        ],
       }),
     },
   ],

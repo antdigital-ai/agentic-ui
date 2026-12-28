@@ -1,4 +1,4 @@
-import { Input, Spin } from 'antd';
+import { Input, Spin } from '../../Primitives';
 import React, { useContext, useRef, useState } from 'react';
 import { ActionIconBox } from '../../Components/ActionIconBox';
 import useClickAway from '../../Hooks/useClickAway';

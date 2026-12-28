@@ -1,5 +1,5 @@
 import { Paperclip } from '@sofa-design/icons';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../Primitives';
 import classNames from 'clsx';
 import React, { useContext } from 'react';
 import type { LocalKeys } from '../../I18n';

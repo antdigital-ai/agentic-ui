@@ -7,7 +7,7 @@ import {
   FileImageOutlined,
   InfoCircleOutlined,
   UploadOutlined,
-} from '@ant-design/icons';
+} from '@ant-design/agentic-ui/Primitives';
 import {
   Button,
   Card,
@@ -17,7 +17,7 @@ import {
   Space,
   Tooltip,
   message,
-} from 'antd';
+} from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 type RenderProps = Parameters<NonNullable<AttachmentButtonProps['render']>>[0];

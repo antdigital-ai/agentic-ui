@@ -1,6 +1,6 @@
-import { LoadingOutlined } from '@ant-design/icons';
+import { LoadingOutlined } from '../../Primitives/icons';
 import { TextOptimize } from '@sofa-design/icons';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../Primitives';
 import React, { useContext } from 'react';
 
 import { ErrorBoundary } from 'react-error-boundary';

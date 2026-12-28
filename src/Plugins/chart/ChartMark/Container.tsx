@@ -1,5 +1,5 @@
 import { Chart } from 'chart.js';
-import ResizeObserver from 'rc-resize-observer';
+import ResizeObserver from '../../../Primitives/ResizeObserver';
 import React, { useEffect, useRef, useState } from 'react';
 import { debounce } from '../utils';
 

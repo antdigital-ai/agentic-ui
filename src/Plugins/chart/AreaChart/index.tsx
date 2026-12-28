@@ -1,4 +1,3 @@
-import { ConfigProvider } from 'antd';
 import {
   ChartData,
   Chart as ChartJS,
@@ -8,6 +7,7 @@ import {
 import classNames from 'clsx';
 import React, { useContext, useLayoutEffect, useMemo, useRef } from 'react';
 import { Line } from 'react-chartjs-2';
+import { ConfigProvider } from '../../../Primitives';
 import {
   ChartContainer,
   ChartContainerProps,
@@ -35,6 +35,7 @@ import {
   registerLineChartComponents,
   resolveCssVariable,
 } from '../utils';
+import { chartNavigation } from '../utils/chartNavigation';
 import { useStyle } from './style';
 
 /**
@@ -350,6 +351,7 @@ const AreaChart: React.FC<AreaChartProps> = ({
 
   const options: ChartOptions<'line'> = {
     responsive: true,
+    interaction: { mode: 'index', axis: 'x', intersect: false },
     maintainAspectRatio: false,
     plugins: {
       legend: {
@@ -358,7 +360,7 @@ const AreaChart: React.FC<AreaChartProps> = ({
         align: legendAlign,
         labels: {
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12, weight: 'normal' },
+          font: { size: isMobile ? 11 : 12, weight: 'normal' },
           padding: isMobile ? 10 : 12,
           usePointStyle: true,
           pointStyle: 'rectRounded',
@@ -377,10 +379,14 @@ const AreaChart: React.FC<AreaChartProps> = ({
         borderWidth: 1,
         cornerRadius: isMobile ? 6 : 8,
         displayColors: true,
+        padding: 10,
+        boxPadding: 4,
+        usePointStyle: true,
+        caretPadding: 8,
         callbacks: {
           label: (context) => {
             const label = context.dataset.label || '';
-            const y = context.parsed.y;
+            const y = context.formattedValue ?? context.parsed.y;
             return `${label}: ${y}`;
           },
         },
@@ -394,7 +400,7 @@ const AreaChart: React.FC<AreaChartProps> = ({
           display: !!xTitle,
           text: xTitle,
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12, weight: 'normal' },
+          font: { size: isMobile ? 11 : 12, weight: 'normal' },
           align: 'end',
         },
         grid: {
@@ -406,7 +412,7 @@ const AreaChart: React.FC<AreaChartProps> = ({
         },
         ticks: {
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12 },
+          font: { size: isMobile ? 11 : 12 },
           padding: isMobile ? 10 : 12,
         },
         border: {
@@ -421,7 +427,7 @@ const AreaChart: React.FC<AreaChartProps> = ({
           display: !!yTitle,
           text: yTitle,
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12, weight: 'normal' },
+          font: { size: isMobile ? 11 : 12, weight: 'normal' },
           align: 'end',
         },
         grid: {
@@ -433,7 +439,7 @@ const AreaChart: React.FC<AreaChartProps> = ({
         },
         ticks: {
           color: axisTextColor,
-          font: { size: isMobile ? 10 : 12 },
+          font: { size: isMobile ? 11 : 12 },
           padding: isMobile ? 10 : 12,
         },
         border: {
@@ -464,7 +470,6 @@ const AreaChart: React.FC<AreaChartProps> = ({
   const rootClassName = classNames(classNamesProp?.root, className);
   const rootStyle = {
     width: responsiveWidth,
-    height: responsiveHeight,
     ...style,
     ...stylesProp?.root,
   };
@@ -537,7 +542,15 @@ const AreaChart: React.FC<AreaChartProps> = ({
         className={`${baseClassName}-wrapper`}
         style={{ marginTop: '20px', height: responsiveHeight }}
       >
-        <Line ref={chartRef} data={processedData} options={options} />
+        <Line
+          ref={chartRef}
+          tabIndex={0}
+          aria-label={title}
+          aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape"
+          plugins={[chartNavigation]}
+          data={processedData}
+          options={options}
+        />
       </div>
     </ChartContainer>
   );

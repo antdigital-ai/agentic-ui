@@ -1,4 +1,4 @@
-import { Progress, ProgressProps } from 'antd';
+import { Progress, ProgressProps } from '../../Primitives';
 import React, { cloneElement } from 'react';
 import { LoadingLottie, LoadingLottieProps } from '../lotties/LoadingLottie';
 

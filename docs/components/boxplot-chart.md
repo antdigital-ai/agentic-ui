@@ -31,7 +31,7 @@ group:
 | classNames            | 自定义CSS类名（支持对象格式，为每层DOM设置类名）                                                                   | `ChartClassNames`                                | -          | -    |
 | styles                | 自定义样式对象                                                                                                     | `ChartStyles`                                    | -          | -    |
 | dataTime              | 数据时间                                                                                                           | `string`                                         | -          | -    |
-| theme                 | 图表与容器主题；`dark` 时容器内嵌 Ant Design 暗色算法，工具栏/筛选与画布一致；暗色下图例色块无白边，与浅色视觉区分 | `'dark' \| 'light'`                              | `'light'`  | -    |
+| theme                 | 图表与容器主题；`dark` 时容器内嵌 内置暗色算法，工具栏/筛选与画布一致；暗色下图例色块无白边，与浅色视觉区分 | `'dark' \| 'light'`                              | `'light'`  | -    |
 | color                 | 自定义主色，支持 CSS 变量                                                                                          | `string \| string[]`                             | -          | -    |
 | showLegend            | 是否显示图例                                                                                                       | `boolean`                                        | `true`     | -    |
 | legendPosition        | 图例位置                                                                                                           | `'top' \| 'left' \| 'bottom' \| 'right'`         | `'bottom'` | -    |

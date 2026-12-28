@@ -2,7 +2,7 @@
  * VisualList deepen2：卸载后 mouse handlers 早退不抛。
  */
 import { cleanup, fireEvent, render } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../Primitives';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { VisualList } from '../index';

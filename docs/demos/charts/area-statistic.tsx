@@ -2,209 +2,31 @@ import { AreaChart, AreaChartDataItem } from '@ant-design/agentic-ui';
 import React from 'react';
 
 const AreaChartStatisticExample: React.FC = () => {
-  // 保留 Q1~Q4 作为系列，每个系列提供多个点，形成连续面积
-  const data: AreaChartDataItem[] = [
-    // 营收：Q1
-    {
-      category: '营收数据',
-      type: 'Q1',
-      x: 1,
-      y: 15000,
-      xtitle: '季度',
-      ytitle: '营收金额',
-    },
-    {
-      category: '营收数据',
-      type: 'Q1',
-      x: 2,
-      y: 18000,
-      xtitle: '季度',
-      ytitle: '营收金额',
-    },
-    {
-      category: '营收数据',
-      type: 'Q1',
-      x: 3,
-      y: 22000,
-      xtitle: '季度',
-      ytitle: '营收金额',
-    },
-    // 营收：Q2
-    {
-      category: '营收数据',
-      type: 'Q2',
-      x: 4,
-      y: 23000,
-      xtitle: '季度',
-      ytitle: '营收金额',
-    },
-    {
-      category: '营收数据',
-      type: 'Q2',
-      x: 5,
-      y: 25000,
-      xtitle: '季度',
-      ytitle: '营收金额',
-    },
-    {
-      category: '营收数据',
-      type: 'Q2',
-      x: 6,
-      y: 28000,
-      xtitle: '季度',
-      ytitle: '营收金额',
-    },
-    // 营收：Q3
-    {
-      category: '营收数据',
-      type: 'Q3',
-      x: 7,
-      y: 24000,
-      xtitle: '季度',
-      ytitle: '营收金额',
-    },
-    {
-      category: '营收数据',
-      type: 'Q3',
-      x: 8,
-      y: 27000,
-      xtitle: '季度',
-      ytitle: '营收金额',
-    },
-    {
-      category: '营收数据',
-      type: 'Q3',
-      x: 9,
-      y: 30000,
-      xtitle: '季度',
-      ytitle: '营收金额',
-    },
-    // 营收：Q4
-    {
-      category: '营收数据',
-      type: 'Q4',
-      x: 10,
-      y: 26000,
-      xtitle: '季度',
-      ytitle: '营收金额',
-    },
-    {
-      category: '营收数据',
-      type: 'Q4',
-      x: 11,
-      y: 29000,
-      xtitle: '季度',
-      ytitle: '营收金额',
-    },
-    {
-      category: '营收数据',
-      type: 'Q4',
-      x: 12,
-      y: 32000,
-      xtitle: '季度',
-      ytitle: '营收金额',
-    },
+  const monthly = (metric: string, values: number[]): AreaChartDataItem[] =>
+    values.map((y, index) => ({
+      category: metric + '数据',
+      type: metric,
+      x: index + 1,
+      y,
+      xtitle: '月份',
+      ytitle: metric + '金额',
+    }));
 
-    // 成本：Q1
-    {
-      category: '成本数据',
-      type: 'Q1',
-      x: 1,
-      y: 8000,
-      xtitle: '季度',
-      ytitle: '成本金额',
-    },
-    {
-      category: '成本数据',
-      type: 'Q1',
-      x: 2,
-      y: 9500,
-      xtitle: '季度',
-      ytitle: '成本金额',
-    },
-    {
-      category: '成本数据',
-      type: 'Q1',
-      x: 3,
-      y: 11000,
-      xtitle: '季度',
-      ytitle: '成本金额',
-    },
-    // 成本：Q2
-    {
-      category: '成本数据',
-      type: 'Q2',
-      x: 4,
-      y: 12000,
-      xtitle: '季度',
-      ytitle: '成本金额',
-    },
-    {
-      category: '成本数据',
-      type: 'Q2',
-      x: 5,
-      y: 13500,
-      xtitle: '季度',
-      ytitle: '成本金额',
-    },
-    {
-      category: '成本数据',
-      type: 'Q2',
-      x: 6,
-      y: 15000,
-      xtitle: '季度',
-      ytitle: '成本金额',
-    },
-    // 成本：Q3
-    {
-      category: '成本数据',
-      type: 'Q3',
-      x: 7,
-      y: 14500,
-      xtitle: '季度',
-      ytitle: '成本金额',
-    },
-    {
-      category: '成本数据',
-      type: 'Q3',
-      x: 8,
-      y: 16000,
-      xtitle: '季度',
-      ytitle: '成本金额',
-    },
-    {
-      category: '成本数据',
-      type: 'Q3',
-      x: 9,
-      y: 17500,
-      xtitle: '季度',
-      ytitle: '成本金额',
-    },
-    // 成本：Q4
-    {
-      category: '成本数据',
-      type: 'Q4',
-      x: 10,
-      y: 17000,
-      xtitle: '季度',
-      ytitle: '成本金额',
-    },
-    {
-      category: '成本数据',
-      type: 'Q4',
-      x: 11,
-      y: 18500,
-      xtitle: '季度',
-      ytitle: '成本金额',
-    },
-    {
-      category: '成本数据',
-      type: 'Q4',
-      x: 12,
-      y: 20000,
-      xtitle: '季度',
-      ytitle: '成本金额',
-    },
+  const data = [
+    ...monthly(
+      '营收',
+      [
+        15000, 18000, 22000, 23000, 25000, 28000, 24000, 27000, 30000, 26000,
+        29000, 32000,
+      ],
+    ),
+    ...monthly(
+      '成本',
+      [
+        8000, 9500, 11000, 12000, 13500, 15000, 14500, 16000, 17500, 17000,
+        18500, 20000,
+      ],
+    ),
   ];
 
   return (

@@ -1,4 +1,4 @@
-import raf from 'rc-util/lib/raf';
+import raf from '../Primitives/raf';
 
 function throttleByAnimationFrame<T extends any[]>(fn: (...args: T) => void) {
   let requestId: number | null = null;

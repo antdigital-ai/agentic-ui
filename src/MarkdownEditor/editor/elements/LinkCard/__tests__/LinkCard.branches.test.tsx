@@ -2,7 +2,7 @@
  * LinkCard：finished false 骨架 / 超时文本 / 完成态。
  */
 import { act, render, screen } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../../../Primitives';
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LinkCard } from '../index';

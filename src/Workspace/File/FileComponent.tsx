@@ -1,4 +1,4 @@
-import { ApartmentOutlined, BarsOutlined } from '@ant-design/icons';
+import { ApartmentOutlined, BarsOutlined } from '../../Primitives/icons';
 import {
   ConfigProvider,
   Empty,
@@ -6,7 +6,7 @@ import {
   Segmented,
   Spin,
   Typography,
-} from 'antd';
+} from '../../Primitives';
 import classNames from 'clsx';
 import React, {
   type FC,

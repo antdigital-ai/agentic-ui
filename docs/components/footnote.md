@@ -84,7 +84,7 @@ import {
   MessageBubbleData,
   useRefFunction,
 } from '@ant-design/agentic-ui';
-import { Popover } from 'antd';
+import { Popover } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 // 脚注定义类型

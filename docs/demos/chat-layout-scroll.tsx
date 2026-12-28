@@ -1,5 +1,5 @@
 import { ChatLayout, ChatLayoutRef } from '@ant-design/agentic-ui';
-import { Button, Segmented, Space, Tag } from 'antd';
+import { Button, Segmented, Space, Tag } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 
 const LONG_MESSAGE_COUNT = 20;

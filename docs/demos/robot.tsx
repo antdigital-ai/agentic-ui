@@ -9,7 +9,7 @@ import {
   TaskRunning,
   ThinkingLottie,
 } from '@ant-design/agentic-ui';
-import { Radio } from 'antd';
+import { Radio } from '@ant-design/agentic-ui/Primitives';
 import React, { Fragment, useState } from 'react';
 
 export default () => {
@@ -89,6 +89,7 @@ export default () => {
       <div
         style={{
           display: 'flex',
+          flexWrap: 'wrap',
           alignItems: 'center',
           gap: 16,
           marginBottom: 24,
@@ -100,11 +101,13 @@ export default () => {
             当前状态:{' '}
             {statusOptions.find((opt) => opt.value === robotStatus)?.label}
           </p>
-          <div style={{ display: 'flex', gap: 8 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             <Radio.Group
               value={robotStatus}
               buttonStyle="solid"
-              onChange={(e) => setRobotStatus(e.target.value)}
+              onChange={(e) =>
+                setRobotStatus(e.target.value as typeof robotStatus)
+              }
             >
               {statusOptions.map((option) => (
                 <Radio.Button key={option.value} value={option.value}>
@@ -128,6 +131,7 @@ export default () => {
           <div
             style={{
               display: 'flex',
+              flexWrap: 'wrap',
               alignItems: 'center',
               gap: 24,
               marginBottom: 24,
@@ -152,6 +156,7 @@ export default () => {
       <div
         style={{
           display: 'flex',
+          flexWrap: 'wrap',
           alignItems: 'center',
           gap: 40,
           padding: 16,

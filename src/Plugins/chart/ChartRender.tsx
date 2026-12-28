@@ -1,21 +1,25 @@
-import { CopyOutlined, DownOutlined, SettingOutlined } from '@ant-design/icons';
+import copy from 'copy-to-clipboard';
+import React, { lazy, Suspense, useContext, useMemo, useState } from 'react';
+import { ActionIconBox } from '../../Components/ActionIconBox';
+import { Loading } from '../../Components/Loading';
+import { I18nContext } from '../../I18n';
 import {
   Button,
   ConfigProvider,
   Descriptions,
+  DescriptionsItemType,
   Dropdown,
   Form,
   message,
   Popover,
   Select,
   Table,
-} from 'antd';
-import { DescriptionsItemType } from 'antd/es/descriptions';
-import copy from 'copy-to-clipboard';
-import React, { lazy, Suspense, useContext, useMemo, useState } from 'react';
-import { ActionIconBox } from '../../Components/ActionIconBox';
-import { Loading } from '../../Components/Loading';
-import { I18nContext } from '../../I18n';
+} from '../../Primitives';
+import {
+  CopyOutlined,
+  DownOutlined,
+  SettingOutlined,
+} from '../../Primitives/icons';
 import { DocCards, type DocCardsFieldMap } from './DocCards';
 import { QuadrantChart } from './QuadrantChart';
 import { loadChartRuntime, type ChartRuntime } from './loadChartRuntime';
@@ -684,6 +688,7 @@ export const ChartRender: React.FC<{
   node?: any;
   title?: any;
   isChartList?: boolean;
+  maxColumns?: number;
   columnLength?: number;
   onColumnLengthChange?: (value: number) => void;
   dataTime?: string;
@@ -712,6 +717,7 @@ export const ChartRender: React.FC<{
   const {
     chartData,
     isChartList,
+    maxColumns = 4,
     onColumnLengthChange,
     columnLength,
     title,
@@ -958,6 +964,8 @@ export const ChartRender: React.FC<{
   const toolBar = useMemo(() => {
     return [
       <Dropdown
+        trigger="click"
+        autoFocus
         key="dropdown"
         menu={{
           items:
@@ -975,9 +983,15 @@ export const ChartRender: React.FC<{
         }}
         getPopupContainer={() => document.body}
       >
-        <span
+        <button
+          type="button"
+          aria-haspopup="menu"
           style={{
             fontSize: 12,
+            background: 'transparent',
+            color: 'inherit',
+            cursor: 'pointer',
+            whiteSpace: 'nowrap',
             display: 'flex',
             alignItems: 'center',
             gap: 4,
@@ -992,13 +1006,15 @@ export const ChartRender: React.FC<{
               fontSize: 8,
             }}
           />
-        </span>
+        </button>
       </Dropdown>,
-      isChartList ? (
+      isChartList && maxColumns > 1 ? (
         <Dropdown
+          trigger="click"
+          autoFocus
           key="dropdown-column"
           menu={{
-            items: new Array(4).fill(0).map((_, i) => {
+            items: Array.from({ length: maxColumns }, (_, i) => {
               return {
                 key: i + 1,
                 label: i + 1,
@@ -1010,9 +1026,15 @@ export const ChartRender: React.FC<{
           }}
           getPopupContainer={() => document.body}
         >
-          <span
+          <button
+            type="button"
+            aria-haspopup="menu"
             style={{
               fontSize: 12,
+              background: 'transparent',
+              color: 'inherit',
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
               display: 'flex',
               alignItems: 'center',
               gap: 4,
@@ -1027,7 +1049,7 @@ export const ChartRender: React.FC<{
                 fontSize: 8,
               }}
             />
-          </span>
+          </button>
         </Dropdown>
       ) : null,
       <Popover
@@ -1131,6 +1153,7 @@ export const ChartRender: React.FC<{
     ChartMap,
     i18n?.locale,
     isChartList,
+    maxColumns,
     columnLength,
     onColumnLengthChange,
     config,
@@ -1187,7 +1210,7 @@ export const ChartRender: React.FC<{
               dataSource={chartData}
               columns={config?.columns}
               pagination={false}
-              rowKey={(record) => record.key}
+              rowKey={(record, index) => record.key ?? index}
             />
           </div>
         </div>

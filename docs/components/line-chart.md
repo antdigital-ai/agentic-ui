@@ -11,6 +11,8 @@ group:
 
 支持多序列、筛选、图例与网格线配置，含移动端响应式优化。
 
+将指针移到图中可对比同一位置的各条曲线。也可按 Tab 聚焦画布，用左右键逐点查看，上下键切换序列，Home 和 End 跳到首尾，Esc 收起提示。
+
 ## 代码演示
 
 <code src="../demos/charts/line.tsx" background="var(--main-bg-color)" iframe="540"></code>
@@ -30,7 +32,7 @@ group:
 | height                | 图表高度（px），移动端最大约 80% 屏宽（上限 400）                                                                  | `number \| string`                               | `400`      | -    |
 | className             | 自定义类名                                                                                                         | `string`                                         | -          | -    |
 | dataTime              | 数据时间                                                                                                           | `string`                                         | -          | -    |
-| theme                 | 图表与容器主题；`dark` 时容器内嵌 Ant Design 暗色算法，工具栏/筛选与画布一致；暗色下图例色块无白边，与浅色视觉区分 | `'dark' \| 'light'`                              | `'light'`  | -    |
+| theme                 | 图表与容器主题；`dark` 时容器内嵌 内置暗色算法，工具栏/筛选与画布一致；暗色下图例色块无白边，与浅色视觉区分 | `'dark' \| 'light'`                              | `'light'`  | -    |
 | color                 | 自定义主色；数组按序对应各数据序列                                                                                 | `string \| string[]`                             | -          | -    |
 | showLegend            | 是否显示图例                                                                                                       | `boolean`                                        | `true`     | -    |
 | legendPosition        | 图例位置                                                                                                           | `'top' \| 'left' \| 'bottom' \| 'right'`         | `'bottom'` | -    |

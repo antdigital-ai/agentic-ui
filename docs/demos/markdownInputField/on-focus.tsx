@@ -2,7 +2,7 @@ import {
   MarkdownInputField,
   type MarkdownInputFieldProps,
 } from '@ant-design/agentic-ui';
-import { Card, Space, Tag, Typography } from 'antd';
+import { Card, Space, Tag, Typography } from '@ant-design/agentic-ui/Primitives';
 import React, { useCallback, useState } from 'react';
 import { pageStyle } from './_constants';
 import { useDemoSend } from './useDemoSend';

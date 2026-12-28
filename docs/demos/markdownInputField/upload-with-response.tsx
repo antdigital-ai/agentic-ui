@@ -1,6 +1,6 @@
 import type { AttachmentFile, UploadResponse } from '@ant-design/agentic-ui';
 import { MarkdownInputField } from '@ant-design/agentic-ui';
-import { Card, Space } from 'antd';
+import { Card, Space } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 /** 模拟一次"上传服务"返回的完整响应。20% 概率失败，便于演示错误分支。 */

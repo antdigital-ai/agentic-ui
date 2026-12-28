@@ -96,8 +96,8 @@ vi.mock('../FncLeaf', () => ({
     <span data-testid="fnc-leaf">{children}</span>
   ),
 }));
-vi.mock('antd', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('antd')>();
+vi.mock('../../../../Primitives', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../../../Primitives')>();
   return {
     ...actual,
     ConfigProvider: {

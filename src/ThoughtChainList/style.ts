@@ -20,7 +20,7 @@ const genStyle: GenStyleFn<'ThoughtChainList'> = (token) => {
       marginBottom: 8,
       boxShadow: '0px 1px 3px 0px rgba(25, 33, 61, 0.1)',
       overflow: 'hidden',
-      minWidth: 320,
+      minWidth: 'min(320px, 100%)',
       position: 'relative',
       maxWidth: '100%',
       '.empty': {

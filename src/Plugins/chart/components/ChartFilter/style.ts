@@ -8,6 +8,8 @@ const genStyle: GenStyleFn<'ChartFilter'> = (token) => {
   return {
     [token.componentCls]: {
       padding: '12px 0',
+      maxWidth: '100%',
+      minWidth: 0,
       display: 'flex',
       gap: '8px',
       justifyContent: 'flex-start',
@@ -55,13 +57,13 @@ const genStyle: GenStyleFn<'ChartFilter'> = (token) => {
         [`${token.componentCls}-region-filter`]: {
           [`${token.componentCls}-region-dropdown-btn`]: {
             border: '1px solid var(--color-gray-border-dark)',
-            backgroundColor: 'var(--color-gray-bg-page-dark)',
+            backgroundColor: '#252b36',
             color: 'rgba(255, 255, 255, 0.85)',
 
             '&:hover': {
               borderColor: 'var(--color-gray-text-light)',
               color: 'var(--color-gray-bg-card-white)',
-              backgroundColor: 'var(--color-gray-bg-page-dark)',
+              backgroundColor: '#252b36',
 
               [`${token.componentCls}-dropdown-icon`]: {
                 color: 'rgba(255, 255, 255, 0.8)',
@@ -78,7 +80,7 @@ const genStyle: GenStyleFn<'ChartFilter'> = (token) => {
       // Compact variant for toolbar integration
       '&-compact': {
         padding: '0',
-        flexWrap: 'nowrap',
+        flexWrap: 'wrap',
       },
     },
   };

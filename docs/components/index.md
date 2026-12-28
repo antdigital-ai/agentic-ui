@@ -14,7 +14,7 @@ group:
 
 ## 通用
 
-按钮、输入框、选择器和分段控制器等基础控件请直接从 `antd` 引入，参考 [Ant Design 组件文档](https://ant.design/components/overview-cn)。
+按钮、输入框、选择器和分段控制器等基础控件从 `@ant-design/agentic-ui/Primitives` 引入。[主题配置与迁移](../development/css-in-js-guide.md)包含独立接入示例。
 
 | 组件 | 描述 |
 | --- | --- |

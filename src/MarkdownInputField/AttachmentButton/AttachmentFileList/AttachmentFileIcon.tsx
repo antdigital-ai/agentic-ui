@@ -1,5 +1,5 @@
 import { Eye, FileFailed, FileUploadingSpin, Play } from '@sofa-design/icons';
-import { Image, Tooltip } from 'antd';
+import { Image, Tooltip } from '../../../Primitives';
 import React, { useEffect, useState } from 'react';
 import { useAdaptiveTooltipProps } from '../../../Hooks/useAdaptiveTooltipProps';
 import { getFileTypeIcon } from '../../../Workspace/File/utils';

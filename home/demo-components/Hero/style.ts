@@ -1,187 +1,202 @@
 import { styled } from 'styled-components';
 
-export const HeroWrapper = styled.section`
-  padding-top: clamp(56px, 6vw, 80px);
-  padding-bottom: 0;
-  padding-left: 24px;
-  padding-right: 24px;
-  text-align: center;
-  background: rgb(255, 255, 255);
-  position: relative;
-  overflow: hidden;
-
-  [data-prefers-color='dark'] & {
-    background: #0a0c10;
-  }
-`;
-
-export const ContentContainer = styled.div`
-  max-width: 896px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  position: relative;
-  z-index: 1;
-`;
-
-export const Badge = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 14px;
-  color: #6b7280;
-`;
-
-export const BadgeText = styled.span`
-  &:first-child {
-    color: #2563eb;
-  }
-`;
-
-export const TitleContainer = styled.div`
-  text-align: center;
-`;
-
-export const MainTitle = styled.div`
-  color: #14161c;
-  font-family: 'PingFang SC';
-  font-size: clamp(30px, 5vw, 48px);
-  font-style: normal;
-  font-weight: 600;
-  line-height: 1.4;
-  min-height: 1.4em;
-  overflow: hidden; /* 裁剪旋转时超出容器的文字 */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  @media (max-width: 600px) {
-    html[lang='en-US'] & {
-      font-size: clamp(22px, 5.5vw, 30px);
-    }
-  }
-
-  [data-prefers-color='dark'] & {
-    color: #f2f4f8;
-  }
-`;
-
-export const StaggeredText = styled.span`
-  display: inline-block;
-`;
-
-export const StaggeredChar = styled.span`
-  display: inline-block;
-`;
-
-export const TitleHighlight = styled.span`
-  position: relative;
-  display: inline-block;
-  z-index: 10;
-`;
-
-export const TitleHighlightUnderline = styled.span`
-  position: absolute;
-  bottom: -8px;
-  left: 0;
-  width: 100%;
-  height: 12px;
-  background: rgba(59, 130, 246, 0.5);
-  transform: skewX(-6deg);
-  transform-origin: left;
-  z-index: 0;
-`;
-
-export const ButtonGroup = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding-top: 8px;
-`;
-
-// HeroButtons 样式
 export const ButtonsContainer = styled.div`
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: center;
-  gap: 16px;
+  margin-top: 26px;
 `;
 
-export const StartButton = styled.button`
-  display: flex;
-  align-items: center;
-  height: 48px;
-  padding: 12px;
-  background: #16181e;
-  border-radius: 200px;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.2s;
+export const HeroWrapper = styled.section`
   position: relative;
-
-  &:hover {
-    background: #1f2128;
+  isolation: isolate;
+  padding: clamp(58px, 6vw, 92px) 32px 52px;
+  color: var(--rp-c-text-1);
+  background:
+    radial-gradient(ellipse at 50% 0%, #788aff14, transparent 68%),
+    var(--rp-c-bg);
+  border-bottom: 1px solid var(--rp-c-divider-light);
+  .hero-lines {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 430px;
+    z-index: -1;
+    opacity: 0.58;
+    pointer-events: none;
   }
-`;
-
-export const StartButtonIcon = styled.div`
-  position: relative;
-  width: 24px;
-  height: 23.148px;
-  flex-shrink: 0;
-`;
-
-export const StartButtonText = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 1px 4px 2px 8px;
-  font-family: 'PingFang SC', sans-serif;
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 26px;
-  color: white;
-  white-space: pre;
-`;
-
-export const StartButtonArrow = styled.div`
-  position: relative;
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2px;
-  backdrop-filter: blur(10px);
-  border-radius: 8px;
-  transition: transform 0.3s;
-
-  ${StartButton}:hover & {
+  .hero-heading {
+    text-align: center;
+    p:first-child {
+      color: var(--rp-c-brand);
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 0.05em;
+    }
+    h1 {
+      font:
+        750 clamp(64px, 7.6vw, 112px)/1.09 system-ui,
+        sans-serif;
+      letter-spacing: -0.075em;
+      margin: 12px 0 20px;
+    }
+    h1 span {
+      color: #485bff;
+      background: linear-gradient(115deg, #7657fc, #385cf9 52%, #09bcbb);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p {
+      margin: 0;
+      font-size: clamp(16px, 1.35vw, 19px);
+      line-height: 1.75;
+      color: var(--rp-c-text-2);
+      text-wrap: balance;
+    }
   }
-`;
-
-export const LeftBackgroundImage = styled.img`
-  position: absolute;
-  top: 0;
-  left: 238px;
-  z-index: 0;
-  pointer-events: none;
-  width: 360px;
-  height: 271px;
-`;
-
-export const RightBackgroundImage = styled.img`
-  position: absolute;
-  top: 0;
-  right: 238px;
-  z-index: 0;
-  pointer-events: none;
-  width: 360px;
-  height: 271px;
+  nav {
+    margin: clamp(44px, 5vw, 74px) auto 0;
+    max-width: 1112px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 26px;
+    padding: 25px 28px 22px;
+    border: 1px solid var(--rp-c-divider-light);
+    border-radius: 18px;
+    background: var(--rp-c-bg);
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 4px 12px #1c355007;
+    background-image: linear-gradient(
+      165deg,
+      transparent 38%,
+      color-mix(in srgb, var(--ink) 6%, transparent)
+    );
+  }
+  a small {
+    font:
+      600 13px/1.4 ui-monospace,
+      Consolas,
+      monospace;
+    color: var(--ink);
+  }
+  h2 {
+    font-size: 23px;
+    font-weight: 650;
+    margin: 9px 0 4px;
+    letter-spacing: -0.025em;
+  }
+  a p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--rp-c-text-2);
+  }
+  a span {
+    position: absolute;
+    right: 24px;
+    top: 20px;
+    color: var(--rp-c-text-2);
+    font-size: 20px;
+  }
+  a svg {
+    width: 75%;
+    height: 64px;
+    color: var(--ink);
+    align-self: center;
+  }
+  a:is(:hover, :focus-visible) {
+    border-color: var(--ink);
+    box-shadow: 0 8px 26px #24368112;
+  }
+  a:hover span {
+    color: var(--ink);
+  }
+  html.dark & a :is(small, svg) {
+    color: color-mix(in srgb, var(--ink), white 42%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    a {
+      transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        border-color 0.2s;
+    }
+    a:hover {
+      transform: translateY(-4px);
+    }
+  }
+  @media (max-width: 900px) {
+    padding-inline: 20px;
+    nav {
+      gap: 12px;
+    }
+    a {
+      padding: 18px;
+    }
+    a span {
+      right: 16px;
+      top: 12px;
+    }
+    .hero-lines {
+      opacity: 0.22;
+      height: 335px;
+    }
+  }
+  @media (max-width: 720px) {
+    padding: 44px 16px 32px;
+    nav {
+      grid-template-columns: 1fr;
+      max-width: 470px;
+      margin-top: 34px;
+    }
+    .hero-heading h1 {
+      font-size: clamp(50px, 14vw, 74px);
+      margin-bottom: 12px;
+    }
+    .hero-heading p:first-child {
+      font-size: 14px;
+    }
+    .hero-heading p {
+      font-size: 15px;
+      max-width: 22em;
+      margin: auto;
+    }
+    .hero-lines {
+      height: 230px;
+    }
+    a {
+      flex-direction: row;
+      gap: 6px;
+      align-items: center;
+      padding: 15px 16px;
+      border-radius: 14px;
+    }
+    a small {
+      font-size: 12px;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 2px 0;
+    }
+    a p {
+      font-size: 13px;
+    }
+    a svg {
+      width: 26%;
+      height: auto;
+      flex: none;
+    }
+    a span {
+      display: none;
+    }
+  }
 `;

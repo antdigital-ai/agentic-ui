@@ -2,8 +2,8 @@ import {
   BlockOutlined,
   DeleteFilled,
   LoadingOutlined,
-} from '@ant-design/icons';
-import { Image, ImageProps, Modal, Popover, Skeleton, Space } from 'antd';
+} from '../../../../Primitives/icons';
+import { Image, ImageProps, Modal, Popover, Skeleton, Space } from '../../../../Primitives';
 import React, {
   useContext,
   useEffect,

@@ -5,7 +5,7 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../Primitives';
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { I18nProvide } from '../../../I18n';
@@ -31,8 +31,8 @@ if (typeof URL.revokeObjectURL === 'undefined') {
 }
 
 // Mock message；Mock Image 以便测试中可触发 preview.onVisibleChange 覆盖 1064
-vi.mock('antd', async () => {
-  const actual = await vi.importActual('antd');
+vi.mock('../../../Primitives', async () => {
+  const actual = await vi.importActual('../../../Primitives');
   const React = (await import('react')).default;
   return {
     ...(actual as any),

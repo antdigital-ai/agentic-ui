@@ -1,6 +1,6 @@
 import type { BubbleMetaData } from '@ant-design/agentic-ui';
 import { Bubble } from '@ant-design/agentic-ui';
-import { Card, Space, Switch, Typography } from 'antd';
+import { Card, Space, Switch, Typography } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 import { BubbleDemoCard } from './BubbleDemoCard';
 import {

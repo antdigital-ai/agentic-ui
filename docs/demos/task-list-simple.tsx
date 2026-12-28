@@ -1,6 +1,6 @@
 import type { TaskItem, TaskStatus } from '@ant-design/agentic-ui';
 import { TaskList, ToolUseBar } from '@ant-design/agentic-ui';
-import { Button } from 'antd';
+import { Button } from '@ant-design/agentic-ui/Primitives';
 import React, { useEffect, useMemo, useState } from 'react';
 
 const allTasks: Array<{ key: string; title: string; contentItems: string[] }> =

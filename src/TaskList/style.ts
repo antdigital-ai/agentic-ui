@@ -22,6 +22,7 @@ const genStyle: GenStyleFn<'TaskList'> = (token) => {
       },
 
       '&-right': {
+        minWidth: 0,
         padding: '8px 0',
       },
 

@@ -1,4 +1,4 @@
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../Primitives';
 import classNames from 'clsx';
 import React, { memo, useContext, useEffect, useState } from 'react';
 import { useRefFunction } from '../Hooks/useRefFunction';

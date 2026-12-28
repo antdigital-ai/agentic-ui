@@ -86,8 +86,8 @@ vi.mock('../../../../MarkdownEditor', () => ({
   ),
 }));
 
-vi.mock('antd', async (importOriginal) => {
-  const antd = await importOriginal<typeof import('antd')>();
+vi.mock('../../../../Primitives', async (importOriginal) => {
+  const antd = await importOriginal<typeof import('../../../../Primitives')>();
   return {
     ...antd,
     Skeleton: () => <div data-testid="skeleton" />,

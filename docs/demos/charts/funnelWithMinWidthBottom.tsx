@@ -1,5 +1,5 @@
 import { FunnelChart, FunnelChartDataItem } from '@ant-design/agentic-ui';
-import { Slider } from 'antd';
+import { Slider } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 // 模拟数据跨度很大的场景
@@ -73,12 +73,20 @@ const FunnelMinWidthDemo: React.FC = () => {
         />
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns:
+            'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+          gap: 24,
+        }}
+      >
         <div>
           <h3>不使用最小宽度限制</h3>
           <FunnelChart
             title="默认漏斗图"
             data={data}
+            width="100%"
             height="300px"
             bottomLayerMinWidth={0}
           />
@@ -92,6 +100,7 @@ const FunnelMinWidthDemo: React.FC = () => {
           <FunnelChart
             title="优化后的漏斗图"
             data={data}
+            width="100%"
             height="300px"
             bottomLayerMinWidth={minWidth}
           />

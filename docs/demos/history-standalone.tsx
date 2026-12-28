@@ -1,5 +1,5 @@
 import { History, HistoryDataType } from '@ant-design/agentic-ui';
-import { message } from 'antd';
+import { message } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 const StandaloneHistoryDemo = () => {

@@ -1,6 +1,6 @@
-import { CloseCircleFilled, EditOutlined } from '@ant-design/icons';
+import { CloseCircleFilled, EditOutlined } from '../Primitives/icons';
 import { Copy } from '@sofa-design/icons';
-import { Button, Table, Typography } from 'antd';
+import { Button, Table, Typography } from '../Primitives';
 import copy from 'copy-to-clipboard';
 import React, { useContext, useMemo } from 'react';
 import { WhiteBoxProcessInterface } from '.';

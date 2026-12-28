@@ -1,5 +1,5 @@
 import { Bubble, MessageBubbleData } from '@ant-design/agentic-ui';
-import { Card, Divider, Typography } from 'antd';
+import { Card, Divider, Typography } from '@ant-design/agentic-ui/Primitives';
 import React from 'react';
 
 const { Title, Paragraph } = Typography;
@@ -133,7 +133,14 @@ const PreMessageSameRoleDemo: React.FC = () => {
         <Paragraph>
           只需要在 Bubble 组件中传入 <code>preMessage</code> 属性即可：
         </Paragraph>
-        <pre style={{ background: '#f5f5f5', padding: 16, borderRadius: 4 }}>
+        <pre
+          style={{
+            overflowX: 'auto',
+            background: '#f5f5f5',
+            padding: 16,
+            borderRadius: 4,
+          }}
+        >
           {`<Bubble
   originData={currentMessage}
   preMessage={previousMessage} // 传入前一条消息

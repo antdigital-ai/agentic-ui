@@ -1,4 +1,4 @@
-import { CloseCircleOutlined } from '@ant-design/icons';
+import { CloseCircleOutlined } from '../../Primitives/icons';
 import type { Ace } from 'ace-builds';
 import copy from 'copy-to-clipboard';
 import React, { useContext, useEffect, useRef } from 'react';

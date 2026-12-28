@@ -10,8 +10,8 @@ vi.mock('../style', () => ({
   useStyle: () => ({ hashId: 'h' }),
 }));
 
-vi.mock('antd', async (importOriginal) => {
-  const antd = await importOriginal<typeof import('antd')>();
+vi.mock('../../Primitives', async (importOriginal) => {
+  const antd = await importOriginal<typeof import('../../Primitives')>();
   return {
     ...antd,
     ConfigProvider: {

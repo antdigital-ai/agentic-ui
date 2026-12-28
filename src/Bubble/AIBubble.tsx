@@ -1,6 +1,6 @@
 import { memo, useCallback, useContext, useMemo, useRef } from 'react';
 
-import { ConfigProvider, Flex } from 'antd';
+import { ConfigProvider, Flex } from '../Primitives';
 import clsx from 'clsx';
 import { nanoid } from 'nanoid';
 import React from 'react';

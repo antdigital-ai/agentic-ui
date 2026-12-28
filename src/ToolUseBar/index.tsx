@@ -1,6 +1,6 @@
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../Primitives';
 import classNames from 'clsx';
-import { useMergedState } from 'rc-util';
+import { useMergedState } from '../Primitives/state';
 import React, { memo, useContext, useMemo } from 'react';
 import { FlowTools } from '../ConversationFlow/FlowTools';
 import type { FlowDecision, ToolDensity } from '../ConversationFlow/types';
@@ -8,6 +8,7 @@ import { useRefFunction } from '../Hooks/useRefFunction';
 import { ToolCall, ToolUseBarItem } from './BarItem';
 import { useStyle } from './style';
 export * from './BarItem';
+export * from './mapAIToolParts';
 
 export interface ToolUseBarProps {
   density?: ToolDensity;

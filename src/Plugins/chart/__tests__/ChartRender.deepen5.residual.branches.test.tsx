@@ -61,7 +61,7 @@ vi.mock('../QuadrantChart', () => ({
   ),
 }));
 
-vi.mock('antd', async (importOriginal) => {
+vi.mock('../../../Primitives', async (importOriginal) => {
   const actual = await importOriginal<any>();
   return {
     ...actual,

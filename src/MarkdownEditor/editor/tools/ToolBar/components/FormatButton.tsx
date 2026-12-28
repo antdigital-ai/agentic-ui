@@ -1,4 +1,4 @@
-import { FormatPainterOutlined } from '@ant-design/icons';
+import { FormatPainterOutlined } from '../../../../../Primitives/icons';
 import classNames from 'clsx';
 import React from 'react';
 import { ToolBarItem } from './ToolBarItem';

@@ -1,7 +1,15 @@
 import type { BubbleProps } from '@ant-design/agentic-ui';
 import { Bubble } from '@ant-design/agentic-ui';
-import { CrownOutlined, RobotOutlined, UserOutlined } from '@ant-design/icons';
-import { Avatar, Badge, Button, Space, Tooltip } from 'antd';
+import {
+  Avatar,
+  Badge,
+  Button,
+  CrownOutlined,
+  RobotOutlined,
+  Space,
+  Tooltip,
+  UserOutlined,
+} from '@ant-design/agentic-ui/Primitives';
 import React, { useRef, useState } from 'react';
 import { BubbleDemoCard } from './BubbleDemoCard';
 import { createAssistantMessage, createUserMessage } from './shared';
@@ -292,7 +300,7 @@ export default () => {
       <div style={{ padding: 24, paddingBottom: 16 }}>
         <div style={{ marginBottom: 16 }}>
           <span style={{ marginRight: 12, fontWeight: 500 }}>头像样式：</span>
-          <Space>
+          <Space wrap>
             {(Object.keys(AVATAR_STYLE_LABELS) as AvatarStyle[]).map((key) => (
               <Button
                 key={key}

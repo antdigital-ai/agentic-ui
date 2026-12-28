@@ -140,11 +140,11 @@ console.log('嵌套的代码');
       style={{
         padding: '20px',
         display: 'flex',
-        flexDirection: 'row',
+        flexWrap: 'wrap',
         gap: '16px',
       }}
     >
-      <div style={{ flex: 1, maxWidth: '50%', minWidth: '50%' }}>
+      <div style={{ flex: '1 1 320px', minWidth: 0 }}>
         <h3>编辑模式</h3>
         <MarkdownEditor
           initValue={value}
@@ -153,7 +153,7 @@ console.log('嵌套的代码');
           style={{ minHeight: '600px' }}
         />
       </div>
-      <div style={{ flex: 1, maxWidth: '50%', minWidth: '50%' }}>
+      <div style={{ flex: '1 1 320px', minWidth: 0 }}>
         <h3>只读模式（查看 think 块效果）</h3>
         <MarkdownEditor
           initValue={value}

@@ -1,6 +1,6 @@
 import { PreviewComponent, Workspace } from '@ant-design/agentic-ui';
 import type { FileNode } from '@ant-design/agentic-ui/Workspace/types';
-import { Modal, message } from 'antd';
+import { Modal, message } from '@ant-design/agentic-ui/Primitives';
 import React, { useMemo, useState } from 'react';
 
 const DemoPreviewComponentInModal: React.FC = () => {

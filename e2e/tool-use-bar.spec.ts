@@ -95,3 +95,14 @@ test.describe('ToolUseBar 组件', () => {
     }
   });
 });
+
+test('单次审批只影响当前调用，拒绝时不展示执行结果', async ({ page }) => {
+  await page.goto('/~demos/docs-demos-tool-approval');
+  await expect(page.getByText(/weekly\.csv/)).toBeVisible();
+  await page.getByRole('button', { name: '允许本次' }).click();
+  await expect(page.getByText('已导出 36 条记录')).toBeVisible();
+  await page.getByRole('button', { name: '重新演示' }).click();
+  await page.getByRole('button', { name: '拒绝' }).click();
+  await expect(page.getByText('未获授权')).toBeVisible();
+  await expect(page.getByText('已导出 36 条记录')).toHaveCount(0);
+});

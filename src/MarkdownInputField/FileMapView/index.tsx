@@ -1,7 +1,7 @@
 import { FileSearch, Play } from '@sofa-design/icons';
-import { ConfigProvider, Image, Modal } from 'antd';
 import classNames from 'clsx';
 import React, { useContext, useMemo, useState } from 'react';
+import { ConfigProvider, Image, Modal } from '../../Primitives';
 import { FileMetaPlaceholder } from '../AttachmentButton/AttachmentFileList/AttachmentFileIcon';
 import { AttachmentFile } from '../AttachmentButton/types';
 import {
@@ -18,7 +18,8 @@ const SINGLE_VIDEO_THUMBNAIL_SIZE = { width: 330, height: 188 } as const;
 const getMediaPlaceholderStyle = (size: { width: number; height: number }) => ({
   width: size.width,
   height: size.height,
-  minWidth: size.width,
+  maxWidth: '100%',
+  minWidth: `min(100%, ${size.width}px)`,
 });
 
 const getFilePreviewUrl = (file: AttachmentFile): string | undefined =>

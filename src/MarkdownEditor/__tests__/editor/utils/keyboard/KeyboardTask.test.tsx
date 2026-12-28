@@ -6,7 +6,7 @@ import { EditorUtils } from '../../../../editor/utils/editorUtils';
 import { KeyboardTask } from '../../../../editor/utils/keyboard';
 
 // Mock dependencies
-vi.mock('antd', () => ({
+vi.mock('../../../../../Primitives', () => ({
   message: {
     error: vi.fn(),
     success: vi.fn(),
@@ -458,7 +458,7 @@ describe('KeyboardTask', () => {
       const mockFiles = [new File([''], 'test.jpg', { type: 'image/jpeg' })];
       mockProps.image.upload = undefined;
 
-      const { message: _message } = await import('antd');
+      const { message: _message } = await import('../../../../../Primitives');
 
       keyboardTask.uploadImage();
 

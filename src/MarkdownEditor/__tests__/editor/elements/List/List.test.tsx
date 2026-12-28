@@ -1,5 +1,5 @@
 import { fireEvent, render } from '@testing-library/react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider } from '../../../../../Primitives';
 import React from 'react';
 import { createEditor } from 'slate';
 import { Slate, withReact } from 'slate-react';

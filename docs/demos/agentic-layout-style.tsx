@@ -1,5 +1,5 @@
 import { AgenticLayout, ChatLayout } from '@ant-design/agentic-ui';
-import { Segmented, Tag } from 'antd';
+import { Segmented, Tag } from '@ant-design/agentic-ui/Primitives';
 import React, { useState } from 'react';
 
 // 通过外部 style 控制根容器 minHeight，AgenticLayout 不再内置 minHeight prop。

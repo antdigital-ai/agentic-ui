@@ -1,4 +1,4 @@
-import { Checkbox, ConfigProvider } from 'antd';
+import { Checkbox, ConfigProvider } from '../../../../Primitives';
 import classNames from 'clsx';
 import React, { useContext, useMemo } from 'react';
 import { ElementProps, ListItemNode } from '../../../el';

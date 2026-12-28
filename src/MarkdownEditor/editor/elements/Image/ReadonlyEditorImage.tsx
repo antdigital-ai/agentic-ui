@@ -1,4 +1,4 @@
-import { Skeleton } from 'antd';
+import { Skeleton } from '../../../../Primitives';
 import React, { useEffect, useState } from 'react';
 import { ElementProps, MediaNode } from '../../../el';
 import { ReadonlyImage } from './index';

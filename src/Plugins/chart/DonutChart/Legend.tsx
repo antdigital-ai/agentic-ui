@@ -105,7 +105,7 @@ const DonutChartLegend: React.FC<DonutLegendProps> = ({
                 cursor: 'pointer',
                 padding: isMobile ? '4px 0' : '6px 0',
                 fontSize: isMobile ? 11 : 12,
-                minHeight: isMobile ? '24px' : '28px',
+                minHeight: isMobile ? '32px' : '28px',
                 textDecoration: isHidden ? 'line-through' : 'none',
               }}
               onClick={() => onLegendItemClick(dataIndex)}
@@ -117,6 +117,7 @@ const DonutChartLegend: React.FC<DonutLegendProps> = ({
               }}
               tabIndex={0}
               role="button"
+              aria-pressed={!isHidden}
               aria-label={`${isHidden ? locale['chart.legend.show'] : locale['chart.legend.hide']} ${d.label}`}
             >
               <span
@@ -134,7 +135,7 @@ const DonutChartLegend: React.FC<DonutLegendProps> = ({
                 className={clsx(`${baseClassName}-legend-label`, hashId)}
                 style={{
                   color: legendMutedColor,
-                  fontSize: isMobile ? 11 : 13,
+                  fontSize: isMobile ? 12 : 13,
                   flex: isMobile ? '0 1 auto' : 1,
                   minWidth: isMobile ? '60px' : 'auto',
                 }}
@@ -145,7 +146,7 @@ const DonutChartLegend: React.FC<DonutLegendProps> = ({
                 className={clsx(`${baseClassName}-legend-value`, hashId)}
                 style={{
                   color: legendStrongColor,
-                  fontSize: isMobile ? 11 : 13,
+                  fontSize: isMobile ? 12 : 13,
                   fontWeight: isMobile ? 400 : 500,
                   marginLeft: isMobile ? 8 : 15,
                   display: 'flex',

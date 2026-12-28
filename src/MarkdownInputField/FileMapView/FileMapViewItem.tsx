@@ -1,5 +1,5 @@
 import { Download, EllipsisVertical, Eye } from '@sofa-design/icons';
-import { Tooltip } from 'antd';
+import { Tooltip } from '../../Primitives';
 import classNames from 'clsx';
 import dayjs from 'dayjs';
 import React, { useContext } from 'react';
