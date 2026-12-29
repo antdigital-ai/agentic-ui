@@ -18,6 +18,24 @@ const createAttachmentFile = (
 };
 
 describe('AttachmentFileListItem', () => {
+  it('shows the next unit when an attachment size rounds up', () => {
+    const file = new File([new Uint8Array(1048575)], 'boundary.txt', {
+      type: 'text/plain',
+    }) as AttachmentFile;
+    file.status = 'done';
+    file.url = 'blob:boundary';
+
+    render(
+      <AttachmentFileListItem
+        file={file}
+        prefixCls="test-attachment-item"
+        onDelete={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByText('1 MB')).toBeInTheDocument();
+  });
+
   it('should not fallback to FileMetaPlaceholder when uploading', () => {
     const file = createAttachmentFile('uploading');
     render(
