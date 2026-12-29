@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-loop-func */
 import { MarkdownRenderer, useAutoScroll } from '@ant-design/agentic-ui';
 import {
   Button,
@@ -10,174 +9,23 @@ import {
   ReloadOutlined,
   Space,
 } from '@ant-design/agentic-ui/Primitives';
-import React, { useEffect, useRef, useState } from 'react';
-import { newEnergyFundContent } from './shared/newEnergyFundContent';
-import { RERENDER_CARD_APPENDIX } from './shared/rerenderCardAppendix';
+import React from 'react';
+import { useDemoStream, type SpeedType } from './shared/useDemoStream';
 
-const rerenderDemoMarkdown = `${newEnergyFundContent}\n\n${RERENDER_CARD_APPENDIX.trim()}`;
-
-type SpeedType = 'block' | 'fast' | 'medium' | 'slow';
-
-/**
- * 将 markdown 按 block（\n\n）分割，保留分隔符
- */
-const splitBlocks = (text: string): string[] => {
-  const blocks: string[] = [];
-  let current = '';
-  let inFence = false;
-  const lines = text.split('\n');
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    if (
-      line.trimStart().startsWith('```') ||
-      line.trimStart().startsWith('~~~')
-    ) {
-      inFence = !inFence;
-    }
-    current += (current ? '\n' : '') + line;
-    if (
-      !inFence &&
-      line === '' &&
-      i + 1 < lines.length &&
-      lines[i + 1] === ''
-    ) {
-      continue;
-    }
-    if (!inFence && line === '' && current.trim()) {
-      blocks.push(current);
-      current = '';
-    }
-  }
-  if (current) blocks.push(current);
-  return blocks;
-};
-
-// md 渲染 demo —— 使用 MarkdownRenderer（无 Slate 实例）
 export const RerenderMdDemo = () => {
   const { containerRef } = useAutoScroll();
-  const [content, setContent] = useState('');
-  const [speed, setSpeed] = useState<SpeedType>('fast');
-  const [isPaused, setIsPaused] = useState(false);
-  const [isFinished, setIsFinished] = useState(false);
-  const pauseRef = useRef(false);
-  const currentIndexRef = useRef(0);
-  const speedRef = useRef<SpeedType>('fast');
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const [restartKey, setRestartKey] = useState(0);
-  const [manualContentMode, setManualContentMode] = useState(false);
-
-  useEffect(() => {
-    speedRef.current = speed;
-  }, [speed]);
-
-  useEffect(() => {
-    pauseRef.current = isPaused;
-  }, [isPaused]);
-
-  const clearContent = () => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-    setContent('');
-    setIsFinished(false);
-    currentIndexRef.current = 0;
-  };
-
-  const restart = () => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-    setManualContentMode(false);
-    setContent('');
-    setIsFinished(false);
-    currentIndexRef.current = 0;
-    setIsPaused(false);
-    pauseRef.current = false;
-    setRestartKey((prev) => prev + 1);
-  };
-
-  const handleSourceChange = (
-    event: React.ChangeEvent<HTMLTextAreaElement>,
-  ) => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-    setManualContentMode(true);
-    setContent(event.target.value);
-    setIsFinished(true);
-  };
-
-  useEffect(() => {
-    if (manualContentMode) {
-      return;
-    }
-
-    const blocks = splitBlocks(rerenderDemoMarkdown);
-    const chars = rerenderDemoMarkdown.split('');
-    let md = '';
-    currentIndexRef.current = 0;
-    setIsFinished(false);
-
-    if (process.env.NODE_ENV === 'test') {
-      setContent(rerenderDemoMarkdown);
-      setIsFinished(true);
-      return;
-    }
-
-    const processNext = () => {
-      const isBlock = speedRef.current === 'block';
-
-      if (isBlock) {
-        if (currentIndexRef.current >= blocks.length) {
-          setIsFinished(true);
-          return;
-        }
-        if (pauseRef.current) {
-          timeoutRef.current = setTimeout(processNext, 100);
-          return;
-        }
-        md = blocks.slice(0, currentIndexRef.current + 1).join('\n');
-        currentIndexRef.current += 1;
-        timeoutRef.current = setTimeout(() => {
-          setContent(md);
-          processNext();
-        }, 50);
-      } else {
-        if (currentIndexRef.current >= chars.length) {
-          setIsFinished(true);
-          return;
-        }
-        if (pauseRef.current) {
-          timeoutRef.current = setTimeout(processNext, 100);
-          return;
-        }
-        md += chars[currentIndexRef.current];
-        currentIndexRef.current += 1;
-        const delay =
-          speedRef.current === 'fast'
-            ? 1
-            : speedRef.current === 'medium'
-              ? 16
-              : 160;
-        timeoutRef.current = setTimeout(() => {
-          setContent(md);
-          processNext();
-        }, delay);
-      }
-    };
-
-    processNext();
-
-    return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-        timeoutRef.current = null;
-      }
-    };
-  }, [restartKey, manualContentMode]);
+  const {
+    content,
+    isFinished,
+    isPaused,
+    setIsPaused,
+    speed,
+    setSpeed,
+    clearContent,
+    restart,
+    manualContentMode,
+    setManual,
+  } = useDemoStream();
 
   return (
     <div
@@ -222,6 +70,7 @@ export const RerenderMdDemo = () => {
           <Button
             type="primary"
             icon={isPaused ? <PlayCircleOutlined /> : <PauseCircleOutlined />}
+            disabled={isFinished}
             onClick={() => setIsPaused(!isPaused)}
           >
             {isPaused ? '继续' : '暂停'}
@@ -249,7 +98,7 @@ export const RerenderMdDemo = () => {
       >
         <Input.TextArea
           value={content}
-          onChange={handleSourceChange}
+          onChange={(event) => setManual(event.target.value)}
           aria-label="Markdown 源码，可直接编辑"
           style={{
             width: '100%',

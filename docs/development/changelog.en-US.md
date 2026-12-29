@@ -12,6 +12,7 @@ group:
 ## Unreleased
 
 - Performance and animation
+  - 🐞 Markdown and Bubble streaming demos preserve progress across block and character speeds, stop updating on pause and batch text updates once per frame.
   - ⚡️ The homepage skips initializing the editor, chat and workspace demos during quick scrolls past them. Composer tools wrap on narrow screens and the avatar picker supports keyboard selection.
   - ⚡️ Reuse component styles and coalesce overlay and chart layout updates. Large standalone Markdown tables parse in batches. Completed large read-only charts skip rendering hidden table cells.
   - ⚡️ Improved carousel drawing, stop buttons and task bar animations. Looping loading, robot and voice animations pause offscreen or in background tabs and resume when visible.
