@@ -41,6 +41,27 @@ const wrap = (ui: React.ReactElement) =>
   );
 
 describe('DeepThink 分支覆盖', () => {
+  it('等待首个数据块时显示进度，收到数据后再挂载编辑器', () => {
+    const { rerender } = render(
+      <DeepThink
+        info="思考"
+        category="DeepThink"
+        output={{ type: 'RUNNING' }}
+      />,
+    );
+    expect(screen.getByTestId('dot')).toBeInTheDocument();
+    expect(screen.queryByTestId('md-update')).not.toBeInTheDocument();
+    rerender(
+      <DeepThink
+        info="思考"
+        category="DeepThink"
+        output={{ type: 'RUNNING', data: '进度' }}
+      />,
+    );
+    expect(screen.queryByTestId('dot')).not.toBeInTheDocument();
+    expect(screen.getByTestId('md-update')).toHaveTextContent('进度');
+  });
+
   it('无 output 且未完成时显示 loading', () => {
     wrap(<DeepThink info="思考" category="DeepThink" data-testid="dt" />);
     expect(screen.getByTestId('spinner')).toBeInTheDocument();

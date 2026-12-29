@@ -1,9 +1,7 @@
-import { useCallback } from 'react';
 import {
   ChatTokenType,
-  CSSInterpolation,
+  genStyleHooks,
   resetComponent,
-  useEditorStyleRegister,
 } from '../Hooks/useStyle';
 import { BubbleProps } from './type';
 
@@ -183,7 +181,7 @@ const genStyle = (token: ChatTokenType) => {
         gap: 0,
         lineHeight: '22px',
         padding: 0,
-        backdropFilter: 'blur(10px)',
+        isolation: 'isolate',
         color: 'var(--color-gray-text-secondary)',
         width: 'max-content',
         borderRadius: BUBBLE_CONTENT_RADIUS,
@@ -362,33 +360,14 @@ const genStyle = (token: ChatTokenType) => {
   };
 };
 
-/**
- * 注册 Bubble 组件样式。
- *
- * 名称样式由 BubbleTitle 的稳定语义类负责，自定义类名不再创建独立样式缓存。
- *
- * @param prefixCls 组件前缀
- * @param _classNames 保留内部调用兼容性
- */
+const useBubbleStyle = genStyleHooks('ListItem', (token) => [
+  resetComponent(token),
+  genStyle(token),
+]);
 export function useStyle(
   prefixCls?: string,
   _classNames?: BubbleProps['classNames'],
 ) {
-  return useEditorStyleRegister(
-    `ListItem-${prefixCls}`,
-    useCallback(
-      (token: ChatTokenType) => {
-        const proChatToken = {
-          ...token,
-          componentCls: `.${prefixCls}`,
-        };
-
-        return [
-          resetComponent(proChatToken),
-          genStyle(proChatToken),
-        ] as CSSInterpolation[];
-      },
-      [prefixCls],
-    ),
-  );
+  const [, hashId] = useBubbleStyle(prefixCls ?? 'ant-bubble');
+  return { hashId };
 }

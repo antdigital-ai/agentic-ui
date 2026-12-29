@@ -136,33 +136,57 @@ describe('Markdown block render boundaries', () => {
     expect(screen.getByTestId('chart')).toBe(chart);
   });
 
-  it('updates chart height within the same column count without reprocessing data', () => {
-    const { container } = render(
-      <ChartBlockRenderer>{chartCode}</ChartBlockRenderer>,
-    );
-    const chart = container.querySelector('[data-be="chart"]')!;
-    Object.defineProperty(chart, 'clientWidth', {
-      configurable: true,
-      value: 300,
-    });
-    flushFrames();
-    const initialRows = chartRender.mock.calls.at(-1)?.[0].chartData;
-    expect(chartRender.mock.calls.at(-1)?.[0].config.height).toBe(300);
-    chartRender.mockClear();
-    currency.mockClear();
-    Object.defineProperty(chart, 'clientWidth', {
-      configurable: true,
-      value: 350,
-    });
-    act(() => window.dispatchEvent(new Event('resize')));
-    expect(chartRender.mock.calls.at(-1)?.[0].config.height).toBe(350);
-    expect(chartRender.mock.calls.at(-1)?.[0].chartData).toBe(initialRows);
-    expect(currency).not.toHaveBeenCalled();
-    chartRender.mockClear();
-    for (let index = 0; index < 20; index++)
-      act(() => window.dispatchEvent(new Event('resize')));
-    expect(chartRender).not.toHaveBeenCalled();
-  });
+  it.each(['container', 'window'])(
+    'updates chart height on %s resize without reprocessing data',
+    (source) => {
+      let notify = () => {
+        window.dispatchEvent(new Event('resize'));
+      };
+      const observe = vi.fn();
+      const disconnect = vi.fn();
+      vi.stubGlobal(
+        'ResizeObserver',
+        source === 'container'
+          ? class {
+              constructor(callback: () => void) {
+                notify = callback;
+              }
+              observe = observe;
+              disconnect = disconnect;
+            }
+          : undefined,
+      );
+      const { container, unmount } = render(
+        <ChartBlockRenderer>{chartCode}</ChartBlockRenderer>,
+      );
+      const chart = container.querySelector('[data-be="chart"]')!;
+      Object.defineProperty(chart, 'clientWidth', {
+        configurable: true,
+        value: 300,
+      });
+      flushFrames();
+      const initialRows = chartRender.mock.calls.at(-1)?.[0].chartData;
+      expect(chartRender.mock.calls.at(-1)?.[0].config.height).toBe(300);
+      chartRender.mockClear();
+      currency.mockClear();
+      Object.defineProperty(chart, 'clientWidth', {
+        configurable: true,
+        value: 350,
+      });
+      act(notify);
+      expect(chartRender.mock.calls.at(-1)?.[0].config.height).toBe(350);
+      expect(chartRender.mock.calls.at(-1)?.[0].chartData).toBe(initialRows);
+      expect(currency).not.toHaveBeenCalled();
+      chartRender.mockClear();
+      for (let index = 0; index < 20; index++) act(notify);
+      expect(chartRender).not.toHaveBeenCalled();
+      unmount();
+      if (source === 'container') {
+        expect(observe).toHaveBeenCalledWith(chart);
+        expect(disconnect).toHaveBeenCalled();
+      }
+    },
+  );
 
   it('does not invalidate default schema rendering through newly allocated empty values', () => {
     const code = JSON.stringify({ component: { schema: '<p>Hello</p>' } });

@@ -9,6 +9,22 @@ test('首页首屏保持轻量，滚动后仍可编辑和切换演示', async ({
   await expect(home.locator('[contenteditable="true"]')).toHaveCount(0);
   expect(await home.locator('canvas').count()).toBeLessThanOrEqual(1);
 
+  // 真浏览器中确认像素缓存实际绘制了粒子，空白画布也可能有正常的尺寸。
+  const carousel = home.locator('canvas').first();
+  await carousel.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      carousel.evaluate((canvas: HTMLCanvasElement) => {
+        const { width, height } = canvas;
+        if (!width || !height) return false;
+        const context = canvas.getContext('2d');
+        return context
+          ?.getImageData(0, 0, width, height)
+          .data.some((value, i) => i % 4 === 3 && value > 0);
+      }),
+    )
+    .toBe(true);
+
   const support = home.locator('[data-home-section="support"]');
   await support.scrollIntoViewIfNeeded();
   const input = support.getByRole('textbox');

@@ -63,7 +63,12 @@ function ensureFlipTextStyleInjected(): void {
   transform-origin: center;
   animation-name: agenticFlipTextIn;
   animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  animation-fill-mode: both;
+  animation-fill-mode: backwards;
+  opacity: var(--flip-to-opacity, 1);
+  transform: var(--flip-rest-transform, none);
+}
+@media (prefers-reduced-motion: reduce) {
+  .agentic-flip-text-char { animation: none; }
 }
 `;
   document.head.appendChild(styleEl);
@@ -156,6 +161,9 @@ export function FlipText({
               '--flip-from-opacity': fromOpacity,
               '--flip-to-rotate-x': `${toRotateX}deg`,
               '--flip-to-opacity': toOpacity,
+              '--flip-rest-transform': toRotateX
+                ? `rotateX(${toRotateX}deg)`
+                : undefined,
             } as React.CSSProperties
           }
         >

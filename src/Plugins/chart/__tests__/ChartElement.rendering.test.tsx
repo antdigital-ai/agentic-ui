@@ -129,6 +129,37 @@ describe('ChartElement rendering', () => {
     expect(broadSlateSubscription).not.toHaveBeenCalled();
   });
 
+  it('skips large hidden read-only tables but preserves editable Slate leaves', () => {
+    const element = makeElement();
+    const large = {
+      ...element,
+      otherProps: {
+        ...element.otherProps,
+        finished: true,
+        dataSource: Array.from({ length: 150 }, (_, index) => ({
+          name: 'row' + index,
+          value: index,
+        })),
+      },
+    };
+    const chart = () => (
+      <ChartElement attributes={attributes} element={large}>
+        <span>source leaf</span>
+      </ChartElement>
+    );
+    const { rerender } = render(chart());
+    expect(screen.queryByText('source leaf')).toBeNull();
+    expect(screen.getAllByTestId('chart')).toHaveLength(2);
+    expect(chartCalls.mock.lastCall?.[0].chartData).toHaveLength(150);
+    try {
+      editorContext.readonly = false;
+      rerender(chart());
+      expect(screen.getByText('source leaf')).toBeInTheDocument();
+    } finally {
+      editorContext.readonly = true;
+    }
+  });
+
   it('clears loading when the same chart data finishes streaming', () => {
     const element = makeElement();
     const { rerender } = render(
@@ -163,6 +194,7 @@ describe('ChartElement rendering', () => {
         <span />
       </ChartElement>,
     );
+    const data = chartCalls.mock.lastCall?.[0].chartData;
     const chartContainer = container.querySelector('[data-be="chart"]')!;
     const observer = TestResizeObserver.instances.at(-1)!;
     expect(observer.observed).toBe(chartContainer);
@@ -182,6 +214,7 @@ describe('ChartElement rendering', () => {
       '1',
     );
     expect(chartCalls.mock.lastCall?.[0].config.height).toBe(300);
+    expect(chartCalls.mock.lastCall?.[0].chartData).toBe(data);
     unmount();
     expect(observer.disconnected).toBe(true);
   });

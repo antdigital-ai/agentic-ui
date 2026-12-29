@@ -25,6 +25,7 @@ import {
 import { defaultColorList } from '../const';
 import { useChartTheme, useResolvedChartTheme } from '../hooks';
 import { StatisticConfigType } from '../hooks/useChartStatistic';
+import { useViewportWidth } from '../hooks/useViewportWidth';
 import type { ChartClassNames, ChartStyles } from '../types/classNames';
 import {
   ChartDataItem,
@@ -241,24 +242,10 @@ const BarChart: React.FC<BarChartProps> = ({
 
   const safeData = Array.isArray(data) ? data : [];
   // 响应式尺寸计算
-  const [windowWidth, setWindowWidth] = useState(
-    typeof window !== 'undefined' ? window.innerWidth : 768,
-  );
+  const windowWidth = useViewportWidth('chart');
   const isMobile = windowWidth <= 768;
   const responsiveWidth = isMobile ? '100%' : width;
   const responsiveHeight = isMobile ? Math.min(windowWidth * 0.8, 400) : height;
-
-  // 监听窗口大小变化
-  useEffect(() => {
-    const handleResize = () => {
-      setWindowWidth(window.innerWidth);
-    };
-
-    if (typeof window !== 'undefined') {
-      window.addEventListener('resize', handleResize);
-      return () => window.removeEventListener('resize', handleResize);
-    }
-  }, []);
 
   // 样式注册
   const context = useContext(ConfigProvider.ConfigContext);

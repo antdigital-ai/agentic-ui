@@ -122,20 +122,6 @@ export type {
 } from './components';
 
 /**
- * 转化数字，将字符串转化为数字，即使非标准数字也可以转化
- * @param {string} val - 要转换的字符串
- * @param {any} locale - 本地化配置
- * @returns {number|NaN} 转换后的数字或NaN
- */
-function reverseFormatNumber(val: string, locale: any) {
-  let group = new Intl.NumberFormat(locale).format(1111).replace(/1/g, '');
-  let decimal = new Intl.NumberFormat(locale).format(1.1).replace(/1/g, '');
-  let reversedVal = val.replace(new RegExp('\\' + group, 'g'), '');
-  reversedVal = reversedVal.replace(new RegExp('\\' + decimal, 'g'), '.');
-  return Number.isNaN(reversedVal) ? NaN : Number(reversedVal);
-}
-
-/**
  * 验证并格式化日期字符串
  * @param {string} dateString - 日期字符串
  * @returns {string} 格式化后的日期字符串
@@ -170,12 +156,13 @@ function isValidDate(dateString: string) {
  * @param {string} value - 要转换的值
  * @returns {number|string} 转换后的数字或原字符串
  */
-const numberString = (value: string) => {
+const numberString = (value: unknown) => {
   if (!value) return value;
   try {
     if (typeof value === 'number') return value;
     if (typeof value === 'string') {
-      const formattedValue = reverseFormatNumber(value, 'en-US');
+      // The chart input uses en-US decimal notation, including grouped numbers.
+      const formattedValue = Number(value.replace(/,/g, ''));
       if (!isNaN(formattedValue)) return formattedValue;
       return isValidDate(value);
     }
@@ -382,6 +369,30 @@ export const ChartElement = (props: RenderElementProps) => {
     return () => window.removeEventListener('resize', updateWidth);
   }, [config.length, rootContainer]);
 
+  const normalizedSeries = useMemo(
+    () =>
+      config.map(({ x, y, subgraphBy }) => {
+        const values = new Map<string, unknown>();
+        const normalize = (value: unknown) => {
+          if (typeof value !== 'string') return value;
+          if (!values.has(value)) values.set(value, numberString(value));
+          return values.get(value);
+        };
+        const rows = sortChartDataRowsByXField(
+          chartData.map((item: Record<string, unknown>) => ({
+            ...item,
+            [x]: normalize(item[x]),
+            [y]: normalize(item[y]),
+          })),
+          x,
+        );
+        return {
+          rows,
+          groups: subgraphBy ? groupByCategory(rows, subgraphBy) : undefined,
+        };
+      }),
+    [config, chartData],
+  );
   const chartItems = useMemo(
     () =>
       config
@@ -403,19 +414,9 @@ export const ChartElement = (props: RenderElementProps) => {
             );
           }
 
-          const normalizedData = sortChartDataRowsByXField(
-            chartData.map((item: any) => ({
-              ...item,
-              [x]: numberString(item[x]),
-              [y]: numberString(item[y]),
-            })),
-            x,
-          );
-
-          const subgraphBy = rest?.subgraphBy;
-
-          if (subgraphBy) {
-            const groupData = groupByCategory(normalizedData, subgraphBy);
+          const { rows: normalizedData, groups: groupData } =
+            normalizedSeries[index];
+          if (groupData) {
             return Object.keys(groupData).map((key, subIndex) => {
               const group = groupData[key];
               if (!Array.isArray(group) || group.length < 1) {
@@ -510,7 +511,7 @@ export const ChartElement = (props: RenderElementProps) => {
             </div>
           );
         }),
-    [chartData, config, columns, columnLength, minWidth, isUnclosed],
+    [normalizedSeries, config, columns, columnLength, minWidth, isUnclosed],
   );
 
   return (
@@ -566,7 +567,14 @@ export const ChartElement = (props: RenderElementProps) => {
                 pointerEvents: 'none',
               }}
             >
-              {children}
+              {/* Large, completed read-only charts have no editable Slate cells.
+                  The error boundary still renders the source table on failure. */}
+              {readonly &&
+              !isUnclosed &&
+              chartData.length >= 100 &&
+              chartItems.length > 0
+                ? null
+                : children}
             </div>
             <div
               data-chart-grid

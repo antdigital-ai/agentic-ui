@@ -1,4 +1,4 @@
-import Lottie from 'lottie-react';
+import Lottie, { type LottieRefCurrentProps } from 'lottie-react';
 import React, { useMemo } from 'react';
 import { useAsyncLottieData } from './useAsyncLottieData';
 
@@ -31,6 +31,7 @@ interface CreateLottieComponentOptions {
    * 显式传入此项可覆盖默认值（例如 `'lottie-animation'`）。
    */
   dataTestId?: string;
+  ariaHidden?: boolean;
   /**
    * 加载阶段的默认占位元素（当 props.fallback 未提供时使用）。
    * 例如 `<span>...</span>`，用于在动态 import 完成前给出可见的占位符。
@@ -71,6 +72,40 @@ export function createLottieComponent<
     const stableLoad = useMemo(() => loadJson, []);
     const animationData = useAsyncLottieData(stableLoad);
 
+    const player = React.useRef<LottieRefCurrentProps | null>(null);
+    React.useEffect(() => {
+      const element = player.current?.animationContainerRef?.current;
+      if (!element || !autoplay || !loop || animationData == null) return;
+      const doc = element.ownerDocument;
+      const view = doc.defaultView;
+      const motion = view?.matchMedia?.('(prefers-reduced-motion: reduce)');
+      let visible = true;
+      let paused = false;
+      const sync = () => {
+        const next = !visible || doc.hidden || !!motion?.matches;
+        if (next === paused) return;
+        paused = next;
+        if (next) player.current?.pause();
+        else player.current?.play();
+      };
+      const observer =
+        typeof IntersectionObserver === 'undefined'
+          ? undefined
+          : new IntersectionObserver(([entry]) => {
+              if (!entry) return;
+              visible = entry.isIntersecting;
+              sync();
+            });
+      observer?.observe(element);
+      motion?.addEventListener?.('change', sync);
+      doc.addEventListener('visibilitychange', sync);
+      sync();
+      return () => {
+        observer?.disconnect();
+        motion?.removeEventListener?.('change', sync);
+        doc.removeEventListener('visibilitychange', sync);
+      };
+    }, [animationData, autoplay, loop]);
     const containerStyle: React.CSSProperties = {
       width: size,
       height: size,
@@ -92,10 +127,11 @@ export function createLottieComponent<
 
     return (
       <Lottie
+        lottieRef={player}
         style={containerStyle}
         className={className}
         data-testid={dataTestId}
-        aria-hidden="true"
+        aria-hidden={options.ariaHidden === false ? undefined : true}
         animationData={animationData}
         loop={loop}
         autoplay={autoplay}

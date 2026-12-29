@@ -39,6 +39,7 @@ import {
   parseTableOrChart,
   preprocessMarkdownTableNewlines,
 } from './parse/parseTable';
+import { parseLargeTable } from './parseLargeTable';
 import { getMarkdownParser } from './remarkParse';
 
 // 全局解析缓存
@@ -345,7 +346,9 @@ export class MarkdownToSlateParser {
   private buildMarkdownRoot(md: string): RootContent[] {
     const preprocessedMarkdown = this.preprocessMarkdown(md);
     const parser = getMarkdownParser(this.config.formula);
-    const ast = parser.parse(preprocessedMarkdown) as any;
+    const ast =
+      parseLargeTable(preprocessedMarkdown, (text) => parser.parse(text)) ??
+      parser.parse(preprocessedMarkdown);
     const processedMarkdown = parser.runSync(ast) as any;
     return processedMarkdown.children as RootContent[];
   }

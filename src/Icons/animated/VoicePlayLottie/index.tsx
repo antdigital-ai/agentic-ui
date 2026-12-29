@@ -1,7 +1,5 @@
-import Lottie from 'lottie-react';
-import React, { useMemo } from 'react';
-
-import { useAsyncLottieData } from '../../../Components/lotties/useAsyncLottieData';
+import React from 'react';
+import {createLottieComponent} from '../../../Components/lotties/createLottieComponent';
 
 export interface LottieVoiceProps {
   /**
@@ -58,38 +56,5 @@ export interface LottieVoiceProps {
  * - 支持自定义样式
  * - 提供默认的语音播放动画
  */
-export const VoicePlayLottie: React.FC<LottieVoiceProps> = ({
-  autoplay = true,
-  loop = true,
-  className,
-  style,
-  size,
-}) => {
-  const loadJson = useMemo(() => () => import('./voicePlay.json'), []);
-  const animationData = useAsyncLottieData(loadJson);
-
-  const containerStyle: React.CSSProperties = {
-    width: size,
-    height: size,
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    ...style,
-  };
-
-  if (animationData === null) {
-    return <div style={containerStyle} className={className} aria-hidden />;
-  }
-
-  return (
-    <Lottie
-      style={containerStyle}
-      className={className}
-      animationData={animationData}
-      loop={loop}
-      autoplay={autoplay}
-    />
-  );
-};
-
+export const VoicePlayLottie: React.FC<LottieVoiceProps> = createLottieComponent({loadJson:()=>import('./voicePlay.json'),displayName:'VoicePlayLottie',ariaHidden:false});
 export default VoicePlayLottie;

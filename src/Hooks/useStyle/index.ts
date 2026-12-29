@@ -71,22 +71,36 @@ export function genStyleHooks<C extends string>(
   style: GenStyleFn<C>,
   defaults?: (token: ThemeToken) => ComponentToken<C>,
 ) {
-  const cache = new WeakMap<object, Map<string, string>>();
+  // Locale, popup containers and other provider options do not change CSS.
+  const cache = new WeakMap<ThemeToken, WeakMap<object, Map<string, string>>>();
   return function useGeneratedStyle(prefixCls: string, rootCls?: string) {
     const config = useConfig();
     const rootPrefixCls = rootCls || config.getPrefixCls();
-    let byPrefix = cache.get(config);
+    const overrides =
+      config.theme?.components?.[name as keyof AgenticComponentTokenMap];
+    let byOverride = cache.get(config.token);
+    if (!byOverride) {
+      byOverride = new WeakMap();
+      cache.set(config.token, byOverride);
+    }
+    const scope = overrides ?? config.token;
+    let byPrefix = byOverride.get(scope);
     if (!byPrefix) {
       byPrefix = new Map();
-      cache.set(config, byPrefix);
+      byOverride.set(scope, byPrefix);
     }
-    const key = prefixCls + '|' + rootPrefixCls;
+    const key = [
+      prefixCls,
+      rootPrefixCls,
+      config.getPrefixCls(),
+      config.iconPrefixCls,
+    ].join('|');
     let css = byPrefix.get(key);
     if (css === undefined) {
       const token = {
         ...makeToken(config, prefixCls),
         ...(defaults?.(config.token) ?? {}),
-        ...config.theme?.components?.[name as keyof AgenticComponentTokenMap],
+        ...overrides,
       } as unknown as FullToken<C>;
       css = compileStyles(style(token, { prefixCls, rootPrefixCls }));
       byPrefix.set(key, css);

@@ -1,5 +1,5 @@
-import { Keyframes } from '../../Primitives/css';
 import { genStyleHooks, type GenStyleFn } from '../../Hooks/useStyle';
+import { Keyframes } from '../../Primitives/css';
 
 const beforeAnimation = new Keyframes('beforeAnimation', {
   '0%, 100%': { transform: 'translate(0, 0)' },
@@ -56,6 +56,9 @@ const genStyle: GenStyleFn<'Loading'> = (token) => {
           pointerEvents: 'none',
         },
 
+        '@media (prefers-reduced-motion: reduce)': {
+          '&::before, &::after': { animation: 'none', willChange: 'auto' },
+        },
         '&::before': {
           width: '120%',
           height: '160%',
@@ -75,8 +78,8 @@ const genStyle: GenStyleFn<'Loading'> = (token) => {
           top: '-30%',
           right: '-40%',
           background:
-            'radial-gradient(ellipse 70% 60% at 50% 50%, var(--color-sub1-2) 0%, transparent 60%)',
-          filter: 'blur(60px)',
+            'radial-gradient(ellipse 70% 60% at 50% 50%, var(--color-sub1-2) 0%, transparent 76%)',
+          opacity: 0.78,
           animationName: afterAnimation,
           animationDuration: '7s',
           animationTimingFunction: 'ease-in-out',
@@ -110,7 +113,7 @@ const genStyle: GenStyleFn<'Loading'> = (token) => {
 
           '&::after': {
             background:
-              'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(135, 87, 255, 0.15) 0%, transparent 60%)',
+              'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(135, 87, 255, 0.15) 0%, transparent 76%)',
           },
         },
 

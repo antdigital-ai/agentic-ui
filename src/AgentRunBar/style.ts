@@ -1,22 +1,13 @@
 import { genStyleHooks, type GenStyleFn } from '../Hooks/useStyle';
 import { Keyframes } from '../Primitives/css';
-
-// 定义旋转动画
-const stopIconRotate = new Keyframes('stopIconRotate', {
-  '0%': {
-    transform: 'rotate(0deg)',
-  },
-  '100%': {
-    transform: 'rotate(360deg)',
-  },
-});
+import { stopIconRingStyle } from './icons/stopIconStyle';
 
 const borderSpin = new Keyframes('borderSpin', {
   '0%': {
-    backgroundPosition: '200% 50%',
+    transform: 'translateX(-50%)',
   },
   '100%': {
-    backgroundPosition: '0% 50%',
+    transform: 'translateX(0)',
   },
 });
 
@@ -72,16 +63,23 @@ const genStyle: GenStyleFn<'AgentRunBar'> = (token) => {
         right: 0,
         bottom: 0,
         zIndex: -1,
-        background:
-          'linear-gradient(90deg, #D3FEFF 0%, #FFF16F 16%, rgba(82, 212, 255, 0.2329) 50%, #D3FEFF 75%, #D3FEFF 100%)',
-        backgroundSize: '200% 50%',
+        '&::before': {
+          content: "''",
+          position: 'absolute',
+          insetBlock: 0,
+          left: 0,
+          width: '400%',
+          background:
+            'linear-gradient(90deg, #D3FEFF 0%, #FFF16F 16%, rgba(82, 212, 255, 0.2329) 50%, #D3FEFF 75%, #D3FEFF 100%)',
+          backgroundSize: '50% 100%',
+          animationName: borderSpin,
+          animationDuration: '8s',
+          animationTimingFunction: 'linear',
+          animationIterationCount: 'infinite',
+          '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+        },
         borderRadius: borderRadiusLG,
-        opacity: 1,
         boxShadow: boxShadowSecondary,
-        animationName: borderSpin,
-        animationDuration: '8s',
-        animationTimingFunction: 'linear',
-        animationIterationCount: 'infinite',
         pointerEvents: 'none',
         overflow: 'hidden',
         transitionProperty: 'background',
@@ -184,7 +182,6 @@ const genStyle: GenStyleFn<'AgentRunBar'> = (token) => {
         color: colorTextTertiary,
         fontSize: 16,
         background: colorFillSecondary,
-        backdropFilter: 'blur(40px)',
         borderRadius: 200,
         zIndex: 0,
         cursor: 'pointer',
@@ -207,14 +204,7 @@ const genStyle: GenStyleFn<'AgentRunBar'> = (token) => {
       },
 
       // 旋转动画样式
-      '.stop-icon-ring': {
-        transition: 'transform 0.1s ',
-        transformOrigin: '16px 16px',
-        animationName: stopIconRotate,
-        animationDuration: '1s',
-        animationTimingFunction: 'linear',
-        animationIterationCount: 'infinite',
-      },
+      '.stop-icon-ring': stopIconRingStyle,
     },
 
     // with description
@@ -230,6 +220,7 @@ const genStyle: GenStyleFn<'AgentRunBar'> = (token) => {
     [`${componentCls}-status-pause`]: {
       [`${componentCls}-border`]: {
         background: colorBgContainer,
+        '&::before': { content: 'none' },
       },
     },
 
@@ -242,6 +233,7 @@ const genStyle: GenStyleFn<'AgentRunBar'> = (token) => {
 
       [`${componentCls}-border`]: {
         background: colorBgLayout,
+        '&::before': { content: 'none' },
         borderRadius,
         boxShadow,
       },

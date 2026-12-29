@@ -33,18 +33,21 @@ export default function ObserveSize({
   React.useEffect(() => {
     const node = element.current;
     if (!node || disabled) return;
+    let previous: Size | undefined;
     function notify() {
       if (!node) return;
       const { width, height } = node.getBoundingClientRect();
-      callback.current?.(
-        {
-          width,
-          height,
-          offsetWidth: node.offsetWidth,
-          offsetHeight: node.offsetHeight,
-        },
-        node,
-      );
+      const { offsetWidth, offsetHeight } = node;
+      if (
+        previous &&
+        previous.width === width &&
+        previous.height === height &&
+        previous.offsetWidth === offsetWidth &&
+        previous.offsetHeight === offsetHeight
+      )
+        return;
+      previous = { width, height, offsetWidth, offsetHeight };
+      callback.current?.(previous, node);
     }
     notify();
     if (typeof ResizeObserver === 'undefined') {

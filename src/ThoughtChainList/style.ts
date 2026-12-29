@@ -6,9 +6,9 @@ import {
 
 const genStyle: GenStyleFn<'ThoughtChainList'> = (token) => {
   return {
-    '@keyframes thoughtChainSpin': {
-      '0%': { transform: 'rotate(0deg)' },
-      '100%': { transform: 'rotate(360deg)' },
+    '@keyframes agenticThoughtChainSweep': {
+      from: { transform: 'translateX(0)' },
+      to: { transform: 'translateX(-50%)' },
     },
     [token.componentCls]: {
       padding: '12px',
@@ -37,27 +37,24 @@ const genStyle: GenStyleFn<'ThoughtChainList'> = (token) => {
           '&:before': {
             content: "''",
             position: 'absolute',
-            top: '-2px',
-            left: '-2px',
-            filter: 'blur(24px)',
-            width: 'calc(100% + 4px)',
-            height: 'calc(100% + 4px)',
+            top: 0,
+            left: 0,
+            // Translate two identical bands to avoid blur and gaps at corners.
+            width: '200%',
+            height: '100%',
             zIndex: 1,
-            backgroundSize: '150%',
-            backgroundPosition: '0 0',
-            backgroundImage: `conic-gradient(
-    rgba(46, 255, 127, 0.7) 0deg,
-    rgba(120, 133, 255, 1) 90deg,
-    rgba(255, 0, 153, 0.4) 180deg,
-    rgba(0, 221, 255, 0.62) 270deg,
-    rgba(46, 255, 127, 0.7) 360deg
-  )`,
-            transformOrigin: 'center center',
-            willChange: 'transform',
-            animationName: 'thoughtChainSpin',
-            animationDuration: '2s',
+            backgroundSize: '50% 100%',
+            backgroundImage: `linear-gradient(90deg,
+              rgba(46, 255, 127, 0.35),
+              rgba(120, 133, 255, 0.65),
+              rgba(255, 0, 153, 0.25),
+              rgba(0, 221, 255, 0.45),
+              rgba(46, 255, 127, 0.35))`,
+            animationName: 'agenticThoughtChainSweep',
+            animationDuration: '4s',
             animationTimingFunction: 'linear',
             animationIterationCount: 'infinite',
+            '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
           },
         },
       },
@@ -252,7 +249,8 @@ const genMotionStyle: GenStyleFn<'ThoughtChainList'> = (token) => {
       animationName: `${token.componentCls}-thoughtChainItemFadeInUp`,
       animationDuration: '0.3s',
       animationTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
-      animationFillMode: 'both',
+      animationFillMode: 'backwards',
+      '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
     },
     [`@keyframes ${token.componentCls}-thoughtChainItemFadeInUp`]: {
       from: { transform: 'translateY(8px)', opacity: 0 },

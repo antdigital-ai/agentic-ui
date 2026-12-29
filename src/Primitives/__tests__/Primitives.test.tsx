@@ -18,6 +18,76 @@ import {
 import { genStyleHooks } from '../../Hooks/useStyle';
 import { compileStyles, Keyframes } from '../css';
 describe('independent primitives', () => {
+  it('shares styles across unrelated provider changes but isolates themes and prefixes', () => {
+    const compile = vi.fn((t: { componentCls: string; colorText: string }) => ({
+      [t.componentCls]: { color: t.colorText },
+    }));
+    const useStyle = genStyleHooks('SharedStyles', compile);
+    function Child() {
+      useStyle('shared-example');
+      return null;
+    }
+    const { rerender } = render(
+      <ConfigProvider locale={{ locale: 'en' }}>
+        <Child />
+      </ConfigProvider>,
+    );
+    rerender(
+      <ConfigProvider locale={{ locale: 'zh' }}>
+        <Child />
+      </ConfigProvider>,
+    );
+    expect(compile).toHaveBeenCalledTimes(1);
+    rerender(
+      <ConfigProvider prefixCls="new">
+        <Child />
+      </ConfigProvider>,
+    );
+    expect(compile).toHaveBeenCalledTimes(2);
+    rerender(
+      <ConfigProvider theme={{ token: { colorText: '#123456' } }}>
+        <Child />
+      </ConfigProvider>,
+    );
+    expect(compile).toHaveBeenCalledTimes(3);
+    expect(
+      document.head.querySelector('style[data-agentic=SharedStyles]')
+        ?.textContent,
+    ).toContain('#123456');
+  });
+
+  it('maintains independent sheets for each CSP nonce and releases them on unmount', () => {
+    const useStyle = genStyleHooks('NonceExample', () => ({
+      '.test-nonce': { display: 'flex' },
+    }));
+    function Child() {
+      useStyle('sample');
+      return null;
+    }
+    const mount = (nonce: string) =>
+      render(
+        <ConfigProvider csp={{ nonce }}>
+          <Child />
+        </ConfigProvider>,
+      );
+    const a = mount('a'),
+      b = mount('b'),
+      a2 = mount('a');
+    const nonces = () =>
+      Array.from(
+        document.querySelectorAll<HTMLStyleElement>(
+          'style[data-agentic=NonceExample]',
+        ),
+        (s) => s.nonce,
+      );
+    expect(nonces()).toEqual(['a', 'b']);
+    a.unmount();
+    expect(nonces()).toEqual(['a', 'b']);
+    b.unmount();
+    expect(nonces()).toEqual(['a']);
+    a2.unmount();
+    expect(nonces()).toEqual([]);
+  });
   it('filters a single combobox and restores its label on Escape', () => {
     const change = vi.fn();
     render(
