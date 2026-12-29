@@ -23,4 +23,16 @@ describe('large GFM tables', () => {
     ).toBeUndefined();
     expect(parseLargeTable(header + '\n| one | two |', parse)).toBeUndefined();
   });
+  it.each([1, 2])(
+    'discards partial results when batch %i is not a table',
+    (badBatch) => {
+      let batch = 0;
+      const result = parseLargeTable(header + '\n' + rows, (source) => {
+        batch++;
+        return parse(batch === badBatch ? 'a paragraph' : source);
+      });
+      expect(result).toBeUndefined();
+      expect(batch).toBe(badBatch);
+    },
+  );
 });

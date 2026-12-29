@@ -143,7 +143,7 @@ const AIChatbot: React.FC = () => {
       ref={containerRef}
       style={{
         padding: '0 16px',
-        minWidth: '1088px',
+        boxSizing: 'border-box',
         maxWidth: '1472px',
         margin: '0 auto',
         width: '100%',
@@ -165,6 +165,8 @@ const AIChatbot: React.FC = () => {
                 <SectionSubtitle>{messages.chatbot.subtitle}</SectionSubtitle>
               </div>
               <ExpandIcon
+                type="button"
+                aria-label="AI Chatbot"
                 onClick={() => {
                   navigateToSiteUrl(AI_CHATBOT_URL);
                 }}
@@ -285,40 +287,20 @@ const AIChatbot: React.FC = () => {
           <CategoryContainer>
             {/* 个性装扮标签卡片 */}
             <LabelCard>
-              <AvatarCardContent>
-                <div
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: '100%',
-                    height: '100%',
-                    background: 'rgba(0, 28, 57, 0.03)',
-                    borderRadius: '12px',
-                  }}
-                >
-                  <CategoryLabel>
-                    {messages.chatbot.dressingLabel}
-                  </CategoryLabel>
-                  <CategoryLabelEn>
-                    {messages.chatbot.dressingLabelEn}
-                  </CategoryLabelEn>
-                </div>
-              </AvatarCardContent>
+              <CategoryLabel>{messages.chatbot.dressingLabel}</CategoryLabel>
+              <CategoryLabelEn>
+                {messages.chatbot.dressingLabelEn}
+              </CategoryLabelEn>
             </LabelCard>
 
             {/* 个性装扮选项 */}
-            {dressingOptions.map((option, index) => (
+            {dressingOptions.map((option) => (
               <AvatarCard
                 key={option.id}
+                type="button"
+                aria-pressed={selectedDressing === option.id}
                 $selected={selectedDressing === option.id}
                 onClick={() => handleDressingClick(option.id)}
-                style={
-                  index === dressingOptions.length - 1
-                    ? { marginRight: 'clamp(12px, 4vw, 48px)' }
-                    : undefined
-                }
               >
                 <AvatarCardContent>
                   <img
@@ -328,12 +310,6 @@ const AIChatbot: React.FC = () => {
                       width: '100%',
                       height: '100%',
                       objectFit: 'contain',
-                      // ...(option.name === 'Magnifier' || option.name === 'Grid'
-                      //   ? {
-                      //       background: 'rgba(0, 28, 57, 0.03)',
-                      //       borderRadius: '8px',
-                      //     }
-                      //   : {}),
                     }}
                   />
                 </AvatarCardContent>
@@ -342,31 +318,16 @@ const AIChatbot: React.FC = () => {
 
             {/* 肤色标签卡片 */}
             <LabelCard>
-              <AvatarCardContent>
-                <div
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: '100%',
-                    height: '100%',
-                    background: 'rgba(0, 28, 57, 0.03)',
-                    borderRadius: '8px',
-                  }}
-                >
-                  <CategoryLabel>{messages.chatbot.skinLabel}</CategoryLabel>
-                  <CategoryLabelEn>
-                    {messages.chatbot.skinLabelEn}
-                  </CategoryLabelEn>
-                </div>
-              </AvatarCardContent>
+              <CategoryLabel>{messages.chatbot.skinLabel}</CategoryLabel>
+              <CategoryLabelEn>{messages.chatbot.skinLabelEn}</CategoryLabelEn>
             </LabelCard>
 
             {/* 肤色选项 */}
             {skinOptions.map((option) => (
               <AvatarCard
                 key={option.id}
+                type="button"
+                aria-pressed={selectedSkin === option.id}
                 $selected={selectedSkin === option.id}
                 onClick={() => handleSkinClick(option.id)}
               >
@@ -378,12 +339,6 @@ const AIChatbot: React.FC = () => {
                       width: '100%',
                       height: '100%',
                       objectFit: 'contain',
-                      // ...(option.name === 'Light Purple'
-                      //   ? {
-                      //       background: 'rgba(0, 28, 57, 0.03)',
-                      //       borderRadius: '8px',
-                      //     }
-                      //   : {}),
                     }}
                   />
                 </AvatarCardContent>

@@ -117,14 +117,14 @@ export const ScrollableContent = styled.div`
   display: flex;
   justify-content: center;
   padding: 0 16px;
-  min-width: 1088px; /* 1056px + 32px (16px * 2) */
+  min-width: 0;
   max-width: 1472px; /* 1440px + 32px (16px * 2) */
   width: 100%;
 `;
 
 export const DesignGrid = styled.div`
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-rows: auto;
   gap: 1px;
 
@@ -133,7 +133,10 @@ export const DesignGrid = styled.div`
   border-right: 1px solid rgba(44, 62, 93, 0.01);
   position: relative;
   align-items: start;
-  min-width: 1056px;
+  @media (max-width: 960px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  min-width: 0;
   max-width: 1440px;
   width: 100%;
 `;
@@ -144,11 +147,15 @@ export const TopLeftContainer = styled.div`
   background: #fff;
   align-self: start;
   height: 100%;
+  @media (max-width: 540px) {
+    flex-direction: column;
+  }
 `;
 
 export const DesignCard = styled.div`
   background: #fff;
-  padding: 40px;
+  padding: clamp(16px, 3vw, 40px);
+  min-width: 0;
   cursor: default;
   min-height: 200px;
   display: flex;
@@ -157,6 +164,19 @@ export const DesignCard = styled.div`
   height: 100%;
   position: relative;
   z-index: 1;
+
+  > [data-home-section]:empty::before {
+    content: '';
+    display: block;
+    height: 80px;
+    margin-top: 24px;
+    border-radius: 8px;
+    background:
+      linear-gradient(#f3f5f8 0 0) 0 0 / 56% 16px,
+      linear-gradient(#f6f7f9 0 0) 0 32px / 100% 12px,
+      linear-gradient(#f6f7f9 0 0) 0 60px / 78% 12px;
+    background-repeat: no-repeat;
+  }
 `;
 
 export const SmallCard = styled(DesignCard)<{
@@ -165,7 +185,11 @@ export const SmallCard = styled(DesignCard)<{
 }>`
   min-height: 0;
   flex: 1;
-  padding: 40px;
+  padding: clamp(16px, 3vw, 40px);
+  @media (max-width: 540px) {
+    flex: none;
+    height: auto;
+  }
   background: rgba(255, 255, 255, 0.85);
   position: relative;
   overflow: hidden;

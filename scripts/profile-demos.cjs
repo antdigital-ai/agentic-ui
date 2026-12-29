@@ -38,7 +38,8 @@ const server = http.createServer((req, res) => {
   );
   fs.createReadStream(p).pipe(res);
 });
-server.listen(0, '127.0.0.1', async () => {
+// Pin a local port when the OS ephemeral range includes browser-blocked ports.
+server.listen(Number(process.env.PROFILE_PORT || 0), '127.0.0.1', async () => {
   let browser;
   try {
     browser = await chromium.launch({

@@ -209,7 +209,7 @@ export const siteZhCN = {
     dialogFlowDemo: {
       userName: '用户',
       followUp: '这是第1条消息',
-      assistantGreeting: `### 我是 Ant Design 聊天助手
+      assistantGreeting: `### 我是 Agentic UI 聊天助手
 可以帮你：
 
 - **回答问题** - 解答技术相关疑问
@@ -732,7 +732,7 @@ Analyzing the development trends of the stablecoin market, focusing on:
     dialogFlowDemo: {
       userName: 'User',
       followUp: 'This is the first message',
-      assistantGreeting: `### I am the Ant Design Chat Assistant
+      assistantGreeting: `### I am the Agentic UI Chat Assistant
 I can help you with:
 
 - **Answering questions** - resolving technical questions

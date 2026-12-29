@@ -17,6 +17,22 @@ vi.mock('lottie-react', () => ({
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
+  vi.clearAllMocks();
+});
+it('respects reduced motion when intersection tracking is unavailable', async () => {
+  vi.stubGlobal('IntersectionObserver', undefined);
+  const motion = Object.assign(new EventTarget(), { matches: true });
+  vi.stubGlobal('matchMedia', () => motion);
+  const Spinner = createLottieComponent({ loadJson: async () => ({}) });
+  const { unmount } = render(<Spinner />);
+  await waitFor(() => expect(player.pause).toHaveBeenCalledOnce());
+  motion.matches = false;
+  motion.dispatchEvent(new Event('change'));
+  expect(player.play).toHaveBeenCalledOnce();
+  unmount();
+  motion.matches = true;
+  motion.dispatchEvent(new Event('change'));
+  expect(player.pause).toHaveBeenCalledOnce();
 });
 it('pauses offscreen loops, resumes only visible animations and disconnects', async () => {
   const observe = vi.fn(),
@@ -35,6 +51,8 @@ it('pauses offscreen loops, resumes only visible animations and disconnects', as
   const Spinner = createLottieComponent({ loadJson: async () => ({}) });
   const { unmount } = render(<Spinner />);
   await waitFor(() => expect(observe).toHaveBeenCalled());
+  notify([]);
+  expect(player.pause).not.toHaveBeenCalled();
   notify([{ isIntersecting: false }]);
   notify([{ isIntersecting: false }]);
   expect(player.pause).toHaveBeenCalledOnce();

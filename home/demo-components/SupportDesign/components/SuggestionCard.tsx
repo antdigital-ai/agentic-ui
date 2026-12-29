@@ -1,6 +1,6 @@
-import { SuggestionList } from '@ant-design/agentic-ui';
-import { ReloadOutlined } from '../../../../src/Primitives/icons';
 import React from 'react';
+import { SuggestionList } from '../../../../src/Components/SuggestionList';
+import { ReloadOutlined } from '../../../../src/Primitives/icons';
 import { useSiteI18n } from '../../../i18n';
 import { CardDescription, CardTitle, SmallCard } from '../style';
 

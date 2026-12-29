@@ -7,12 +7,7 @@ import {
 } from '@ant-design/agentic-ui';
 import React, { useEffect, useRef, useState } from 'react';
 import { useSiteI18n } from '../../../i18n';
-import {
-  CardDescription,
-  CardTitle,
-  DesignCard,
-  DialogFlowWrapper,
-} from '../style';
+import { DialogFlowWrapper } from '../style';
 
 // 创建模拟文件的辅助函数
 const createMockFile = (
@@ -181,39 +176,33 @@ const DialogFlowCard = () => {
   }, [demoMessages]);
 
   return (
-    <DesignCard>
-      <CardTitle>{messages.support.dialogFlow.title}</CardTitle>
-      <CardDescription>
-        {messages.support.dialogFlow.description}
-      </CardDescription>
-      <DialogFlowWrapper
-        style={{ marginTop: '42px', height: '400px', position: 'relative' }}
+    <DialogFlowWrapper
+      style={{ marginTop: '42px', height: '400px', position: 'relative' }}
+    >
+      <ChatLayout
+        ref={containerRef}
+        // header={{
+        //   title: 'LUI Chat',
+        //   onLeftCollapse: () => {},
+        //   onShare: () => {},
+        // }}
       >
-        <ChatLayout
-          ref={containerRef}
-          // header={{
-          //   title: 'LUI Chat',
-          //   onLeftCollapse: () => {},
-          //   onShare: () => {},
-          // }}
-        >
-          <BubbleList
-            pure
-            onLike={() => {}}
-            onDisLike={() => {}}
-            shouldShowVoice={true}
-            bubbleList={bubbleList}
-            assistantMeta={assistantMeta}
-            userMeta={userMeta}
-            markdownRenderConfig={{
-              tableConfig: {
-                pure: true,
-              },
-            }}
-          />
-        </ChatLayout>
-      </DialogFlowWrapper>
-    </DesignCard>
+        <BubbleList
+          pure
+          onLike={() => {}}
+          onDisLike={() => {}}
+          shouldShowVoice={true}
+          bubbleList={bubbleList}
+          assistantMeta={assistantMeta}
+          userMeta={userMeta}
+          markdownRenderConfig={{
+            tableConfig: {
+              pure: true,
+            },
+          }}
+        />
+      </ChatLayout>
+    </DialogFlowWrapper>
   );
 };
 

@@ -2,7 +2,7 @@ import { keyframes, styled } from 'styled-components';
 
 export const SectionWrapper = styled.section`
   width: 100%;
-  padding: 38px 40px;
+  padding: 38px clamp(16px, 3vw, 40px);
   background: #fff;
 `;
 
@@ -30,9 +30,12 @@ export const SectionSubtitle = styled.div`
   line-height: 24px;
 `;
 
-export const ExpandIcon = styled.div`
-  width: 24px;
-  height: 24px;
+export const ExpandIcon = styled.button`
+  width: 32px;
+  height: 32px;
+  flex: none;
+  background: transparent;
+  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -97,8 +100,16 @@ export const CategoryContainer = styled.div`
   /* 大屏幕时居中，小屏幕时左对齐以便滚动 */
   justify-content: center;
 
-  @media (max-width: 768px) {
-    justify-content: flex-start;
+  @media (max-width: 960px) {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    padding-inline: 0;
+    justify-items: center;
+    > button {
+      width: 100%;
+      min-width: 0;
+    }
   }
 
   /* 自定义滚动条样式（Webkit浏览器） */
@@ -175,7 +186,13 @@ export const CategoryLabelEn = styled.div`
   }
 `;
 
-export const AvatarCard = styled.div<{ $selected?: boolean }>`
+export const AvatarCard = styled.button<{ $selected?: boolean }>`
+  padding: 0;
+  background: transparent;
+  &:focus-visible {
+    outline: 2px solid #3066fd;
+    outline-offset: 1px;
+  }
   flex: 0 1 80px; /* 基础宽度80px，允许缩小，不允许放大超过基础值 */
   max-width: 80px;
   min-width: 40px; /* 设置最小缩放限制 */
@@ -243,13 +260,33 @@ export const AvatarCardContent = styled.div`
 export const LabelCard = styled.div`
   flex: 0 1 80px;
   max-width: 80px;
-  min-width: 40px;
-  aspect-ratio: 1 / 1;
+  min-width: 48px;
+  aspect-ratio: 1;
   border-radius: 12px;
-  // background: rgba(0, 28, 57, 0.03);
+  background: rgba(0, 28, 57, 0.03);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
-  /* 不包含 hover 效果和 cursor pointer */
+
+  @media (min-width: 961px) {
+    &:not(:first-child) {
+      margin-inline-start: clamp(12px, 4vw, 48px);
+    }
+  }
+
+  @media (max-width: 960px) {
+    grid-column: 1 / -1;
+    aspect-ratio: auto;
+    width: 100%;
+    max-width: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 8px;
+    > div {
+      font-size: 12px;
+      margin: 0;
+    }
+  }
 `;

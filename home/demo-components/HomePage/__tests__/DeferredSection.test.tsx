@@ -30,6 +30,7 @@ describe('homepage deferred sections', () => {
 
   afterEach(() => {
     cleanup();
+    vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 
@@ -78,6 +79,58 @@ describe('homepage deferred sections', () => {
     expect(screen.getByLabelText('Demo input')).toHaveValue('draft');
     expect(container.firstChild).not.toHaveStyle({ minHeight: '1237px' });
     expect(disconnect).toHaveBeenCalled();
+  });
+
+  it('skips a passing card and mounts once after scrolling settles on it', async () => {
+    vi.useFakeTimers();
+    const load = vi.fn().mockResolvedValue({ default: () => <input /> });
+    render(
+      <DeferredSection
+        name="input"
+        load={load}
+        minHeight={200}
+        deferWhileScrolling
+      />,
+    );
+    await enterViewport();
+    act(() => {
+      vi.advanceTimersByTime(50);
+      fireEvent.scroll(window);
+      vi.advanceTimersByTime(50);
+      callbacks[0](
+        [{ isIntersecting: false } as IntersectionObserverEntry],
+        {} as IntersectionObserver,
+      );
+      vi.advanceTimersByTime(800);
+    });
+    expect(load).not.toHaveBeenCalled();
+    await enterViewport();
+    await act(async () => {
+      vi.advanceTimersByTime(80);
+    });
+    expect(load).toHaveBeenCalledOnce();
+    expect(screen.getByRole('textbox')).toBeInTheDocument();
+  });
+
+  it('loads a visible card even during continuous slow scrolling', async () => {
+    vi.useFakeTimers();
+    const load = vi.fn().mockResolvedValue({ default: () => <input /> });
+    render(
+      <DeferredSection
+        name="input"
+        load={load}
+        minHeight={200}
+        deferWhileScrolling
+      />,
+    );
+    await enterViewport();
+    await act(async () => {
+      for (let i = 0; i < 12; i++) {
+        fireEvent.scroll(window);
+        vi.advanceTimersByTime(50);
+      }
+    });
+    expect(load).toHaveBeenCalledOnce();
   });
 
   it('supports retrying a failed section request', async () => {

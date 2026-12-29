@@ -234,6 +234,8 @@ const genStyle: GenerateStyle<
       '&-send-tools': {
         boxSizing: 'border-box',
         display: 'flex',
+        flexWrap: 'wrap',
+        minWidth: 0,
         gap: '8px',
         alignItems: 'center',
         font: 'var(--font-text-body-base)',
@@ -260,6 +262,7 @@ const genStyle: GenerateStyle<
         borderBottomLeftRadius: 'inherit',
         borderBottomRightRadius: 'inherit',
         flexDirection: 'row',
+        flexWrap: 'wrap',
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: 8,
@@ -309,6 +312,7 @@ const genStyle: GenerateStyle<
       '&-send-has-tools': {
         boxSizing: 'border-box',
         position: 'relative',
+        marginInlineStart: 'auto',
         left: 'inherit',
         right: 'inherit',
         bottom: 'inherit',
