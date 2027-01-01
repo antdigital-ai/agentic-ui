@@ -2,7 +2,7 @@ import type { AttachmentFile } from './types';
 
 /**
  * 将KB转换为可读的文件大小格式
- * 支持从字节（B）到TB的所有单位，最小单位为B
+ * 支持从字节（B）到PB的所有单位，最小单位为B
  *
  * @param {number} kb - 文件大小（KB）
  * @returns {string} 格式化后的文件大小字符串
@@ -19,7 +19,7 @@ import type { AttachmentFile } from './types';
  * kbToSize(0) // "0 B"
  */
 export const kbToSize = (kb: number) => {
-  const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+  const sizes = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
   const bytes = kb * 1024;
 
   // 处理边界情况：0或负数直接返回0 B
@@ -27,13 +27,13 @@ export const kbToSize = (kb: number) => {
     return '0 B';
   }
 
-  // 如果小于1KB，直接返回字节
-  if (bytes < 1024) {
-    return parseFloat(bytes.toFixed(2)) + ' ' + sizes[0];
+  let i = bytes < 1024 ? 0 : Math.floor(Math.log(bytes) / Math.log(1024));
+  let value = bytes / Math.pow(1024, i);
+  if (i < sizes.length - 1 && parseFloat(value.toFixed(2)) === 1024) {
+    i += 1;
+    value = bytes / Math.pow(1024, i);
   }
-
-  const i = Math.floor(Math.log(bytes) / Math.log(1024));
-  return parseFloat((bytes / Math.pow(1024, i)).toFixed(2)) + ' ' + sizes[i];
+  return parseFloat(value.toFixed(2)) + ' ' + sizes[i];
 };
 
 /**

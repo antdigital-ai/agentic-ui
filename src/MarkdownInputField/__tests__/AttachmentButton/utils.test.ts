@@ -50,9 +50,25 @@ describe('AttachmentButton Utils', () => {
     });
 
     it('应该正确处理边界值', () => {
+      expect(kbToSize(1023 / 1024)).toBe('1023 B');
+      expect(kbToSize(1023.999 / 1024)).toBe('1 KB');
       expect(kbToSize(1023.99)).toBe('1023.99 KB');
-      expect(kbToSize(1048575.99)).toBe('1024 MB');
-      expect(kbToSize(1073741823.99)).toBe('1024 GB');
+      expect(kbToSize(1048570 / 1024)).toBe('1023.99 KB');
+      expect(kbToSize(1048571 / 1024)).toBe('1 MB');
+      expect(kbToSize(1048575 / 1024)).toBe('1 MB');
+      expect(kbToSize(1048576 / 1024)).toBe('1 MB');
+      expect(kbToSize(1073741000 / 1024)).toBe('1 GB');
+      expect(kbToSize(1073741823 / 1024)).toBe('1 GB');
+      expect(kbToSize(1099511627775 / 1024)).toBe('1 TB');
+      expect(kbToSize(1048570)).toBe('1023.99 MB');
+      expect(kbToSize(1048575)).toBe('1 GB');
+      expect(kbToSize(1048575.99)).toBe('1 GB');
+      expect(kbToSize(1073741000)).toBe('1 TB');
+      expect(kbToSize(1073741823)).toBe('1 TB');
+      expect(kbToSize(1073741823.99)).toBe('1 TB');
+      expect(kbToSize(1099511627775)).toBe('1 PB');
+      expect(kbToSize(2199023255552)).toBe('2 PB');
+      expect(kbToSize(-1)).toBe('0 B');
     });
 
     it('应该处理0值', () => {
