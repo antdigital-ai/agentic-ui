@@ -85,7 +85,29 @@ function createSurface(
     }
   }
 
+  // A dense, one-pixel grid can have more than 100k dots. Keep the RGB
+  // values in a reusable buffer and update only alpha during the reveal.
+  const image =
+    gridSize === 1 && context.createImageData
+      ? context.createImageData(width, height)
+      : undefined;
+  if (image) {
+    const rgb = variants.map((color) => {
+      context.fillStyle = color + '1)';
+      context.fillRect(0, 0, 1, 1);
+      return context.getImageData(0, 0, 1, 1).data;
+    });
+    for (let cell = 0; cell < cols * rows; cell++) {
+      const offset =
+        4 * ((cell % cols) + Math.floor(cell / cols) * width) * totalSize;
+      const color = rgb[data[cell * 3 + 2]];
+      image.data[offset] = color[0];
+      image.data[offset + 1] = color[1];
+      image.data[offset + 2] = color[2];
+    }
+  }
   let staticLayer: HTMLCanvasElement | undefined;
+  let complete = false;
 
   const drawParticle = (
     target: CanvasRenderingContext2D,
@@ -113,6 +135,10 @@ function createSurface(
       opacity = 0.1 + (hash - Math.floor(hash)) * 0.9;
     }
     opacity *= (1 - (j / rows) ** 2) * edgeOpacity;
+    if (image) {
+      image.data[4 * (y * width + x) + 3] = opacity > 0.05 ? opacity * 255 : 0;
+      return;
+    }
     if (opacity <= 0.05) return;
     target.fillStyle = variants[data[index + 2]] + opacity + ')';
     target.fillRect(x, y, gridSize, gridSize);
@@ -122,7 +148,19 @@ function createSurface(
     const radius = settled ? finalRadius : (elapsed / 1000) * diffusionSpeed;
     const revealed = radius >= finalRadius;
     const timeStep = Math.floor(elapsed / (1000 / 6));
-    context.clearRect(0, 0, canvas.width, canvas.height);
+    if (!image) context.clearRect(0, 0, canvas.width, canvas.height);
+    if (image && revealed) {
+      if (!complete) {
+        for (let cell = 0; cell < cols * rows; cell++)
+          drawParticle(context, cell, timeStep);
+        complete = true;
+      } else {
+        for (const cell of flickeringIndices)
+          drawParticle(context, cell, timeStep);
+      }
+      context.putImageData(image, 0, 0);
+      return true;
+    }
 
     if (revealed) {
       // The other 80% of the dots never change after the reveal.
@@ -172,6 +210,7 @@ function createSurface(
       }
     }
 
+    if (image) context.putImageData(image, 0, 0);
     return revealed;
   };
   return {

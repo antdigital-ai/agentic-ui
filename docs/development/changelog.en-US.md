@@ -11,6 +11,15 @@ group:
 
 ## Unreleased
 
+- Performance and animation
+  - 🐞 Markdown and Bubble streaming demos preserve progress across block and character speeds, stop updating on pause and batch text updates once per frame.
+  - ⚡️ The homepage skips initializing the editor, chat and workspace demos during quick scrolls past them. Composer tools wrap on narrow screens and the avatar picker supports keyboard selection.
+  - ⚡️ Reuse component styles and coalesce overlay and chart layout updates. Large standalone Markdown tables parse in batches. Completed large read-only charts skip rendering hidden table cells.
+  - ⚡️ Improved carousel drawing, stop buttons and task bar animations. Looping loading, robot and voice animations pause offscreen or in background tabs and resume when visible.
+  - 💄 ThoughtChainList releases completed letter animations and respects reduced motion for text and loading borders.
+  - 🐞 DeepThink shows progress while waiting for the first response instead of mounting an empty editor.
+  - 🐞 Fixed continuous updates in the custom footnote demo.
+
 - Documentation and primitives
   - 💄 Redesigned the homepage, navigation and demo area. Chart previews adapt to their content and page links stack on narrow screens.
   - 🐞 Fixed layout and keyboard interactions for searchable selects, radio groups, attachments, chat actions and editor toolbars.

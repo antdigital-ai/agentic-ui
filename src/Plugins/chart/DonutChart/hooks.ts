@@ -1,26 +1,11 @@
 import React from 'react';
+import { useViewportWidth } from '../hooks/useViewportWidth';
 import { MOBILE_MAX_CHART_SIZE } from './constants';
 import { DonutChartData } from './types';
 
 export const useMobile = () => {
-  const [isMobile, setIsMobile] = React.useState(false);
-  const [windowWidth, setWindowWidth] = React.useState(
-    typeof window !== 'undefined' ? window.innerWidth : 0,
-  );
-
-  React.useEffect(() => {
-    const handleResize = () => {
-      const width = window.innerWidth;
-      setWindowWidth(width);
-      setIsMobile(width <= 768);
-    };
-
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  return { isMobile, windowWidth } as const;
+  const windowWidth = useViewportWidth();
+  return { isMobile: windowWidth <= 768, windowWidth } as const;
 };
 
 export const useResponsiveDimensions = (

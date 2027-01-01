@@ -132,6 +132,7 @@ const LineChart: React.FC<LineChartProps> = ({
   const { responsiveWidth, responsiveHeight, isMobile } = useResponsiveSize(
     width,
     height,
+    false,
   );
 
   // 样式注册

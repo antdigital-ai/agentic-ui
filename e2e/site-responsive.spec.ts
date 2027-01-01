@@ -92,12 +92,29 @@ test('窄屏文件预览、视频和引用操作均留在容器内', async ({ pa
   }
 });
 
+test('减少动态效果时思考链文字可读，加载边框保持静止', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/~demos/docs-demos-ThoughtChainList');
+  const panel = page
+    .locator('.ant-thought-chain-list-container-loading')
+    .first();
+  const letter = page.locator('.agentic-flip-text-char').first();
+  await expect(letter).toHaveCSS('opacity', '1');
+  await expect(letter).toHaveCSS('animation-name', 'none');
+  expect(
+    await panel.evaluate(
+      (el) => getComputedStyle(el, '::before').animationName,
+    ),
+  ).toBe('none');
+});
+
 test('多分组图表在平板宽度按列换行，调整窗口后每张图仍然可读', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 768, height: 840 });
   await page.goto('/~demos/docs-demos-max-chart');
   const charts = page.locator('[data-chart-box] .ant-line-chart-container');
+  await expect(charts.locator('canvas')).toHaveCount(38, { timeout: 30000 });
   await expect(charts.nth(2)).toBeVisible({ timeout: 30000 });
   await expect
     .poll(() =>

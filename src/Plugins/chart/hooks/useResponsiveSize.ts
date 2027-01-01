@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { useViewportWidth } from './useViewportWidth';
 
 /**
  * 响应式尺寸 Hook
@@ -8,6 +9,7 @@ import { useEffect, useMemo, useState } from 'react';
  *
  * @param {number | string} width - 图表宽度，默认600px
  * @param {number | string} height - 图表高度，默认400px
+ * @param trackWidth 为 false 时仅在布局发生变化时更新快照
  * @returns {object} 包含响应式尺寸和移动端标识的对象
  *
  * @example
@@ -20,25 +22,12 @@ import { useEffect, useMemo, useState } from 'react';
 export const useResponsiveSize = (
   width: number | string = 600,
   height: number | string = 400,
+  trackWidth = true,
 ) => {
-  const [windowWidth, setWindowWidth] = useState(
-    typeof window !== 'undefined' ? window.innerWidth : 768,
-  );
-
+  const windowWidth = useViewportWidth(trackWidth ? 'exact' : 'chart');
   const isMobile = windowWidth <= 768;
   const responsiveWidth = isMobile ? '100%' : width;
   const responsiveHeight = isMobile ? Math.min(windowWidth * 0.8, 400) : height;
-
-  useEffect(() => {
-    const handleResize = () => {
-      setWindowWidth(window.innerWidth);
-    };
-
-    if (typeof window !== 'undefined') {
-      window.addEventListener('resize', handleResize);
-      return () => window.removeEventListener('resize', handleResize);
-    }
-  }, []);
 
   return useMemo(
     () => ({

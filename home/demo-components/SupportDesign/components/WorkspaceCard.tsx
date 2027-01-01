@@ -1,14 +1,9 @@
 import { BrowserItem, Workspace } from '@ant-design/agentic-ui';
-import { QuestionCircleOutlined } from '../../../../src/Primitives/icons';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { QuestionCircleOutlined } from '../../../../src/Primitives/icons';
 import { useAnimationVisibility } from '../../../hooks/useAnimationVisibility';
 import { useSiteI18n } from '../../../i18n';
-import {
-  CardDescription,
-  CardTitle,
-  DesignCard,
-  WorkspaceWrapper,
-} from '../style';
+import { WorkspaceWrapper } from '../style';
 
 const WorkspaceCard: React.FC = () => {
   const [mdContent, setMdContent] = useState('');
@@ -159,132 +154,126 @@ const WorkspaceCard: React.FC = () => {
   const { files, tasks } = workspaceDemo;
 
   return (
-    <DesignCard>
-      <CardTitle>{messages.support.workspace.title}</CardTitle>
-      <CardDescription>
-        {messages.support.workspace.description}
-      </CardDescription>
-      <WorkspaceWrapper
-        ref={wrapperRef}
-        style={{ marginTop: '24px', height: '420px', overflow: 'hidden' }}
+    <WorkspaceWrapper
+      ref={wrapperRef}
+      style={{ marginTop: '24px', height: '420px', overflow: 'hidden' }}
+    >
+      <Workspace
+        title={workspaceDemo.title}
+        onTabChange={(key: string) => console.log('Tab changed:', key)}
+        onClose={() => console.log('Workspace closed')}
       >
-        <Workspace
-          title={workspaceDemo.title}
-          onTabChange={(key: string) => console.log('Tab changed:', key)}
-          onClose={() => console.log('Workspace closed')}
-        >
-          {/* 实时监控标签页 - Markdown 内容 */}
-          <Workspace.Realtime
-            tab={{
-              key: 'realtime',
-              title: workspaceDemo.realtimeTab,
-            }}
-            data={{
-              type: 'md',
-              content: mdContent,
-              title: workspaceDemo.deepThinkTitle,
-            }}
-          />
+        {/* 实时监控标签页 - Markdown 内容 */}
+        <Workspace.Realtime
+          tab={{
+            key: 'realtime',
+            title: workspaceDemo.realtimeTab,
+          }}
+          data={{
+            type: 'md',
+            content: mdContent,
+            title: workspaceDemo.deepThinkTitle,
+          }}
+        />
 
-          {/* 任务执行标签页 */}
-          <Workspace.Task
-            tab={{
-              key: 'tasks',
-              title: <div>{workspaceDemo.taskListTab}</div>,
-            }}
-            data={{
-              items: [
-                { key: '1', title: tasks[0], status: 'success' },
-                {
-                  key: '2',
-                  title: (
-                    <div>
-                      {tasks[1]}
-                      {workspaceDemo.taskStopped}
-                      <QuestionCircleOutlined style={{ marginLeft: 4 }} />
-                    </div>
-                  ),
-                  status: 'error',
-                },
-                { key: '3', title: tasks[2], status: 'loading' },
-                { key: '4', title: tasks[3], status: 'pending' },
-                { key: '5', title: tasks[4], status: 'pending' },
-                { key: '6', title: tasks[5], status: 'pending' },
-              ],
-            }}
-          />
+        {/* 任务执行标签页 */}
+        <Workspace.Task
+          tab={{
+            key: 'tasks',
+            title: <div>{workspaceDemo.taskListTab}</div>,
+          }}
+          data={{
+            items: [
+              { key: '1', title: tasks[0], status: 'success' },
+              {
+                key: '2',
+                title: (
+                  <div>
+                    {tasks[1]}
+                    {workspaceDemo.taskStopped}
+                    <QuestionCircleOutlined style={{ marginLeft: 4 }} />
+                  </div>
+                ),
+                status: 'error',
+              },
+              { key: '3', title: tasks[2], status: 'loading' },
+              { key: '4', title: tasks[3], status: 'pending' },
+              { key: '5', title: tasks[4], status: 'pending' },
+              { key: '6', title: tasks[5], status: 'pending' },
+            ],
+          }}
+        />
 
-          {/* 浏览器标签页 */}
-          <Workspace.Browser
-            tab={{
-              key: 'browser',
-              title: workspaceDemo.browserTab,
-            }}
-            suggestions={suggestions}
-            request={request}
-          />
+        {/* 浏览器标签页 */}
+        <Workspace.Browser
+          tab={{
+            key: 'browser',
+            title: workspaceDemo.browserTab,
+          }}
+          suggestions={suggestions}
+          request={request}
+        />
 
-          {/* 文件管理标签页 */}
-          <Workspace.File
-            tab={{
-              key: 'files',
-              count: 6,
-            }}
-            nodes={[
-              {
-                id: '1',
-                name: files.projectPlan,
-                size: '2.5MB',
-                lastModified: '2025-08-11 10:00:00',
-                url: '/docs/project-plan.txt',
-                displayType: 'txt',
-              },
-              {
-                id: '2',
-                name: files.dataAnalysis,
-                type: 'excel',
-                size: '1.8MB',
-                lastModified: '2025-08-11 10:00:00',
-                url: '/docs/data-analysis.xlsx',
-              },
-              {
-                id: '3',
-                name: files.techDoc,
-                type: 'pdf',
-                size: '3.2MB',
-                lastModified: '2025-08-11 10:00:00',
-                url: '/docs/technical-doc.pdf',
-              },
-              {
-                id: '4',
-                name: files.architecture,
-                type: 'image',
-                size: '0.5MB',
-                lastModified: '2025-08-11 10:00:00',
-                url: '/images/architecture.png',
-              },
-              {
-                id: '5',
-                name: files.apiDoc,
-                type: 'markdown',
-                size: '0.3MB',
-                lastModified: '2025-08-11 10:00:00',
-                url: '/docs/api.md',
-              },
-              {
-                id: '6',
-                name: files.configNote,
-                type: 'code',
-                size: '0.1MB',
-                lastModified: '2025-08-11 10:00:00',
-                content:
-                  '<!DOCTYPE html><html><body><h1>Hello</h1></body></html>',
-              },
-            ]}
-          />
-        </Workspace>
-      </WorkspaceWrapper>
-    </DesignCard>
+        {/* 文件管理标签页 */}
+        <Workspace.File
+          tab={{
+            key: 'files',
+            count: 6,
+          }}
+          nodes={[
+            {
+              id: '1',
+              name: files.projectPlan,
+              size: '2.5MB',
+              lastModified: '2025-08-11 10:00:00',
+              url: '/docs/project-plan.txt',
+              displayType: 'txt',
+            },
+            {
+              id: '2',
+              name: files.dataAnalysis,
+              type: 'excel',
+              size: '1.8MB',
+              lastModified: '2025-08-11 10:00:00',
+              url: '/docs/data-analysis.xlsx',
+            },
+            {
+              id: '3',
+              name: files.techDoc,
+              type: 'pdf',
+              size: '3.2MB',
+              lastModified: '2025-08-11 10:00:00',
+              url: '/docs/technical-doc.pdf',
+            },
+            {
+              id: '4',
+              name: files.architecture,
+              type: 'image',
+              size: '0.5MB',
+              lastModified: '2025-08-11 10:00:00',
+              url: '/images/architecture.png',
+            },
+            {
+              id: '5',
+              name: files.apiDoc,
+              type: 'markdown',
+              size: '0.3MB',
+              lastModified: '2025-08-11 10:00:00',
+              url: '/docs/api.md',
+            },
+            {
+              id: '6',
+              name: files.configNote,
+              type: 'code',
+              size: '0.1MB',
+              lastModified: '2025-08-11 10:00:00',
+              content:
+                '<!DOCTYPE html><html><body><h1>Hello</h1></body></html>',
+            },
+          ]}
+        />
+      </Workspace>
+    </WorkspaceWrapper>
   );
 };
 

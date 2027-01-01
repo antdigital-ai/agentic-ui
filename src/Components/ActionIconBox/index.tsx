@@ -1,10 +1,10 @@
-import { LoadingOutlined } from '../../Primitives/icons';
-import { ConfigProvider, Tooltip, TooltipProps } from '../../Primitives';
 import classNames from 'clsx';
 import { isFunction } from 'lodash-es';
-import { useMergedState } from '../../Primitives/state';
 import React, { useContext, useEffect, useMemo, useState } from 'react';
 import { useNativeTitleTooltipFallback } from '../../Hooks/useNativeTitleTooltipFallback';
+import { ConfigProvider, Tooltip, TooltipProps } from '../../Primitives';
+import { LoadingOutlined } from '../../Primitives/icons';
+import { useMergedState } from '../../Primitives/state';
 import { useStyle } from './style';
 
 export interface ActionIconBoxProps {
@@ -232,8 +232,12 @@ export const ActionIconBox: React.FC<ActionIconBoxProps> = (props) => {
       className={rootClassName}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseEnter={isFunction(children) ? () => setIsHovered(true) : undefined}
+      onMouseLeave={
+        isFunction(children) || isHovered
+          ? () => setIsHovered(false)
+          : undefined
+      }
       style={style}
     >
       {icon}

@@ -6,8 +6,7 @@ import {
 import { ChartElement } from '@ant-design/agentic-ui/Plugins/chart';
 import { CodeElement } from '@ant-design/agentic-ui/Plugins/code';
 import { MermaidElement } from '@ant-design/agentic-ui/Plugins/mermaid';
-import { ExportOutlined } from '@ant-design/agentic-ui/Primitives';
-import { Popover } from '@ant-design/agentic-ui/Primitives';
+import { ExportOutlined, Popover } from '@ant-design/agentic-ui/Primitives';
 import React, { useRef } from 'react';
 
 const defaultValue = `根据提供的上下文数据，微软最近的股票并没有大涨，反而表现不佳。以下是相关信息的总结：
@@ -96,9 +95,7 @@ export default () => {
           },
         ]}
         fncProps={{
-          onFootnoteDefinitionChange: (nodeList) => {
-            setNodeList(nodeList);
-          },
+          onFootnoteDefinitionChange: setNodeList,
           render: (props, _) => {
             return funRender(props, _);
           },

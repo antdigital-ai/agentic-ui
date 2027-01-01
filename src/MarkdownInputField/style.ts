@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { stopIconRingStyle } from '../AgentRunBar/icons/stopIconStyle';
 import {
   INPUT_FIELD_EDITOR_CONTENT_PADDING_MOBILE_CSS_VAR,
   MOBILE_INPUT_FIELD_EDITOR_CONTENT_PADDING_DEFAULT,
@@ -7,10 +7,9 @@ import { MOBILE_BREAKPOINT, MOBILE_PADDING } from '../Constants/mobile';
 import {
   ChatTokenType,
   GenerateStyle,
+  genStyleHooks,
   resetComponent,
-  useEditorStyleRegister,
 } from '../Hooks/useStyle';
-import { Keyframes } from '../Primitives/css';
 
 // MarkdownInputField 样式常量
 // Glow border effect constants - 辉光边框效果常量
@@ -72,15 +71,6 @@ const DEFAULT_INPUT_CODE_BLOCK_HEIGHT = 120;
 /** 输入框内编辑器正文默认字号（覆盖 MarkdownEditor content 的 15px / paragraph-lg） */
 const INPUT_FIELD_EDITOR_CONTENT_FONT_SIZE = 14;
 
-// 定义旋转动画
-const stopIconRotate = new Keyframes('stopIconRotate', {
-  '0%': {
-    transform: 'rotate(0deg)',
-  },
-  '100%': {
-    transform: 'rotate(360deg)',
-  },
-});
 const genStyle: GenerateStyle<
   ChatTokenType & { disableHoverAnimation?: boolean }
 > = (token) => {
@@ -244,6 +234,8 @@ const genStyle: GenerateStyle<
       '&-send-tools': {
         boxSizing: 'border-box',
         display: 'flex',
+        flexWrap: 'wrap',
+        minWidth: 0,
         gap: '8px',
         alignItems: 'center',
         font: 'var(--font-text-body-base)',
@@ -270,6 +262,7 @@ const genStyle: GenerateStyle<
         borderBottomLeftRadius: 'inherit',
         borderBottomRightRadius: 'inherit',
         flexDirection: 'row',
+        flexWrap: 'wrap',
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: 8,
@@ -319,6 +312,7 @@ const genStyle: GenerateStyle<
       '&-send-has-tools': {
         boxSizing: 'border-box',
         position: 'relative',
+        marginInlineStart: 'auto',
         left: 'inherit',
         right: 'inherit',
         bottom: 'inherit',
@@ -326,14 +320,7 @@ const genStyle: GenerateStyle<
       },
 
       // 旋转动画样式
-      '.stop-icon-ring': {
-        transition: 'transform 0.1s ',
-        transformOrigin: '16px 16px',
-        animationName: stopIconRotate,
-        animationDuration: '1s',
-        animationTimingFunction: 'linear',
-        animationIterationCount: 'infinite',
-      },
+      '.stop-icon-ring': stopIconRingStyle,
     },
 
     // 拖拽文件覆盖层（对齐 dtcoder-ide chat-dnd-overlay 视觉）
@@ -429,26 +416,18 @@ const genStyle: GenerateStyle<
   };
 };
 
-/**
- * Probubble
- * @param prefixCls
- * @param disableHoverAnimation 是否禁用 hover 动画
- * @returns
- */
+const useInputStyle = genStyleHooks('MarkdownInputField', (token) => [
+  resetComponent(token),
+  genStyle(token),
+]);
+const useStaticInputStyle = genStyleHooks('MarkdownInputField', (token) => [
+  resetComponent(token),
+  genStyle({ ...token, disableHoverAnimation: true }),
+]);
 export function useStyle(prefixCls?: string, disableHoverAnimation?: boolean) {
-  return useEditorStyleRegister(
-    'MarkdownInputField',
-    useCallback(
-      (token: ChatTokenType) => {
-        const proChatToken = {
-          ...token,
-          componentCls: `.${prefixCls}`,
-          disableHoverAnimation,
-        };
-
-        return [resetComponent(proChatToken), genStyle(proChatToken)];
-      },
-      [prefixCls, disableHoverAnimation],
-    ),
-  );
+  const useVariant = disableHoverAnimation
+    ? useStaticInputStyle
+    : useInputStyle;
+  const [, hashId] = useVariant(prefixCls ?? 'ant-markdown-input-field');
+  return { hashId };
 }

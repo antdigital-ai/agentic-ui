@@ -265,9 +265,7 @@ export const SlateMarkdownEditor = React.memo((props: MEditorProps) => {
     return hasEmptyRootParagraph ? 'focus' : '';
   }, [readonly, hasEmptyRootParagraph]);
 
-  const { hashId } = useStyle(`${props.prefixCls}-content`, {
-    placeholderContent: props?.textAreaProps?.placeholder || props?.placeholder,
-  });
+  const { hashId } = useStyle(`${props.prefixCls}-content`);
 
   const commentMap = useMemo(() => {
     const map = new Map<string, Map<string, CommentDataType[]>>();

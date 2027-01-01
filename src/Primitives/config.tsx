@@ -131,6 +131,15 @@ const ConfigContext = React.createContext<
 >({ getPrefixCls: prefix('ant'), token: defaults });
 function Provider({ children, ...props }: ConfigProviderProps) {
   const parent = React.useContext(ConfigContext);
+  const algorithm = props.theme?.algorithm;
+  const overrides = props.theme?.token;
+  const token = React.useMemo(
+    () =>
+      algorithm || overrides
+        ? { ...(algorithm?.() ?? parent.token), ...overrides }
+        : parent.token,
+    [algorithm, overrides, parent.token],
+  );
   const value = React.useMemo(
     () => ({
       ...parent,
@@ -138,12 +147,7 @@ function Provider({ children, ...props }: ConfigProviderProps) {
       getPrefixCls: props.prefixCls
         ? prefix(props.prefixCls)
         : parent.getPrefixCls,
-      token: props.theme
-        ? {
-            ...(props.theme.algorithm?.() ?? parent.token),
-            ...props.theme.token,
-          }
-        : parent.token,
+      token,
       theme: {
         ...parent.theme,
         ...props.theme,
@@ -152,6 +156,7 @@ function Provider({ children, ...props }: ConfigProviderProps) {
     }),
     [
       parent,
+      token,
       props.prefixCls,
       props.iconPrefixCls,
       props.locale,

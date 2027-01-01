@@ -1,9 +1,9 @@
-import { CloseCircleFilled } from '../Primitives/icons';
-import { Typography } from '../Primitives';
 import React, { useContext, useMemo } from 'react';
 import { LoadingSpinnerIcon } from '../Components/icons/LoadingSpinnerIcon';
 import { I18nContext } from '../I18n';
 import { MarkdownEditorProps } from '../MarkdownEditor/types';
+import { Typography } from '../Primitives';
+import { CloseCircleFilled } from '../Primitives/icons';
 import { DotLoading } from './DotAni';
 import { MarkdownEditorUpdate } from './MarkdownEditor';
 import { WhiteBoxProcessInterface } from './types';
@@ -82,6 +82,8 @@ export const DeepThink = (
     props.output?.response?.error ||
     props.output?.response?.errorMsg;
   const i18n = useContext(I18nContext);
+  const waitingForData =
+    !props.output || (props.output.type === 'RUNNING' && !props.output.data);
 
   return useMemo(() => {
     return (
@@ -94,7 +96,7 @@ export const DeepThink = (
             flexDirection: 'column',
           }}
         >
-          {!props.output && !props?.isFinished ? (
+          {waitingForData && !errorMsg && !props.isFinished ? (
             <div
               style={{
                 display: 'flex',
@@ -112,12 +114,12 @@ export const DeepThink = (
                 zIndex: 2,
               }}
             >
-              <LoadingSpinnerIcon size={24} />
+              {!props.output && <LoadingSpinnerIcon size={24} />}
               {i18n?.locale?.deepThinkingInProgress || '正在深度思考中'}
               <DotLoading />
             </div>
           ) : null}
-          {!errorMsg && props.output ? (
+          {!errorMsg && !waitingForData && props.output ? (
             <div
               style={{
                 flex: 1,
@@ -217,11 +219,14 @@ export const DeepThink = (
       </>
     );
   }, [
-    props.category,
+    waitingForData,
+    errorMsg,
+    i18n,
+    props['data-testid'],
+    props.isFinished,
+    props.markdownRenderProps,
+    !!props.output,
     props.output?.type,
     props.output?.data,
-    props.output?.errorMsg,
-    props.output?.response,
-    props.costMillis,
   ]);
 };

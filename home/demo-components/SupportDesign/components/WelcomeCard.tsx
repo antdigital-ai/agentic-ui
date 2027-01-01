@@ -1,5 +1,7 @@
-import { GradientText, Robot, WelcomeMessage } from '@ant-design/agentic-ui';
 import React from 'react';
+import { GradientText } from '../../../../src/Components/GradientText';
+import Robot from '../../../../src/Components/Robot';
+import { WelcomeMessage } from '../../../../src/WelcomeMessage';
 import { useSiteI18n } from '../../../i18n';
 import { CardDescription, CardTitle, SmallCard } from '../style';
 

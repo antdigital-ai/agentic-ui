@@ -1,10 +1,9 @@
-import { useCallback } from 'react';
 import { MOBILE_BREAKPOINT } from '../../Constants/mobile';
 import {
   ChatTokenType,
   GenerateStyle,
+  genStyleHooks,
   resetComponent,
-  useEditorStyleRegister,
 } from '../../Hooks/useStyle';
 import './code.css';
 
@@ -711,32 +710,12 @@ const genSlideStyle: GenerateStyle<ChatTokenType> = (token) => {
   };
 };
 
-/**
- * BubbleChat
- * @param prefixCls
- * @returns
- */
-export function useStyle(
-  prefixCls: string,
-  propsToken: Partial<ChatTokenType>,
-) {
-  return useEditorStyleRegister(
-    'editor-content',
-    useCallback(
-      (token: ChatTokenType) => {
-        const editorToken = {
-          ...token,
-          ...propsToken,
-          componentCls: `.${prefixCls}`,
-        };
-
-        return [
-          resetComponent(editorToken),
-          genStyle(editorToken),
-          genSlideStyle(editorToken),
-        ];
-      },
-      [prefixCls, propsToken.placeholderContent],
-    ),
-  );
+const useContentStyle = genStyleHooks('editor-content', (token) => [
+  resetComponent(token),
+  genStyle(token),
+  genSlideStyle(token),
+]);
+export function useStyle(prefixCls: string) {
+  const [, hashId] = useContentStyle(prefixCls);
+  return { hashId };
 }

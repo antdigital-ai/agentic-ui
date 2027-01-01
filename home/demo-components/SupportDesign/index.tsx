@@ -3,15 +3,12 @@ import { useSiteI18n } from '../../i18n';
 import VectorIcon from '../../icons/vector.svg';
 import DeferredSection from '../HomePage/DeferredSection';
 import LocaleBridge from '../HomePage/LocaleBridge';
+import { SuggestionCard, WelcomeCard } from './components';
 import {
-  DialogFlowCard,
-  SuggestionCard,
-  SuperInputCard,
-  WelcomeCard,
-  WorkspaceCard,
-} from './components';
-import {
+  CardDescription,
+  CardTitle,
   Container,
+  DesignCard,
   DesignGrid,
   HorizontalDivider,
   ScrollableContent,
@@ -27,6 +24,14 @@ import {
 } from './style';
 
 const loadAIChatbot = () => import('../AIChatbot');
+const loadInput = () => import('./components/SuperInputCard');
+const loadDialog = () => import('./components/DialogFlowCard');
+const loadWorkspace = () => import('./components/WorkspaceCard');
+const demos = [
+  { name: 'superInput', minHeight: 202, load: loadInput },
+  { name: 'dialogFlow', minHeight: 442, load: loadDialog },
+  { name: 'workspace', minHeight: 444, load: loadWorkspace },
+] as const;
 
 const SupportDesign: React.FC = () => {
   const { locale, messages } = useSiteI18n();
@@ -108,14 +113,20 @@ const SupportDesign: React.FC = () => {
                     <SuggestionCard />
                   </TopLeftContainer>
 
-                  {/* 右上角 */}
-                  <SuperInputCard />
-
-                  {/* 左下角 */}
-                  <DialogFlowCard />
-
-                  {/* 右下角 */}
-                  <WorkspaceCard />
+                  {demos.map(({ name, minHeight, load }) => (
+                    <DesignCard key={name}>
+                      <CardTitle>{messages.support[name].title}</CardTitle>
+                      <CardDescription>
+                        {messages.support[name].description}
+                      </CardDescription>
+                      <DeferredSection
+                        name={name}
+                        minHeight={minHeight}
+                        load={load}
+                        deferWhileScrolling
+                      />
+                    </DesignCard>
+                  ))}
                 </DesignGrid>
               </ScrollableContent>
             </ScrollableInner>

@@ -1,5 +1,5 @@
-import { Keyframes } from '../../../Primitives/css';
 import { genStyleHooks, type GenStyleFn } from '../../../Hooks/useStyle';
+import { Keyframes } from '../../../Primitives/css';
 
 // 定义闪光动画
 const shine = new Keyframes('shine', {
@@ -46,6 +46,7 @@ const genStyle: GenStyleFn<'TextLoading'> = (token) => {
         )`,
       },
 
+      '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
       '&-disabled': {
         animationName: 'none',
       },

@@ -10,7 +10,7 @@ import {
   Tooltip,
 } from 'chart.js';
 import classNames from 'clsx';
-import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useRef } from 'react';
 import { Radar } from 'react-chartjs-2';
 import { ConfigProvider } from '../../../Primitives';
 import ChartStatistic from '../ChartStatistic';
@@ -28,6 +28,7 @@ import {
   useResolvedChartTheme,
 } from '../hooks';
 import { StatisticConfigType } from '../hooks/useChartStatistic';
+import { useViewportWidth } from '../hooks/useViewportWidth';
 import type { ChartClassNames, ChartStyles } from '../types/classNames';
 import {
   type RadarChartDataItem,
@@ -137,27 +138,13 @@ const RadarChart: React.FC<RadarChartProps> = ({
   }, [statisticConfig]);
 
   // 响应式尺寸计算
-  const [windowWidth, setWindowWidth] = useState(
-    typeof window !== 'undefined' ? window.innerWidth : 768,
-  );
+  const windowWidth = useViewportWidth('chart');
   const isMobile = windowWidth <= 768;
   const responsiveWidth = isMobile ? '100%' : width;
   // 雷达图保持正方形比例，移动端使用屏幕宽度的85%，最大400px
   const responsiveHeight = isMobile
     ? Math.min(windowWidth * 0.85, 400)
     : height;
-
-  // 监听窗口大小变化
-  useEffect(() => {
-    const handleResize = () => {
-      setWindowWidth(window.innerWidth);
-    };
-
-    if (typeof window !== 'undefined') {
-      window.addEventListener('resize', handleResize);
-      return () => window.removeEventListener('resize', handleResize);
-    }
-  }, []);
 
   // 清理自定义tooltip
   useEffect(() => {

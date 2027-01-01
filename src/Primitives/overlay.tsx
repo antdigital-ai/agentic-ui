@@ -170,11 +170,20 @@ function Popup({
         ) + 'px';
     };
     position();
-    window.addEventListener('resize', position);
-    window.addEventListener('scroll', position, true);
+    let frame: number | undefined;
+    const schedulePosition = () => {
+      if (frame !== undefined) return;
+      frame = requestAnimationFrame(() => {
+        frame = undefined;
+        position();
+      });
+    };
+    window.addEventListener('resize', schedulePosition);
+    window.addEventListener('scroll', schedulePosition, true);
     return () => {
-      window.removeEventListener('resize', position);
-      window.removeEventListener('scroll', position, true);
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      window.removeEventListener('resize', schedulePosition);
+      window.removeEventListener('scroll', schedulePosition, true);
     };
   }, [active, placement, align, content, title]);
   const has = (event: string) => enabled && trigger.includes(event);

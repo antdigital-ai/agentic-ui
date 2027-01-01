@@ -24,10 +24,16 @@ export class Keyframes {
 }
 const unitless =
   /^(?:animationIterationCount|aspectRatio|borderImage(?:Outset|Slice|Width)|columnCount|columns|flex(?:Grow|Shrink|Positive|Negative|Order)?|grid(?:Row|Column)(?:End|Span|Start)?|fontWeight|lineHeight|opacity|order|orphans|scale|tabSize|widows|zIndex|zoom|fillOpacity|floodOpacity|stopOpacity|stroke(?:Dasharray|Dashoffset|Miterlimit|Opacity|Width)|WebkitLineClamp)$/;
+const propertyNames = new Map<string, string>();
 function property(k: string) {
-  return k.startsWith('--')
-    ? k
-    : k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()).replace(/^ms-/, '-ms-');
+  if (k.startsWith('--')) return k;
+  const cached = propertyNames.get(k);
+  if (cached !== undefined) return cached;
+  const name = k
+    .replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())
+    .replace(/^ms-/, '-ms-');
+  if (propertyNames.size < 512) propertyNames.set(k, name);
+  return name;
 }
 // Keep commas inside :is(), :not() and attribute values intact.
 function selectors(key: string) {
@@ -98,17 +104,26 @@ export function compileStyles(style: CSSInterpolation) {
     ).join('') + body
   );
 }
-const sheets = new Map<string, { node: HTMLStyleElement; count: number }>();
+interface Sheet {
+  node: HTMLStyleElement;
+  count: number;
+}
+// Reuse the compiled CSS string as the key across instances, even with CSP.
+const sheetsByNonce = new Map<string, Map<string, Sheet>>();
 const useInsert =
   React.useInsertionEffect ??
   (typeof document === 'undefined' ? React.useEffect : React.useLayoutEffect);
 export function useSheet(name: string, css: string) {
   const { csp } = useConfig();
-  const nonce = csp?.nonce;
+  const nonce = csp?.nonce ?? '';
   useInsert(() => {
     if (!css || typeof document === 'undefined') return;
-    const key = (nonce || '') + '|' + css;
-    let item = sheets.get(key);
+    let sheets = sheetsByNonce.get(nonce);
+    if (!sheets) {
+      sheets = new Map();
+      sheetsByNonce.set(nonce, sheets);
+    }
+    let item = sheets.get(css);
     if (!item) {
       const node = document.createElement('style');
       if (nonce) node.nonce = nonce;
@@ -116,14 +131,15 @@ export function useSheet(name: string, css: string) {
       node.textContent = css;
       document.head.appendChild(node);
       item = { node, count: 0 };
-      sheets.set(key, item);
+      sheets.set(css, item);
     }
     const sheet = item;
     sheet.count++;
     return () => {
       if (--sheet.count === 0) {
         sheet.node.remove();
-        sheets.delete(key);
+        sheets.delete(css);
+        if (!sheets.size) sheetsByNonce.delete(nonce);
       }
     };
   }, [css, name, nonce]);

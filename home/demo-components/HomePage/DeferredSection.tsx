@@ -6,6 +6,7 @@ interface DeferredSectionProps {
   load: () => Promise<{ default: React.ComponentType }>;
   minHeight: number;
   name: string;
+  deferWhileScrolling?: boolean;
 }
 
 /** Load demos shortly before they enter the viewport, keeping page scroll positions stable. */
@@ -13,6 +14,7 @@ const DeferredSection: React.FC<DeferredSectionProps> = ({
   load,
   minHeight,
   name,
+  deferWhileScrolling = false,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isNearViewport, setIsNearViewport] = useState(false);
@@ -30,18 +32,42 @@ const DeferredSection: React.FC<DeferredSectionProps> = ({
       return;
     }
 
+    let idle: number | undefined;
+    let deadline: number | undefined;
+    function cancelPending() {
+      window.clearTimeout(idle);
+      window.clearTimeout(deadline);
+      deadline = undefined;
+      window.removeEventListener('scroll', onScroll);
+    }
+    function start() {
+      cancelPending();
+      observer.disconnect();
+      setIsNearViewport(true);
+    }
+    function onScroll() {
+      window.clearTimeout(idle);
+      idle = window.setTimeout(start, 80);
+    }
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setIsNearViewport(true);
-          observer.disconnect();
-        }
+        if (!entries[entries.length - 1]?.isIntersecting)
+          return cancelPending();
+        if (!deferWhileScrolling) return start();
+        if (deadline !== undefined) return;
+        // Skip demos the user scrolls past. Never starve a slowly scrolling reader.
+        deadline = window.setTimeout(start, 600);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
       },
       { rootMargin: '160px 0px' },
     );
     observer.observe(element);
-    return () => observer.disconnect();
-  }, [isNearViewport]);
+    return () => {
+      cancelPending();
+      observer.disconnect();
+    };
+  }, [deferWhileScrolling, isNearViewport]);
 
   useEffect(() => {
     if (!isNearViewport) return;

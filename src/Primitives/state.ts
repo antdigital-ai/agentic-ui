@@ -24,8 +24,10 @@ export function useMergedState<T>(
     const next =
       typeof action === 'function' ? (action as (old: T) => T)(prev) : action;
     if (Object.is(prev, next)) return;
-    if (config.value === undefined) latest.current.value = next;
-    update(() => next);
+    if (config.value === undefined) {
+      latest.current.value = next;
+      update(() => next);
+    }
     config.onChange?.(next, prev);
   }, []);
   return [value, set] as const;
