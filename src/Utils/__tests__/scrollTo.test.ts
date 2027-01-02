@@ -120,6 +120,7 @@ describe('scrollTo - 完整功能测试', () => {
       scrollTo(100, { duration: 0, callback });
 
       vi.advanceTimersByTime(16);
+      expect(mockWindow.scrollTo).toHaveBeenCalledWith(0, 100);
       expect(callback).toHaveBeenCalled();
     });
 

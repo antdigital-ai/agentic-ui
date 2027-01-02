@@ -37,12 +37,15 @@ export default function scrollTo(y: number, options: ScrollToOptions = {}) {
   const frameFunc = () => {
     const timestamp = Date.now();
     const time = timestamp - startTime;
-    const nextScrollTop = easeInOutCubic(
-      time > duration ? duration : time,
-      scrollTop,
-      y,
-      duration,
-    );
+    const nextScrollTop =
+      duration <= 0
+        ? y
+        : easeInOutCubic(
+            time > duration ? duration : time,
+            scrollTop,
+            y,
+            duration,
+          );
     if (isWindow(container)) {
       (container as Window).scrollTo(window.pageXOffset, nextScrollTop);
     } else if (
